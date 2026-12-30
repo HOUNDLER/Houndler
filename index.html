@@ -4,457 +4,764 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b14">
+<meta name="theme-color" content="#080808">
 <title>NEURA AI MAXIMUM</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080b14;color:#f4f6ff;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.app{display:flex;height:100dvh;overflow:hidden}
-.sidebar{width:260px;background:#101522;border-right:1px solid #242b3b;padding:18px;display:flex;flex-direction:column;gap:14px}
-.logo{font-size:22px;font-weight:900;letter-spacing:1px;color:#9b8cff}
-.logo span{color:#fff}
-.newchat,.primary{border:0;border-radius:12px;padding:13px;background:linear-gradient(120deg,#7457ff,#a34bff);color:white;font-weight:bold}
-.chatlist{overflow:auto;flex:1}
-.chatitem{padding:12px;border-radius:9px;margin:5px 0;background:#171e2d;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chatitem:hover{background:#252e42}
-.sidebar small{color:#77839c}
-.main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{height:64px;border-bottom:1px solid #242b3b;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:10px}
-.topbar select{background:#171e2d;color:white;border:1px solid #30394e;padding:9px;border-radius:9px;max-width:190px}
-.top-actions{display:flex;gap:8px}
-.smallbtn{background:#192235;color:#dce2f5;border:1px solid #30394e;padding:9px 11px;border-radius:9px}
-.messages{flex:1;overflow:auto;padding:22px max(18px,calc((100% - 850px)/2));}
-.welcome{text-align:center;margin:12vh auto 30px;max-width:600px}
-.welcome h1{font-size:34px;margin-bottom:8px}
-.gradient{background:linear-gradient(90deg,#8d7aff,#50d7ff);background-clip:text;color:transparent}
-.welcome p{color:#929db4;line-height:1.6}
-.message{padding:15px 17px;border-radius:15px;margin:12px 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#202b42;margin-left:12%}
-.ai{background:#121b2b;border:1px solid #26344b;margin-right:5%}
-.message strong{display:block;color:#a99aff;margin-bottom:7px;font-size:12px}
-.message pre{white-space:pre-wrap;overflow:auto;background:#080d18;padding:12px;border-radius:8px}
-.composer-wrap{padding:12px 18px 18px;border-top:1px solid #242b3b;background:#0b101c}
-.composer{max-width:850px;margin:auto;background:#151d2c;border:1px solid #303b52;border-radius:17px;padding:10px}
-#prompt{width:100%;resize:vertical;min-height:65px;max-height:180px;background:transparent;border:0;outline:0;color:white;padding:8px}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.control-left,.control-right{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.send{background:#8066ff;color:white;border:0;border-radius:10px;padding:10px 17px;font-weight:bold}
-.toolbtn{background:#222d42;color:#dce5fa;border:0;border-radius:9px;padding:9px}
-.status{font-size:12px;color:#8794ac;text-align:center;margin-top:8px}
-.auth-screen{position:fixed;inset:0;background:#080b14;z-index:10;display:grid;place-items:center;padding:18px}
-.auth-card{width:min(420px,100%);background:#121a29;border:1px solid #303b52;border-radius:20px;padding:25px}
-.auth-card h1{text-align:center;color:#a99aff}
-.auth-card input{width:100%;padding:13px;margin:7px 0;background:#0b1220;border:1px solid #303b52;color:white;border-radius:10px;outline:none}
-.auth-card button{width:100%;margin-top:10px}
-.auth-switch{text-align:center;color:#9da9c0;margin-top:17px;font-size:14px}
-.auth-switch a{color:#a99aff;cursor:pointer}
-#authError{color:#ff8585;font-size:13px;min-height:18px;margin-top:8px}
-.modal{position:fixed;inset:0;background:#000b;z-index:5;display:grid;place-items:center;padding:15px}
-.modal-card{background:#121a29;border:1px solid #303b52;border-radius:16px;padding:18px;width:min(850px,100%);max-height:90vh;overflow:auto}
-.modal-card textarea{width:100%;min-height:130px;background:#080d18;color:white;border:1px solid #303b52;border-radius:10px;padding:12px}
-.preview{width:100%;height:300px;background:white;border:0;border-radius:10px;margin-top:12px}
-.filelabel{display:inline-block}
-#fileInput{display:none}
-@media(max-width:700px){
-.sidebar{display:none}
-.topbar{height:57px;padding:0 10px}
-.topbar select{max-width:145px;font-size:12px}
-.messages{padding:12px}
-.welcome{margin-top:9vh}
-.welcome h1{font-size:27px}
-.user{margin-left:5%}
-.ai{margin-right:2%}
-.composer-wrap{padding:8px}
+:root {
+  --bg:#080808;
+  --panel:#101010;
+  --panel2:#171717;
+  --border:#292929;
+  --text:#f5f5f5;
+  --muted:#858585;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  height:100dvh;
+  overflow:hidden;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+#auth {
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:radial-gradient(ellipse at 50% 0%,#242424 0%,#080808 55%);
+}
+.auth-card {
+  width:100%;
+  max-width:410px;
+  border:1px solid var(--border);
+  background:#101010;
+  padding:34px;
+  border-radius:20px;
+  box-shadow:0 25px 90px #0009;
+}
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.logo span {color:#888}
+.tagline {
+  color:var(--muted);
+  font-size:13px;
+  margin:9px 0 30px;
+}
+.auth-card h2 {font-size:23px;margin-bottom:8px}
+.auth-card p {color:var(--muted);font-size:13px}
+.field {margin-top:17px}
+.field label {
+  display:block;
+  font-size:12px;
+  color:#aaa;
+  margin-bottom:8px;
+}
+.field input {
+  width:100%;
+  background:#080808;
+  color:white;
+  border:1px solid #303030;
+  padding:14px;
+  border-radius:10px;
+  outline:none;
+}
+.field input:focus {border-color:#aaa}
+.primary {
+  background:#fff;
+  color:#080808;
+  border:0;
+  border-radius:10px;
+  padding:14px;
+  font-weight:800;
+  width:100%;
+  margin-top:23px;
+}
+.primary:hover {background:#ccc}
+.auth-switch {
+  text-align:center;
+  margin-top:20px;
+  color:#aaa;
+  font-size:13px;
+}
+.auth-switch button {
+  color:white;
+  background:none;
+  border:0;
+  text-decoration:underline;
+}
+#authError {
+  color:#ff8585;
+  font-size:13px;
+  margin-top:12px;
+}
+#app {
+  display:flex;
+  width:100%;
+  height:100dvh;
+}
+.sidebar {
+  width:265px;
+  flex-shrink:0;
+  background:#0d0d0d;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:20px 14px;
+  transition:transform .25s;
+}
+.brand {
+  font-size:19px;
+  letter-spacing:2px;
+  font-weight:900;
+  padding:5px 10px 25px;
+}
+.brand span {color:#777}
+.new-chat {
+  border:1px solid #393939;
+  background:#181818;
+  color:#fff;
+  border-radius:10px;
+  padding:13px;
+  text-align:left;
+  width:100%;
+  font-size:13px;
+}
+.new-chat:hover {background:#242424}
+.side-label {
+  color:#777;
+  font-size:11px;
+  letter-spacing:1px;
+  margin:28px 10px 12px;
+  text-transform:uppercase;
+}
+#chatList {overflow-y:auto;flex:1}
+.chat-item {
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  color:#aaa;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-bottom:4px;
+}
+.chat-item:hover,.chat-item.active {
+  background:#202020;
+  color:white;
+}
+.profile {
+  border-top:1px solid var(--border);
+  padding:16px 8px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.avatar {
+  width:35px;height:35px;
+  background:#eee;color:#111;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:900;
+}
+.profile-info {flex:1;min-width:0}
+.profile-name {font-size:13px;font-weight:700}
+.profile-email {
+  font-size:10px;color:#777;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.logout {
+  background:none;border:0;color:#888;
+  font-size:19px;
+}
+.main {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.topbar {
+  height:64px;
+  flex-shrink:0;
+  border-bottom:1px solid #202020;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+}
+.top-title {font-size:14px;font-weight:700}
+.model-status {
+  font-size:11px;
+  color:#aaa;
+  display:flex;align-items:center;gap:8px;
+}
+.dot {
+  width:7px;height:7px;border-radius:50%;
+  background:#eee;box-shadow:0 0 9px #fff;
+}
+.menu-btn {
+  display:none;
+  color:white;background:none;border:0;
+  font-size:22px;
+}
+#messages {
+  flex:1;
+  overflow-y:auto;
+  padding:30px 18px 25px;
+  scroll-behavior:smooth;
+}
+.welcome {
+  max-width:720px;
+  margin:12vh auto 0;
+  text-align:center;
+}
+.welcome-mark {
+  width:65px;height:65px;
+  border:1px solid #444;
+  display:grid;place-items:center;
+  border-radius:18px;
+  margin:0 auto 25px;
+  font-size:29px;
+  font-weight:900;
+  background:linear-gradient(145deg,#222,#090909);
+}
+.welcome h1 {
+  font-size:clamp(27px,5vw,43px);
+  letter-spacing:-1.5px;
+  margin:0 0 13px;
+}
+.welcome h1 span {color:#777}
+.welcome p {color:#888;font-size:14px}
+.suggestions {
+  display:flex;gap:9px;justify-content:center;
+  flex-wrap:wrap;margin-top:28px;
+}
+.suggestion {
+  background:#141414;
+  color:#ccc;border:1px solid #303030;
+  padding:11px 14px;border-radius:9px;
+  font-size:12px;
+}
+.suggestion:hover {background:#242424;color:white}
+.message {
+  max-width:780px;
+  margin:0 auto 25px;
+  display:flex;
+  gap:13px;
+  animation:appear .2s ease;
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.msg-avatar {
+  width:32px;height:32px;
+  flex-shrink:0;border-radius:10px;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:900;
+}
+.user .msg-avatar {background:#ddd;color:#111}
+.assistant .msg-avatar {background:#252525;border:1px solid #444}
+.msg-content {flex:1;min-width:0}
+.msg-head {
+  font-size:12px;font-weight:800;
+  margin:2px 0 9px;
+}
+.msg-text {
+  font-size:14px;
+  line-height:1.75;
+  color:#ddd;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.user .msg-text {
+  background:#171717;
+  padding:13px 15px;
+  border:1px solid #292929;
+  border-radius:12px;
+  display:inline-block;
+}
+.copy-btn {
+  display:block;
+  background:none;border:0;
+  color:#777;font-size:11px;
+  padding:8px 0;
+}
+.copy-btn:hover {color:white}
+.typing {color:#aaa;font-size:13px}
+.composer-wrap {
+  padding:12px 18px 20px;
+  background:linear-gradient(transparent,#080808 15%);
+}
+.composer {
+  max-width:780px;
+  margin:auto;
+  border:1px solid #383838;
+  background:#141414;
+  border-radius:15px;
+  padding:10px 12px;
+  display:flex;align-items:flex-end;gap:10px;
+  box-shadow:0 10px 35px #0007;
+}
+.composer:focus-within {border-color:#777}
+#prompt {
+  flex:1;min-width:0;
+  resize:none;
+  max-height:180px;
+  min-height:28px;
+  border:0;outline:0;
+  background:transparent;color:white;
+  padding:7px 3px;
+  font-size:14px;
+  line-height:1.5;
+}
+#prompt::placeholder {color:#777}
+.send {
+  width:37px;height:37px;
+  flex-shrink:0;
+  background:white;color:black;
+  border:0;border-radius:10px;
+  font-size:18px;font-weight:900;
+}
+.send:disabled {opacity:.35;cursor:not-allowed}
+.disclaimer {
+  text-align:center;color:#666;
+  font-size:10px;margin-top:11px;
+}
+#toast {
+  position:fixed;bottom:25px;left:50%;
+  transform:translateX(-50%);
+  background:#eee;color:#111;
+  padding:12px 18px;border-radius:9px;
+  font-size:13px;z-index:20;
+  box-shadow:0 8px 30px #0008;
+}
+.overlay {
+  display:none;position:fixed;inset:0;
+  background:#0009;z-index:4;
+}
+@media(max-width:700px) {
+  .sidebar {
+    position:fixed;top:0;bottom:0;left:0;
+    z-index:6;transform:translateX(-105%);
+    width:275px;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .overlay.show {display:block}
+  .menu-btn {display:block}
+  .topbar {padding:0 15px}
+  #messages {padding:22px 14px}
+  .welcome {margin-top:15vh}
+  .composer-wrap {padding:10px 10px 14px}
+  .message {gap:9px}
+  .auth-card {padding:25px}
 }
 </style>
 </head>
 <body>
 
-<div class="auth-screen" id="authScreen">
- <div class="auth-card">
-  <h1>NEURA AI MAXIMUM</h1>
-  <p id="authTitle" style="text-align:center;color:#9da9c0">Войди в свой аккаунт</p>
-  <div id="registerFields" class="hidden">
-   <input id="authName" placeholder="Твоё имя" autocomplete="name">
-  </div>
-  <input id="authEmail" type="email" placeholder="Электронная почта" autocomplete="email">
-  <input id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
-  <button class="primary" id="authButton" onclick="authenticate()">Войти</button>
-  <div id="authError"></div>
-  <div class="auth-switch">
-   <span id="switchText">Нет аккаунта?</span>
-   <a onclick="toggleAuth()"> Зарегистрироваться</a>
-  </div>
- </div>
-</div>
+<section id="auth">
+  <div class="auth-card">
+    <div class="logo">NEURA<span> AI</span></div>
+    <div class="tagline">INTELLIGENCE WITHOUT LIMITS</div>
+    <h2 id="authTitle">Добро пожаловать</h2>
+    <p id="authSubtitle">Войди в свой аккаунт NEURA AI.</p>
 
-<div class="app">
- <aside class="sidebar">
-  <div class="logo">NEURA <span>AI</span></div>
-  <button class="newchat" onclick="newChat()">＋ Новый чат</button>
-  <small>ИСТОРИЯ ЧАТОВ</small>
-  <div class="chatlist" id="chatList"></div>
-  <button class="smallbtn" onclick="logout()">Выйти из аккаунта</button>
-  <small>NEURA AI MAXIMUM</small>
- </aside>
+    <form id="authForm">
+      <div class="field hidden" id="nameField">
+        <label>ТВОЁ ИМЯ</label>
+        <input id="name" autocomplete="name" placeholder="Имя">
+      </div>
+      <div class="field">
+        <label>ЭЛЕКТРОННАЯ ПОЧТА</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+      </div>
+      <div class="field">
+        <label>ПАРОЛЬ</label>
+        <input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Минимум 8 символов">
+      </div>
+      <div id="authError"></div>
+      <button class="primary" id="authSubmit">ВОЙТИ</button>
+    </form>
 
- <main class="main">
-  <header class="topbar">
-   <div class="logo">NEURA <span>AI</span></div>
-   <div class="top-actions">
-    <select id="model">
-     <option value="gemma">Gemma AI</option>
-     <option value="gpt">GPT OSS</option>
-     <option value="deepseek">DeepSeek</option>
-    </select>
-    <button class="smallbtn" onclick="openCode()">Code</button>
-   </div>
-  </header>
-
-  <section class="messages" id="messages">
-   <div class="welcome" id="welcome">
-    <h1>Добро пожаловать в <span class="gradient">NEURA AI</span></h1>
-    <p>Твой интеллектуальный помощник. Задавай вопросы, создавай проекты, анализируй информацию и работай с кодом.</p>
-   </div>
-  </section>
-
-  <div class="composer-wrap">
-   <div class="composer">
-    <textarea id="prompt" placeholder="Напиши сообщение NEURA AI..." rows="2"></textarea>
-    <div class="controls">
-     <div class="control-left">
-      <button class="toolbtn" onclick="document.getElementById('fileInput').click()" title="Прикрепить файл">＋</button>
-      <input type="file" id="fileInput" onchange="uploadFile(this.files[0])">
-      <button class="toolbtn" onclick="toggleSearch()" id="searchButton">Поиск: выкл.</button>
-      <button class="toolbtn" onclick="startVoice()">🎤</button>
-      <button class="toolbtn" onclick="generateImage()">🎨</button>
-     </div>
-     <div class="control-right">
-      <button class="toolbtn" onclick="speakLast()">🔊</button>
-      <button class="send" id="sendButton" onclick="sendMessage()">Отправить ➤</button>
-     </div>
+    <div class="auth-switch">
+      <span id="switchText">Нет аккаунта?</span>
+      <button type="button" id="switchMode">Создать аккаунт</button>
     </div>
-   </div>
-   <div class="status" id="status">NEURA AI MAXIMUM · Готов к работе</div>
   </div>
- </main>
+</section>
+
+<div id="app" class="hidden">
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">NEURA <span>AI</span></div>
+    <button class="new-chat" id="newChat">＋ Новый чат</button>
+    <div class="side-label">История</div>
+    <div id="chatList"></div>
+    <div class="profile">
+      <div class="avatar" id="avatar">N</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">Пользователь</div>
+        <div class="profile-email" id="profileEmail"></div>
+      </div>
+      <button class="logout" id="logout" title="Выйти">↪</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:13px">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="top-title">NEURA AI MAXIMUM</div>
+      </div>
+      <div class="model-status"><span class="dot"></span> GLM 4.7 FLASH</div>
+    </header>
+
+    <div id="messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-mark">N</div>
+        <h1>Будущее начинается <span>здесь.</span></h1>
+        <p>Твой интеллектуальный помощник. Всегда готов к новым задачам.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Напиши современный сайт на HTML и CSS">Создать сайт</button>
+          <button class="suggestion" data-prompt="Объясни сложную тему простыми словами">Обучение</button>
+          <button class="suggestion" data-prompt="Помоги придумать интересный проект">Идеи</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" rows="1" placeholder="Спроси что-нибудь у NEURA AI..." required></textarea>
+        <button class="send" id="sendBtn" type="submit">↑</button>
+      </form>
+      <div class="disclaimer">NEURA AI может допускать ошибки. Проверяй важную информацию.</div>
+    </div>
+  </main>
 </div>
 
-<div class="modal hidden" id="codeModal">
- <div class="modal-card">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-   <h2>NEURA Code Studio</h2>
-   <button class="smallbtn" onclick="closeCode()">Закрыть ✕</button>
-  </div>
-  <p style="color:#9da9c0">Напиши HTML-код и нажми «Запустить».</p>
-  <textarea id="codeInput" placeholder="<!DOCTYPE html> ..."></textarea>
-  <button class="primary" onclick="runCode()">▶ Запустить код</button>
-  <iframe class="preview" id="codePreview" sandbox="allow-scripts"></iframe>
- </div>
-</div>
+<div id="toast" class="hidden"></div>
 
 <script>
-/*
-  ВАЖНО:
-  Замени адрес ниже на настоящий адрес своего Cloudflare Worker.
-*/
-const API = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+const API = "https://neura-ai-api.huyguy122.workers.dev";
 
-let token = sessionStorage.getItem("neura_token") || "";
-let currentChat = null;
-let messages = [];
-let webSearch = false;
-let lastAnswer = "";
-let isRegister = false;
-let uploadedImage = null;
+let token = localStorage.getItem("neura_token");
+let currentUser = null;
+let currentChatId = null;
+let sending = false;
+let authMode = "login";
 
 const $ = id => document.getElementById(id);
 
-async function request(path, options = {}) {
- const headers = options.headers || {};
- if (token) headers.Authorization = "Bearer " + token;
- if (!(options.body instanceof FormData) && options.body !== undefined) {
-  headers["Content-Type"] = "application/json";
- }
- const response = await fetch(API + path, {...options,headers});
- let data;
- try { data = await response.json(); }
- catch { throw new Error("Сервер вернул неправильный ответ."); }
- if (!response.ok) throw new Error(data.error || data.message || "Ошибка сервера: " + response.status);
- return data;
-}
+async function api(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(token ? {"Authorization":"Bearer " + token} : {}),
+    ...(options.headers || {})
+  };
 
-function toggleAuth() {
- isRegister = !isRegister;
- $("registerFields").classList.toggle("hidden", !isRegister);
- $("authTitle").textContent = isRegister ? "Создай свой аккаунт" : "Войди в свой аккаунт";
- $("authButton").textContent = isRegister ? "Создать аккаунт" : "Войти";
- $("switchText").textContent = isRegister ? "Уже есть аккаунт?" : "Нет аккаунта?";
- document.querySelector(".auth-switch a").textContent = isRegister ? " Войти" : " Зарегистрироваться";
- $("authError").textContent = "";
-}
-
-async function authenticate() {
- const email = $("authEmail").value.trim();
- const password = $("authPassword").value;
- const name = $("authName").value.trim();
- $("authError").textContent = "";
- if (!email || !password) {
-  $("authError").textContent = "Заполни почту и пароль.";
-  return;
- }
- if (isRegister && !name) {
-  $("authError").textContent = "Введи своё имя.";
-  return;
- }
- $("authButton").disabled = true;
- $("authButton").textContent = "Подожди...";
- try {
-  const data = await request(isRegister ? "/api/register" : "/api/login", {
-   method:"POST",
-   body:JSON.stringify({name,email,password})
+  const response = await fetch(API + path, {
+    ...options,
+    headers
   });
-  token = data.token;
-  sessionStorage.setItem("neura_token",token);
-  $("authScreen").classList.add("hidden");
-  await loadChats();
- } catch(error) {
-  $("authError").textContent = error.message;
- } finally {
-  $("authButton").disabled = false;
-  $("authButton").textContent = isRegister ? "Создать аккаунт" : "Войти";
- }
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Сервер вернул непонятный ответ.");
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || "Ошибка запроса: " + response.status);
+  }
+  return data;
 }
 
-async function logout() {
- try { await request("/api/logout",{method:"POST"}); } catch(e) {}
- token = "";
- sessionStorage.removeItem("neura_token");
- $("authScreen").classList.remove("hidden");
- $("authPassword").value = "";
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => $("toast").classList.add("hidden"), 2800);
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const register = mode === "register";
+  $("nameField").classList.toggle("hidden", !register);
+  $("authTitle").textContent = register ? "Создать аккаунт" : "Добро пожаловать";
+  $("authSubtitle").textContent = register
+    ? "Присоединяйся к NEURA AI."
+    : "Войди в свой аккаунт NEURA AI.";
+  $("authSubmit").textContent = register ? "СОЗДАТЬ АККАУНТ" : "ВОЙТИ";
+  $("switchText").textContent = register ? "Уже есть аккаунт?" : "Нет аккаунта?";
+  $("switchMode").textContent = register ? "Войти" : "Создать аккаунт";
+  $("password").autocomplete = register ? "new-password" : "current-password";
+  $("authError").textContent = "";
+}
+
+$("switchMode").onclick = () => {
+  setAuthMode(authMode === "login" ? "register" : "login");
+};
+
+$("authForm").onsubmit = async event => {
+  event.preventDefault();
+  $("authSubmit").disabled = true;
+  $("authError").textContent = "Подключение...";
+  try {
+    const body = {
+      email: $("email").value.trim(),
+      password: $("password").value
+    };
+    if (authMode === "register") {
+      body.name = $("name").value.trim();
+    }
+    const data = await api(
+      authMode === "register" ? "/api/register" : "/api/login",
+      {method:"POST",body:JSON.stringify(body)}
+    );
+    token = data.token;
+    localStorage.setItem("neura_token", token);
+    currentUser = data.user;
+    await enterApp();
+  } catch (error) {
+    $("authError").textContent = error.message;
+  } finally {
+    $("authSubmit").disabled = false;
+  }
+};
+
+async function enterApp() {
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("profileName").textContent = currentUser.name;
+  $("profileEmail").textContent = currentUser.email;
+  $("avatar").textContent = (currentUser.name || "N").charAt(0).toUpperCase();
+  await loadChats();
+  showWelcome();
+}
+
+async function boot() {
+  if (!token) return;
+  try {
+    const data = await api("/api/me");
+    currentUser = data.user;
+    await enterApp();
+  } catch {
+    token = null;
+    localStorage.removeItem("neura_token");
+  }
+}
+boot();
+
+function showWelcome() {
+  $("messages").innerHTML = "";
+  const welcome = document.createElement("div");
+  welcome.className = "welcome";
+  welcome.id = "welcome";
+  welcome.innerHTML = `
+    <div class="welcome-mark">N</div>
+    <h1>Будущее начинается <span>здесь.</span></h1>
+    <p>Твой интеллектуальный помощник. Всегда готов к новым задачам.</p>
+    <div class="suggestions">
+      <button class="suggestion" data-prompt="Напиши современный сайт на HTML и CSS">Создать сайт</button>
+      <button class="suggestion" data-prompt="Объясни сложную тему простыми словами">Обучение</button>
+      <button class="suggestion" data-prompt="Помоги придумать интересный проект">Идеи</button>
+    </div>`;
+  $("messages").appendChild(welcome);
+  welcome.querySelectorAll("[data-prompt]").forEach(button => {
+    button.onclick = () => {
+      $("prompt").value = button.dataset.prompt;
+      $("prompt").focus();
+    };
+  });
+}
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.onclick = () => {
+    $("prompt").value = button.dataset.prompt;
+    $("prompt").focus();
+  };
+});
+
+function addMessage(role, content) {
+  $("welcome")?.remove();
+
+  const message = document.createElement("div");
+  message.className = "message " + role;
+
+  const avatar = document.createElement("div");
+  avatar.className = "msg-avatar";
+  avatar.textContent = role === "user" ? "YOU" : "N";
+
+  const body = document.createElement("div");
+  body.className = "msg-content";
+
+  const head = document.createElement("div");
+  head.className = "msg-head";
+  head.textContent = role === "user" ? "ТЫ" : "NEURA AI";
+
+  const text = document.createElement("div");
+  text.className = "msg-text";
+  text.textContent = content;
+
+  body.append(head, text);
+
+  if (role === "assistant") {
+    const copy = document.createElement("button");
+    copy.className = "copy-btn";
+    copy.textContent = "▢ Копировать";
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(content);
+        toast("Ответ скопирован");
+      } catch {
+        toast("Не удалось скопировать");
+      }
+    };
+    body.appendChild(copy);
+  }
+
+  message.append(avatar, body);
+  $("messages").appendChild(message);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  return message;
 }
 
 async function loadChats() {
- try {
-  const data = await request("/api/chats");
-  const chats = data.chats || data || [];
-  $("chatList").innerHTML = "";
-  chats.forEach(chat => {
-   const item = document.createElement("div");
-   item.className = "chatitem";
-   item.textContent = chat.title || "Новый чат";
-   item.onclick = () => openChat(chat.id);
-   $("chatList").appendChild(item);
-  });
- } catch(error) {
-  setStatus("Не удалось загрузить историю: " + error.message);
- }
-}
-
-async function newChat() {
- currentChat = null;
- messages = [];
- $("messages").innerHTML = `
-  <div class="welcome" id="welcome">
-   <h1>Новый чат <span class="gradient">NEURA AI</span></h1>
-   <p>Чем я могу помочь?</p>
-  </div>`;
- $("prompt").focus();
-}
-
-async function openChat(id) {
- currentChat = id;
- messages = [];
- $("messages").innerHTML = "";
- try {
-  const data = await request("/api/chats/" + encodeURIComponent(id) + "/messages");
-  messages = data.messages || [];
-  messages.forEach(m => addMessage(m.role,m.content,false));
-  $("messages").scrollTop = $("messages").scrollHeight;
- } catch(error) {
-  setStatus(error.message);
- }
-}
-
-function addMessage(role,content,scroll=true) {
- $("welcome")?.remove();
- const el = document.createElement("div");
- el.className = "message " + (role === "user" ? "user" : "ai");
- const label = document.createElement("strong");
- label.textContent = role === "user" ? "ТЫ" : "NEURA AI";
- const body = document.createElement("div");
- body.textContent = content;
- el.append(label,body);
- $("messages").appendChild(el);
- if(scroll) $("messages").scrollTop = $("messages").scrollHeight;
-}
-
-async function sendMessage() {
- const text = $("prompt").value.trim();
- if (!text) return;
- $("prompt").value = "";
- addMessage("user",text);
- messages.push({role:"user",content:text});
- $("sendButton").disabled = true;
- setStatus("NEURA AI думает...");
- try {
-  const data = await request("/api/chat",{
-   method:"POST",
-   body:JSON.stringify({
-    chatId:currentChat,
-    messages,
-    model:$("model").value,
-    webSearch,
-    imageData:uploadedImage
-   })
-  });
-  const reply = data.reply || "Ответ не получен.";
-  lastAnswer = reply;
-  addMessage("assistant",reply);
-  messages.push({role:"assistant",content:reply});
-  if(data.chatId) currentChat = data.chatId;
-  uploadedImage = null;
-  setStatus("Готово");
-  await loadChats();
- } catch(error) {
-  addMessage("assistant","Ошибка: " + error.message);
-  setStatus("Ошибка соединения");
- } finally {
-  $("sendButton").disabled = false;
- }
-}
-
-function toggleSearch() {
- webSearch = !webSearch;
- $("searchButton").textContent = webSearch ? "Поиск: вкл." : "Поиск: выкл.";
- $("searchButton").style.background = webSearch ? "#5943a8" : "#222d42";
-}
-
-async function uploadFile(file) {
- if(!file) return;
- setStatus("Загружаю файл...");
- try {
-  const form = new FormData();
-  form.append("file",file);
-  const data = await request("/api/upload",{method:"POST",body:form});
-  if(file.type.startsWith("image/")) {
-   const reader = new FileReader();
-   reader.onload = () => {
-    uploadedImage = reader.result;
-    setStatus("Фото прикреплено. Напиши, что нужно с ним сделать.");
-   };
-   reader.readAsDataURL(file);
-  } else {
-   setStatus("Файл загружен: " + file.name);
-   $("prompt").value += ( $("prompt").value ? "\n" : "" ) + "Мой файл: " + (data.fileId || data.id || file.name);
+  try {
+    const data = await api("/api/chats");
+    $("chatList").innerHTML = "";
+    (data.chats || []).forEach(chat => {
+      const item = document.createElement("div");
+      item.className = "chat-item" + (chat.id === currentChatId ? " active" : "");
+      item.textContent = chat.title || "Новый чат";
+      item.title = chat.title || "Новый чат";
+      item.onclick = () => openChat(chat.id);
+      $("chatList").appendChild(item);
+    });
+  } catch (error) {
+    toast(error.message);
   }
- } catch(error) {
-  setStatus("Не удалось загрузить файл: " + error.message);
- }
- $("fileInput").value = "";
 }
 
-async function generateImage() {
- const prompt = $("prompt").value.trim();
- if(!prompt) {
-  setStatus("Сначала напиши описание изображения.");
-  return;
- }
- setStatus("Создаю изображение...");
- try {
-  const data = await request("/api/image",{
-   method:"POST",
-   body:JSON.stringify({prompt})
-  });
-  const fileId = data.fileId || data.id;
-  if(!fileId) throw new Error("Сервер не вернул ID изображения.");
-  const url = API + "/api/files/" + encodeURIComponent(fileId);
-  const el = document.createElement("div");
-  el.className = "message ai";
-  const label = document.createElement("strong");
-  label.textContent = "NEURA AI · ИЗОБРАЖЕНИЕ";
-  const img = document.createElement("img");
-  img.src = url;
-  img.style.maxWidth = "100%";
-  img.style.borderRadius = "12px";
-  img.alt = "Созданное изображение";
-  el.append(label,img);
-  $("messages").appendChild(el);
-  $("messages").scrollTop = $("messages").scrollHeight;
-  setStatus("Изображение создано");
- } catch(error) {
-  setStatus("Ошибка генерации: " + error.message);
- }
+async function openChat(chatId) {
+  currentChatId = chatId;
+  closeSidebar();
+  try {
+    const data = await api("/api/chats/" + encodeURIComponent(chatId) + "/messages");
+    $("messages").innerHTML = "";
+    (data.messages || []).forEach(message => {
+      if (message.role === "user" || message.role === "assistant") {
+        addMessage(message.role, message.content);
+      }
+    });
+    await loadChats();
+  } catch (error) {
+    toast(error.message);
+  }
 }
 
-function startVoice() {
- const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
- if(!SpeechRecognition) {
-  setStatus("Голосовой ввод не поддерживается этим браузером.");
-  return;
- }
- const recognition = new SpeechRecognition();
- recognition.lang = "ru-RU";
- recognition.interimResults = false;
- recognition.onresult = event => {
-  $("prompt").value += event.results[0][0].transcript;
- };
- recognition.onerror = () => setStatus("Не удалось распознать речь.");
- recognition.start();
- setStatus("Слушаю...");
-}
+$("newChat").onclick = () => {
+  currentChatId = null;
+  showWelcome();
+  loadChats();
+  closeSidebar();
+  $("prompt").focus();
+};
 
-function speakLast() {
- if(!lastAnswer) {
-  setStatus("Пока нечего озвучивать.");
-  return;
- }
- if(!("speechSynthesis" in window)) {
-  setStatus("Озвучивание не поддерживается.");
-  return;
- }
- speechSynthesis.cancel();
- const utterance = new SpeechSynthesisUtterance(lastAnswer);
- utterance.lang = "ru-RU";
- speechSynthesis.speak(utterance);
+function closeSidebar() {
+  $("sidebar").classList.remove("open");
+  $("overlay").classList.remove("show");
 }
+$("menuBtn").onclick = () => {
+  $("sidebar").classList.add("open");
+  $("overlay").classList.add("show");
+};
+$("overlay").onclick = closeSidebar;
 
-function openCode() {
- $("codeModal").classList.remove("hidden");
-}
-function closeCode() {
- $("codeModal").classList.add("hidden");
-}
-function runCode() {
- const code = $("codeInput").value;
- $("codePreview").srcdoc = code;
-}
-function setStatus(text) {
- $("status").textContent = text;
-}
+$("logout").onclick = async () => {
+  try {
+    await api("/api/logout", {method:"POST",body:"{}"});
+  } catch {}
+  localStorage.removeItem("neura_token");
+  token = null;
+  currentUser = null;
+  currentChatId = null;
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+  $("password").value = "";
+  setAuthMode("login");
+};
 
-$("prompt").addEventListener("keydown",event=>{
- if(event.key === "Enter" && !event.shiftKey) {
-  event.preventDefault();
-  sendMessage();
- }
+$("prompt").addEventListener("input", () => {
+  const input = $("prompt");
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight,180) + "px";
 });
 
-async function startApp() {
- if(!token) return;
- try {
-  await request("/api/me");
-  $("authScreen").classList.add("hidden");
-  await loadChats();
- } catch(error) {
-  token = "";
-  sessionStorage.removeItem("neura_token");
- }
-}
-startApp();
+$("prompt").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    $("chatForm").requestSubmit();
+  }
+});
+
+$("chatForm").onsubmit = async event => {
+  event.preventDefault();
+  const text = $("prompt").value.trim();
+  if (!text || sending) return;
+
+  sending = true;
+  $("sendBtn").disabled = true;
+  $("prompt").value = "";
+  $("prompt").style.height = "auto";
+
+  addMessage("user", text);
+  const typing = addMessage("assistant", "NEURA AI думает...");
+  typing.querySelector(".msg-text").classList.add("typing");
+
+  try {
+    const history = [...$("messages").querySelectorAll(".message")]
+      .filter(message => !message.querySelector(".typing"))
+      .map(message => ({
+        role: message.classList.contains("user") ? "user" : "assistant",
+        content: message.querySelector(".msg-text").textContent
+      }));
+
+    const data = await api("/api/chat", {
+      method:"POST",
+      body:JSON.stringify({
+        chatId:currentChatId,
+        messages:history
+      })
+    });
+
+    currentChatId = data.chatId;
+    typing.remove();
+    addMessage("assistant", data.reply);
+    await loadChats();
+
+  } catch (error) {
+    typing.remove();
+    addMessage("assistant", "Не удалось получить ответ.\n\n" + error.message);
+  } finally {
+    sending = false;
+    $("sendBtn").disabled = false;
+    $("prompt").focus();
+  }
+};
 </script>
 </body>
 </html>
