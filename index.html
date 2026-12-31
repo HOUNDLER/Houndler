@@ -105,6 +105,12 @@ button{cursor:pointer}
 .editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .empty{color:#888;font-size:13px;padding:12px 2px}
 hr.line{border:0;border-top:1px solid #333;margin:16px 0}
+.dev-route{font-family:monospace;font-size:12px;color:#ddd;overflow-wrap:anywhere}
+.dev-status{padding:12px;border:1px solid #333;background:#191919;border-radius:10px;margin-top:10px;color:#aaa;line-height:1.5}
+.dev-status.success{border-color:#777;color:#fff}
+.dev-status.error{border-color:#777;color:#aaa}
+.dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dev-grid .item{margin:0}
 @media(max-width:760px){
 .sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);width:280px}
 .sidebar.open{transform:translateX(0)}
@@ -113,6 +119,7 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 .bubble{max-width:87%;font-size:14px}
 .welcome h1{font-size:29px}
 .tree{font-size:29px;right:5px;bottom:75px}
+.dev-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -191,7 +198,6 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <section class="page" id="page-bots">
 <h1>BOT STUDIO</h1>
 <p>Создавай Telegram-ботов и настраивай собственные команды.</p>
-
 <div class="panel">
 <h3>Создать Telegram-бота</h3>
 <input class="field" id="botName" placeholder="Название бота">
@@ -199,13 +205,11 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <p style="font-size:12px;color:#888;margin-top:7px">Токен отправляется на твой Worker. Не публикуй его в GitHub.</p>
 <button class="action" id="createBotButton" onclick="createBot()">Создать бота</button>
 </div>
-
 <div class="panel">
 <h3>Мои Telegram-боты</h3>
 <div id="botsList">Загрузка списка...</div>
 <button class="action dark" onclick="loadBots()">Обновить</button>
 </div>
-
 <div class="panel" id="commandPanel" style="display:none">
 <h3 id="commandPanelTitle">Команды бота</h3>
 <p class="editor-help">Создавай команды, которые будут выполняться в Telegram. Например, /registr или /switcher.</p>
@@ -257,10 +261,83 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <div id="adminUsers">Загрузка...</div>
 <button class="action dark" onclick="loadAdminUsers()">Обновить</button>
 </div>
-<div class="panel">
+<div class="panel" style="cursor:pointer" onclick="openDeveloperKit()">
 <h3>Комплект разработчика</h3>
-<p class="editor-help">Административный раздел NEURA AI.</p>
+<p class="editor-help">API, диагностика, документация и инструменты NEURA AI.</p>
+<button class="action" type="button" onclick="event.stopPropagation();openDeveloperKit()">Открыть комплект разработчика →</button>
 </div>
+</section>
+
+<section class="page" id="page-developer">
+<h1>Комплект разработчика</h1>
+<p>Инструменты и техническая информация NEURA AI.</p>
+
+<div class="panel">
+<h3>Панель разработчика</h3>
+<p class="editor-help">Доступ разрешён только администратору.</p>
+<div class="dev-grid">
+<div class="item">
+<small>ADMIN EMAIL</small>
+<div class="item-title" id="devEmail">Загрузка...</div>
+</div>
+<div class="item">
+<small>ACCOUNT ID</small>
+<div class="item-title" id="devId">Загрузка...</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>API NEURA AI</h3>
+<p class="editor-help">Основной адрес серверного API.</p>
+<div class="item">
+<div class="dev-route" id="devApiUrl">https://neura-ai-api.huyguy122.workers.dev</div>
+</div>
+<button class="action" onclick="copyDeveloperApi()">Копировать API URL</button>
+</div>
+
+<div class="panel">
+<h3>Проверка подключения</h3>
+<p class="editor-help">Проверяет авторизованное соединение сайта с Cloudflare Worker через endpoint /api/me.</p>
+<button class="action" id="devCheckButton" onclick="checkDeveloperApi()">Проверить API</button>
+<div class="dev-status" id="devApiStatus">Проверка ещё не запускалась.</div>
+</div>
+
+<div class="panel">
+<h3>API-маршруты</h3>
+<p class="editor-help">Основные маршруты, используемые сайтом NEURA AI.</p>
+<div class="item"><div class="dev-route">POST /api/register</div><small>Регистрация пользователя</small></div>
+<div class="item"><div class="dev-route">POST /api/login</div><small>Вход в аккаунт</small></div>
+<div class="item"><div class="dev-route">POST /api/logout</div><small>Завершение сессии</small></div>
+<div class="item"><div class="dev-route">GET /api/me</div><small>Информация об авторизованном пользователе</small></div>
+<div class="item"><div class="dev-route">POST /api/chat</div><small>Отправка сообщения ИИ</small></div>
+<div class="item"><div class="dev-route">GET /api/chats</div><small>Список чатов</small></div>
+<div class="item"><div class="dev-route">GET /api/chats/:id/messages</div><small>Сообщения выбранного чата</small></div>
+<div class="item"><div class="dev-route">GET /api/bots</div><small>Список Telegram-ботов</small></div>
+<div class="item"><div class="dev-route">POST /api/bots</div><small>Создание Telegram-бота</small></div>
+<div class="item"><div class="dev-route">GET /api/admin/users</div><small>Пользователи для администратора</small></div>
+<div class="item"><div class="dev-route">POST /api/admin/block</div><small>Блокировка или разблокировка пользователя</small></div>
+</div>
+
+<div class="panel">
+<h3>Документация</h3>
+<p class="editor-help">Сайт отправляет запросы на Cloudflare Worker. Авторизация выполняется через Bearer-токен, который хранится в localStorage браузера.</p>
+<div class="item">
+<div class="item-title">Адрес API</div>
+<div class="dev-route">https://neura-ai-api.huyguy122.workers.dev</div>
+</div>
+<div class="item">
+<div class="item-title">Формат запросов</div>
+<small>JSON — Content-Type: application/json</small>
+</div>
+<div class="item">
+<div class="item-title">Авторизация</div>
+<small>Authorization: Bearer YOUR_SESSION_TOKEN</small>
+</div>
+<p class="editor-help">Не публикуй токены авторизации, пароли и секреты Worker в открытом доступе.</p>
+</div>
+
+<button class="action dark" onclick="showPage('admin',document.getElementById('adminNav'))">← Назад в администрирование</button>
 </section>
 
 </div>
@@ -421,8 +498,16 @@ document.getElementById("overlay").classList.remove("show");
 }
 
 function showPage(name,button){
+if(name==="admin"||name==="developer"){
+if(!currentUser?.isAdmin){
+toast("Нет доступа к административному разделу");
+return;
+}
+}
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById("page-"+name).classList.add("active");
+const page=document.getElementById("page-"+name);
+if(!page)return;
+page.classList.add("active");
 document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
 if(button)button.classList.add("active");
 
@@ -432,9 +517,10 @@ chats:"МОИ ЧАТЫ",
 bots:"BOT STUDIO",
 archive:"АРХИВ ПРОЕКТОВ",
 security:"БЕЗОПАСНОСТЬ",
-admin:"АДМИНИСТРИРОВАНИЕ"
+admin:"АДМИНИСТРИРОВАНИЕ",
+developer:"КОМПЛЕКТ РАЗРАБОТЧИКА"
 };
-document.getElementById("topTitle").textContent=titles[name];
+document.getElementById("topTitle").textContent=titles[name]||"NEURA AI";
 document.getElementById("composerWrap").style.display=name==="chat"?"block":"none";
 closeMenu();
 
@@ -442,6 +528,7 @@ if(name==="chats")loadChats();
 if(name==="archive")loadArchive();
 if(name==="bots")loadBots();
 if(name==="admin")loadAdminUsers();
+if(name==="developer")loadDeveloperInfo();
 }
 
 function newChat(){
@@ -812,6 +899,70 @@ await request("/api/admin/block",{method:"POST",body:JSON.stringify({email,block
 toast(blocked?"Пользователь заблокирован":"Пользователь разблокирован");
 loadAdminUsers();
 }catch(e){toast(e.message)}
+}
+
+/* Комплект разработчика */
+function openDeveloperKit(){
+if(!currentUser?.isAdmin){
+toast("Нет доступа");
+return;
+}
+showPage("developer",null);
+}
+
+function loadDeveloperInfo(){
+if(!currentUser?.isAdmin){
+toast("Нет доступа");
+showPage("chat",document.querySelector(".nav button"));
+return;
+}
+document.getElementById("devEmail").textContent=currentUser.email||"Неизвестно";
+document.getElementById("devId").textContent=currentUser.id||"Не получен";
+document.getElementById("devApiUrl").textContent=API;
+}
+
+async function copyDeveloperApi(){
+try{
+await navigator.clipboard.writeText(API);
+toast("Адрес API скопирован");
+}catch(e){
+const field=document.createElement("textarea");
+field.value=API;
+document.body.appendChild(field);
+field.select();
+try{
+document.execCommand("copy");
+toast("Адрес API скопирован");
+}catch(err){
+toast("Не удалось скопировать адрес");
+}
+field.remove();
+}
+}
+
+async function checkDeveloperApi(){
+if(!currentUser?.isAdmin){
+toast("Нет доступа");
+return;
+}
+const button=document.getElementById("devCheckButton");
+const status=document.getElementById("devApiStatus");
+button.disabled=true;
+button.textContent="Проверка...";
+status.className="dev-status";
+status.textContent="Отправляем запрос к Worker...";
+try{
+const data=await request("/api/me");
+const user=data.user||data;
+status.className="dev-status success";
+status.textContent="Worker ответил успешно. Авторизация работает. Аккаунт: "+(user.email||currentUser.email||"неизвестно");
+}catch(e){
+status.className="dev-status error";
+status.textContent="Проверка не пройдена: "+e.message;
+}finally{
+button.disabled=false;
+button.textContent="Проверить API";
+}
 }
 
 /* Новогодние эффекты */
