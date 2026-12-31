@@ -6,20 +6,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>NEURA AI — Intelligence Platform</title>
-
 <style>
 :root{--bg:#080808;--panel:#121212;--panel2:#191919;--border:#303030;--text:#f5f5f5;--muted:#999}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
+button,input,textarea{font:inherit}button{cursor:pointer}
 .app{display:flex;height:100dvh}
 .sidebar{width:270px;background:#0d0d0d;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px 13px;flex-shrink:0;z-index:20;transition:.3s}
 .logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:12px;margin-bottom:20px}
 .logo span{color:#888}
 .new-chat{width:100%;padding:13px;border:1px solid #555;border-radius:11px;background:#fff;color:#000;font-weight:bold}
 .nav{display:flex;flex-direction:column;gap:6px;margin-top:20px}
-.nav button{background:transparent;color:#aaa;border:1px solid transparent;padding:13px;border-radius:10px;text-align:left}
+.nav button{background:transparent;color:#aaa;border:1px solid transparent;padding:12px;border-radius:10px;text-align:left;font-size:13px}
 .nav button:hover,.nav button.active{background:#202020;color:#fff;border-color:#333}
 .sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:12px}
 .user-card{display:flex;align-items:center;gap:10px;padding:10px;color:#aaa;font-size:13px;overflow-wrap:anywhere}
@@ -27,11 +25,11 @@ button{cursor:pointer}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .topbar{height:65px;display:flex;align-items:center;padding:0 18px;gap:14px;border-bottom:1px solid var(--border);background:#101010;flex-shrink:0}
 .menu-btn{width:40px;height:40px;border-radius:10px;background:#1b1b1b;border:1px solid #333;color:white;font-size:20px}
-.top-title{font-weight:bold;letter-spacing:1px}
+.top-title{font-weight:bold;letter-spacing:1px;font-size:13px}
 .status{margin-left:auto;color:#999;font-size:12px}
 .status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ddd;margin-right:7px}
 .content{flex:1;overflow-y:auto;padding:25px 15px 20px}
-.page{display:none;max-width:850px;width:100%;margin:auto}
+.page{display:none;max-width:900px;width:100%;margin:auto}
 .page.active{display:block;animation:fade .25s}
 .chat-area{min-height:100%;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto;padding:40px 10px}
@@ -55,7 +53,7 @@ button{cursor:pointer}
 .bubble th,.bubble td{border:1px solid #444;padding:8px;text-align:left}
 .bubble th{background:#292929}
 .composer-wrap{padding:12px 15px 18px;background:#080808}
-.composer{max-width:850px;margin:auto;border:1px solid #444;background:#141414;border-radius:18px;padding:9px;display:flex;align-items:flex-end;gap:8px}
+.composer{max-width:900px;margin:auto;border:1px solid #444;background:#141414;border-radius:18px;padding:9px;display:flex;align-items:flex-end;gap:8px}
 .composer:focus-within{border-color:#888}
 .composer textarea{flex:1;min-width:0;resize:none;max-height:140px;background:transparent;border:0;outline:0;color:white;padding:12px 8px;font-size:14px}
 .composer textarea::placeholder{color:#777}
@@ -111,6 +109,14 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 .dev-status.error{border-color:#777;color:#aaa}
 .dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dev-grid .item{margin:0}
+.builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.builder-tile{background:#191919;border:1px solid #333;border-radius:12px;padding:15px;min-height:105px}
+.builder-tile strong{display:block;margin-bottom:8px}
+.builder-tile span{font-size:12px;color:#999;line-height:1.5}
+.preview-frame{width:100%;min-height:360px;background:#f4f4f4;color:#111;border:1px solid #555;border-radius:12px;padding:16px;overflow:auto}
+.preview-frame button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;margin:5px}
+.preview-frame input{padding:10px;border:1px solid #aaa;border-radius:7px;max-width:100%}
+.project-status{font-size:12px;color:#999;margin-top:8px}
 @media(max-width:760px){
 .sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);width:280px}
 .sidebar.open{transform:translateX(0)}
@@ -119,11 +125,10 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 .bubble{max-width:87%;font-size:14px}
 .welcome h1{font-size:29px}
 .tree{font-size:29px;right:5px;bottom:75px}
-.dev-grid{grid-template-columns:1fr}
+.dev-grid,.builder-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <div id="auth" class="auth-overlay">
@@ -147,20 +152,19 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <nav class="nav">
 <button class="active" onclick="showPage('chat',this)">◉ AI Chat</button>
 <button onclick="showPage('chats',this)">▤ Чаты</button>
-<button onclick="showPage('bots',this)">◇ Bot Studio</button>
-<button onclick="showPage('archive',this)">▣ Архив проектов</button>
+<button onclick="showPage('bots',this)">◇ Мои боты</button>
+<button onclick="showPage('miniapps',this)">▣ Мои Mini Apps</button>
+<button onclick="showPage('build',this)">✦ AI Build</button>
+<button onclick="showPage('editor',this)">⌘ Редактор</button>
+<button onclick="showPage('archive',this)">▤ Архив проектов</button>
 <button onclick="showPage('security',this)">⬡ Безопасность</button>
 <button id="adminNav" style="display:none" onclick="showPage('admin',this)">⚙ Администрирование</button>
 </nav>
 <div class="sidebar-bottom">
-<div class="user-card">
-<div class="avatar">N</div>
-<span id="userEmail">NEURA User</span>
-</div>
+<div class="user-card"><div class="avatar">N</div><span id="userEmail">NEURA User</span></div>
 <button class="nav" style="width:100%;text-align:left;padding:12px;color:#aaa;background:none;border:0" onclick="logout()">↪ Выйти</button>
 </div>
 </aside>
-
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
 <main class="main">
@@ -169,12 +173,10 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <div class="top-title" id="topTitle">NEURA AI</div>
 <div class="status">ONLINE</div>
 </header>
-
 <div class="garland" id="garland"></div>
 <div class="tree">🎄</div>
 
 <div class="content">
-
 <section class="page active" id="page-chat">
 <div class="chat-area">
 <div class="welcome" id="welcome">
@@ -187,45 +189,28 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 </section>
 
 <section class="page" id="page-chats">
-<h1>Мои чаты</h1>
-<p>Все сохранённые диалоги твоего аккаунта.</p>
-<div class="panel">
-<button class="action" onclick="newChat()">＋ Новый чат</button>
-<div id="chatsList">Загрузка чатов...</div>
-</div>
+<h1>Мои чаты</h1><p>Все сохранённые диалоги твоего аккаунта.</p>
+<div class="panel"><button class="action" onclick="newChat()">＋ Новый чат</button><div id="chatsList">Загрузка чатов...</div></div>
 </section>
 
 <section class="page" id="page-bots">
-<h1>BOT STUDIO</h1>
-<p>Создавай Telegram-ботов и настраивай собственные команды.</p>
+<h1>Мои боты</h1><p>Создавай Telegram-ботов и управляй командами.</p>
 <div class="panel">
-<h3>Создать Telegram-бота</h3>
+<h3>Подключить Telegram-бота</h3>
 <input class="field" id="botName" placeholder="Название бота">
 <input class="field" id="botToken" type="password" placeholder="Токен от BotFather">
-<p style="font-size:12px;color:#888;margin-top:7px">Токен отправляется на твой Worker. Не публикуй его в GitHub.</p>
-<button class="action" id="createBotButton" onclick="createBot()">Создать бота</button>
+<p class="editor-help">Токен отправляется на твой Worker. Не публикуй его в GitHub или сообщениях.</p>
+<button class="action" id="createBotButton" onclick="createBot()">Подключить бота</button>
 </div>
-<div class="panel">
-<h3>Мои Telegram-боты</h3>
-<div id="botsList">Загрузка списка...</div>
-<button class="action dark" onclick="loadBots()">Обновить</button>
-</div>
+<div class="panel"><h3>Подключённые боты</h3><div id="botsList">Загрузка списка...</div><button class="action dark" onclick="loadBots()">Обновить</button></div>
 <div class="panel" id="commandPanel" style="display:none">
 <h3 id="commandPanelTitle">Команды бота</h3>
-<p class="editor-help">Создавай команды, которые будут выполняться в Telegram. Например, /registr или /switcher.</p>
-<div id="commandsList"></div>
-<hr class="line">
+<p class="editor-help">Настрой команды Telegram-бота.</p>
+<div id="commandsList"></div><hr class="line">
 <h3 id="commandEditorTitle">Новая команда</h3>
-<input class="field" id="commandName" placeholder="Название команды, например registr">
-<p class="editor-help">Слеш писать не нужно. Для команды /registr введи registr.</p>
-<textarea class="code-editor" id="commandCode" spellcheck="false" placeholder='bot.sendMessage("Привет, {{first_name}}!");'></textarea>
-<div class="editor-help">
-Разрешённый синтаксис:<br>
-<code>bot.sendMessage("Привет!");</code><br>
-<code>bot.sendMessage(chatId, "Привет!");</code><br><br>
-Переменные: <code>{{first_name}}</code>, <code>{{username}}</code>, <code>{{chat_id}}</code>, <code>{{text}}</code>.
-<br>Произвольный JavaScript пока не исполняется.
-</div>
+<input class="field" id="commandName" placeholder="Название команды, например start">
+<textarea class="code-editor" id="commandCode" spellcheck="false" placeholder='bot.sendMessage("Привет!");'></textarea>
+<div class="editor-help">Поддерживаются только разрешённые Worker команды:<br><code>bot.sendMessage("Привет!");</code><br><code>bot.sendMessage(chatId, "Привет!");</code><br>Переменные: <code>{{first_name}}</code>, <code>{{username}}</code>, <code>{{chat_id}}</code>, <code>{{text}}</code>.</div>
 <div class="editor-actions">
 <button class="action" id="saveCommandButton" onclick="saveCommand()">Сохранить команду</button>
 <button class="action dark" onclick="resetCommandEditor()">Новая команда</button>
@@ -234,112 +219,116 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 </div>
 </section>
 
-<section class="page" id="page-archive">
-<h1>Архив проектов</h1>
-<p>История твоих диалогов и проектов.</p>
+<section class="page" id="page-miniapps">
+<h1>Мои Mini Apps</h1>
+<p>Твои проекты Telegram Mini Apps и приложения, созданные через AI Build.</p>
 <div class="panel">
-<div id="archiveList">Загрузка архива...</div>
-<button class="action dark" onclick="loadArchive()">Обновить</button>
+<h3>Создать Mini App</h3>
+<p class="editor-help">Начни с описания идеи. AI Build поможет составить структуру проекта.</p>
+<button class="action" onclick="showPage('build',document.getElementById('navBuild'))">＋ Создать через AI Build</button>
 </div>
+<div class="panel">
+<h3>Мои проекты</h3>
+<div id="projectsList"></div>
+<button class="action dark" onclick="loadProjects()">Обновить список</button>
+</div>
+</section>
+
+<section class="page" id="page-build">
+<h1>AI Build</h1>
+<p>Опиши словами, что хочешь создать. Конструктор подготовит структуру и предварительный макет.</p>
+<div class="panel">
+<h3>Что хотите создать в вашем Mini App?</h3>
+<textarea class="field" id="buildPrompt" rows="5" placeholder="Например: создай Mini App с магазином виртуальных звёзд, профилем пользователя и каталогом товаров."></textarea>
+<p class="editor-help">Добавляй только те функции, которые действительно нужны проекту. Баланс, магазин, задания и другие системы не добавляются автоматически.</p>
+<button class="action" id="buildButton" onclick="buildProject()">✦ Создать проект</button>
+<div id="buildStatus" class="project-status"></div>
+</div>
+<div class="panel">
+<h3>Примеры запросов</h3>
+<div class="item"><div class="item-title">Бот поддержки</div><small>Создать Telegram-бота с меню поддержки и обращениями.</small><button class="action dark" onclick="useBuildExample('Создай Telegram Mini App для службы поддержки с главной страницей, формой обращения и списком часто задаваемых вопросов.')">Использовать</button></div>
+<div class="item"><div class="item-title">Магазин</div><small>Каталог товаров, карточки и виртуальная система звёзд, если она нужна.</small><button class="action dark" onclick="useBuildExample('Создай Mini App магазина виртуальных звёзд. Добавь каталог, карточки товаров, профиль и виртуальный баланс звёзд.')">Использовать</button></div>
+<div class="item"><div class="item-title">Игра</div><small>Игровой интерфейс и только указанные игровые механики.</small><button class="action dark" onclick="useBuildExample('Создай простую игру с игровым экраном, кнопкой начала и системой очков. Без ставок и реальных денег.')">Использовать</button></div>
+<div class="item"><div class="item-title">Система заданий</div><small>Задания, прогресс и награды по описанию.</small><button class="action dark" onclick="useBuildExample('Создай Mini App с системой заданий, прогрессом выполнения и виртуальными наградами.')">Использовать</button></div>
+</div>
+<div class="panel">
+<h3>Текущий проект</h3>
+<div id="currentProjectInfo" class="empty">Пока проект не создан.</div>
+</div>
+</section>
+
+<section class="page" id="page-editor">
+<h1>Редактор проекта</h1>
+<p>Изменяй название, описание и содержимое текущего черновика.</p>
+<div class="panel">
+<h3>Настройки проекта</h3>
+<input class="field" id="projectName" placeholder="Название проекта">
+<textarea class="field" id="projectDescription" rows="4" placeholder="Описание проекта"></textarea>
+<button class="action" onclick="saveProjectDetails()">Сохранить изменения</button>
+<button class="action dark" onclick="showPage('build',null)">Вернуться в AI Build</button>
+</div>
+<div class="panel">
+<h3>HTML-макет</h3>
+<p class="editor-help">Это локальный макет предпросмотра. Он пока не публикуется в Telegram и не загружается на сервер.</p>
+<textarea class="code-editor" id="projectHtml" spellcheck="false" placeholder="Здесь появится HTML-макет проекта."></textarea>
+<div class="editor-actions">
+<button class="action" onclick="updatePreview()">Обновить предпросмотр</button>
+<button class="action dark" onclick="saveProjectDetails()">Сохранить черновик</button>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-preview">
+<h1>Предпросмотр</h1>
+<p>Проверка внешнего вида текущего проекта.</p>
+<div class="panel">
+<div class="preview-frame" id="previewFrame">
+<div style="text-align:center;padding:55px 10px">
+<h2>NEURA MINI APP</h2><p style="margin:15px;color:#555">Создай проект через AI Build, чтобы увидеть макет.</p>
+</div>
+</div>
+<div class="project-status" id="previewStatus">Предпросмотр локального черновика.</div>
+</div>
+<div class="panel">
+<h3>Публикация</h3>
+<p class="editor-help">Публикация пока не активна: для неё нужно подключить API проектов в Cloudflare Worker и настроить размещение Mini App.</p>
+<button class="action dark" disabled>Опубликовать Mini App — скоро</button>
+</div>
+</section>
+
+<section class="page" id="page-archive">
+<h1>Архив проектов</h1><p>История твоих диалогов и локальных черновиков.</p>
+<div class="panel"><div id="archiveList">Загрузка архива...</div><button class="action dark" onclick="loadArchive()">Обновить</button></div>
 </section>
 
 <section class="page" id="page-security">
-<h1>Безопасность</h1>
-<p>Управление доступом к аккаунту.</p>
-<div class="panel">
-<h3>Аккаунт</h3>
-<p id="securityEmail">Пользователь</p>
-<button class="action" onclick="logout()">Выйти из аккаунта</button>
-</div>
+<h1>Безопасность</h1><p>Управление доступом к аккаунту.</p>
+<div class="panel"><h3>Аккаунт</h3><p id="securityEmail">Пользователь</p><button class="action" onclick="logout()">Выйти из аккаунта</button></div>
 </section>
 
 <section class="page" id="page-admin">
-<h1>Администрирование</h1>
-<p>Управление пользователями NEURA AI.</p>
-<div class="panel">
-<h3>Пользователи</h3>
-<div id="adminUsers">Загрузка...</div>
-<button class="action dark" onclick="loadAdminUsers()">Обновить</button>
-</div>
-<div class="panel" style="cursor:pointer" onclick="openDeveloperKit()">
-<h3>Комплект разработчика</h3>
-<p class="editor-help">API, диагностика, документация и инструменты NEURA AI.</p>
-<button class="action" type="button" onclick="event.stopPropagation();openDeveloperKit()">Открыть комплект разработчика →</button>
-</div>
+<h1>Администрирование</h1><p>Управление пользователями NEURA AI.</p>
+<div class="panel"><h3>Пользователи</h3><div id="adminUsers">Загрузка...</div><button class="action dark" onclick="loadAdminUsers()">Обновить</button></div>
+<div class="panel"><h3>Комплект разработчика</h3><p class="editor-help">API, диагностика, документация и инструменты NEURA AI.</p><button class="action" onclick="openDeveloperKit()">Открыть комплект разработчика →</button></div>
 </section>
 
 <section class="page" id="page-developer">
-<h1>Комплект разработчика</h1>
-<p>Инструменты и техническая информация NEURA AI.</p>
-
-<div class="panel">
-<h3>Панель разработчика</h3>
-<p class="editor-help">Доступ разрешён только администратору.</p>
-<div class="dev-grid">
-<div class="item">
-<small>ADMIN EMAIL</small>
-<div class="item-title" id="devEmail">Загрузка...</div>
-</div>
-<div class="item">
-<small>ACCOUNT ID</small>
-<div class="item-title" id="devId">Загрузка...</div>
-</div>
-</div>
-</div>
-
-<div class="panel">
-<h3>API NEURA AI</h3>
-<p class="editor-help">Основной адрес серверного API.</p>
-<div class="item">
-<div class="dev-route" id="devApiUrl">https://neura-ai-api.huyguy122.workers.dev</div>
-</div>
-<button class="action" onclick="copyDeveloperApi()">Копировать API URL</button>
-</div>
-
-<div class="panel">
-<h3>Проверка подключения</h3>
-<p class="editor-help">Проверяет авторизованное соединение сайта с Cloudflare Worker через endpoint /api/me.</p>
-<button class="action" id="devCheckButton" onclick="checkDeveloperApi()">Проверить API</button>
-<div class="dev-status" id="devApiStatus">Проверка ещё не запускалась.</div>
-</div>
-
-<div class="panel">
-<h3>API-маршруты</h3>
-<p class="editor-help">Основные маршруты, используемые сайтом NEURA AI.</p>
-<div class="item"><div class="dev-route">POST /api/register</div><small>Регистрация пользователя</small></div>
-<div class="item"><div class="dev-route">POST /api/login</div><small>Вход в аккаунт</small></div>
-<div class="item"><div class="dev-route">POST /api/logout</div><small>Завершение сессии</small></div>
-<div class="item"><div class="dev-route">GET /api/me</div><small>Информация об авторизованном пользователе</small></div>
-<div class="item"><div class="dev-route">POST /api/chat</div><small>Отправка сообщения ИИ</small></div>
+<h1>Комплект разработчика</h1><p>Инструменты и техническая информация NEURA AI.</p>
+<div class="panel"><h3>Панель разработчика</h3><div class="dev-grid"><div class="item"><small>ADMIN EMAIL</small><div class="item-title" id="devEmail">Загрузка...</div></div><div class="item"><small>ACCOUNT ID</small><div class="item-title" id="devId">Загрузка...</div></div></div></div>
+<div class="panel"><h3>API NEURA AI</h3><div class="item"><div class="dev-route" id="devApiUrl"></div></div><button class="action" onclick="copyDeveloperApi()">Копировать API URL</button></div>
+<div class="panel"><h3>Проверка подключения</h3><button class="action" id="devCheckButton" onclick="checkDeveloperApi()">Проверить API</button><div class="dev-status" id="devApiStatus">Проверка ещё не запускалась.</div></div>
+<div class="panel"><h3>API-маршруты</h3>
+<div class="item"><div class="dev-route">POST /api/register</div><small>Регистрация</small></div>
+<div class="item"><div class="dev-route">POST /api/login</div><small>Вход</small></div>
+<div class="item"><div class="dev-route">POST /api/logout</div><small>Выход</small></div>
+<div class="item"><div class="dev-route">GET /api/me</div><small>Текущий пользователь</small></div>
+<div class="item"><div class="dev-route">POST /api/chat</div><small>Сообщения ИИ</small></div>
 <div class="item"><div class="dev-route">GET /api/chats</div><small>Список чатов</small></div>
-<div class="item"><div class="dev-route">GET /api/chats/:id/messages</div><small>Сообщения выбранного чата</small></div>
-<div class="item"><div class="dev-route">GET /api/bots</div><small>Список Telegram-ботов</small></div>
+<div class="item"><div class="dev-route">GET /api/bots</div><small>Список ботов</small></div>
 <div class="item"><div class="dev-route">POST /api/bots</div><small>Создание Telegram-бота</small></div>
-<div class="item"><div class="dev-route">GET /api/admin/users</div><small>Пользователи для администратора</small></div>
-<div class="item"><div class="dev-route">POST /api/admin/block</div><small>Блокировка или разблокировка пользователя</small></div>
 </div>
-
-<div class="panel">
-<h3>Документация</h3>
-<p class="editor-help">Сайт отправляет запросы на Cloudflare Worker. Авторизация выполняется через Bearer-токен, который хранится в localStorage браузера.</p>
-<div class="item">
-<div class="item-title">Адрес API</div>
-<div class="dev-route">https://neura-ai-api.huyguy122.workers.dev</div>
-</div>
-<div class="item">
-<div class="item-title">Формат запросов</div>
-<small>JSON — Content-Type: application/json</small>
-</div>
-<div class="item">
-<div class="item-title">Авторизация</div>
-<small>Authorization: Bearer YOUR_SESSION_TOKEN</small>
-</div>
-<p class="editor-help">Не публикуй токены авторизации, пароли и секреты Worker в открытом доступе.</p>
-</div>
-
-<button class="action dark" onclick="showPage('admin',document.getElementById('adminNav'))">← Назад в администрирование</button>
+<button class="action dark" onclick="showPage('admin',document.getElementById('adminNav'))">← Назад</button>
 </section>
-
 </div>
 
 <div class="composer-wrap" id="composerWrap">
@@ -351,59 +340,33 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 </div>
 </main>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 const API="https://neura-ai-api.huyguy122.workers.dev";
 const TOKEN_KEY="neura_auth_token";
+const PROJECT_KEY="neura_local_projects";
+let currentChatId=null,chatHistory=[],currentUser=null,busy=false,toastTimer=null;
+let selectedBotId=null,editingCommandId=null,currentProjectId=null;
 
-let currentChatId=null;
-let chatHistory=[];
-let currentUser=null;
-let busy=false;
-let toastTimer=null;
-let selectedBotId=null;
-let editingCommandId=null;
-let registerMode=false;
-
-function getToken(){
-try{return localStorage.getItem(TOKEN_KEY)}catch(e){return null}
-}
-function saveToken(token){
-if(!token)throw new Error("Сервер не вернул токен авторизации");
-localStorage.setItem(TOKEN_KEY,token);
-}
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)}catch(e){return null}}
+function saveToken(token){if(!token)throw new Error("Сервер не вернул токен авторизации");localStorage.setItem(TOKEN_KEY,token)}
 function clearToken(){localStorage.removeItem(TOKEN_KEY)}
-
 function toast(message){
-const el=document.getElementById("toast");
-el.textContent=message;
-el.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>el.classList.remove("show"),3500);
+const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");
+clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3500);
 }
-
 async function request(path,options={}){
 const headers={"Content-Type":"application/json",...(options.headers||{})};
-const token=getToken();
-if(token)headers.Authorization="Bearer "+token;
-
+const token=getToken();if(token)headers.Authorization="Bearer "+token;
 const response=await fetch(API+path,{...options,credentials:"omit",headers});
 const data=await response.json().catch(()=>({}));
-
-if(response.status===401){
-clearToken();
-currentUser=null;
-document.getElementById("auth").style.display="flex";
-throw new Error(data.message||"Требуется авторизация");
-}
+if(response.status===401){clearToken();currentUser=null;document.getElementById("auth").style.display="flex";throw new Error(data.message||"Требуется авторизация")}
 if(!response.ok)throw new Error(data.message||data.error||data.details||"Ошибка сервера");
 return data;
 }
 
 function toggleRegister(){
-registerMode=true;
 document.getElementById("name").style.display="block";
 document.getElementById("loginButton").textContent="Создать аккаунт";
 document.getElementById("loginButton").onclick=()=>authenticate("register");
@@ -411,578 +374,404 @@ document.getElementById("registerButton").style.display="none";
 document.getElementById("backLoginButton").style.display="block";
 }
 function toggleLogin(){
-registerMode=false;
 document.getElementById("name").style.display="none";
 document.getElementById("loginButton").textContent="Войти";
 document.getElementById("loginButton").onclick=()=>authenticate("login");
 document.getElementById("registerButton").style.display="block";
 document.getElementById("backLoginButton").style.display="none";
 }
-
 async function authenticate(type){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 const name=document.getElementById("name").value.trim();
-const login=document.getElementById("loginButton");
-const register=document.getElementById("registerButton");
-
+const login=document.getElementById("loginButton"),register=document.getElementById("registerButton");
 if(!email||!password)return toast("Заполни почту и пароль");
 if(password.length<8)return toast("Пароль должен содержать минимум 8 символов");
 if(type==="register"&&!name)return toast("Введи своё имя");
-
-login.disabled=true;
-register.disabled=true;
-
+login.disabled=true;register.disabled=true;
 try{
-const body={email,password};
-if(type==="register")body.name=name;
-
-const data=await request("/api/"+type,{
-method:"POST",
-body:JSON.stringify(body)
-});
+const body={email,password};if(type==="register")body.name=name;
+const data=await request("/api/"+type,{method:"POST",body:JSON.stringify(body)});
 saveToken(data.token||data.accessToken||data.sessionToken);
-currentUser=data.user||{email};
-showApp();
-document.getElementById("password").value="";
+currentUser=data.user||{email};showApp();document.getElementById("password").value="";
 toast(type==="login"?"Вход выполнен":"Аккаунт создан");
 }catch(e){toast(e.message)}
 finally{login.disabled=false;register.disabled=false}
 }
-
 async function checkSession(){
-if(!getToken()){
-document.getElementById("auth").style.display="flex";
-return;
+if(!getToken()){document.getElementById("auth").style.display="flex";return}
+try{const data=await request("/api/me");currentUser=data.user||data;showApp()}
+catch(e){clearToken();document.getElementById("auth").style.display="flex"}
 }
-try{
-const data=await request("/api/me");
-currentUser=data.user||data;
-showApp();
-}catch(e){
-clearToken();
-document.getElementById("auth").style.display="flex";
-}
-}
-
 function showApp(){
 document.getElementById("auth").style.display="none";
 const email=currentUser?.email||"NEURA User";
 document.getElementById("userEmail").textContent=email;
 document.getElementById("securityEmail").textContent=email;
 document.getElementById("adminNav").style.display=currentUser?.isAdmin?"block":"none";
-loadChats();
-loadBots();
+loadChats();loadBots();loadProjects();
 }
-
 async function logout(){
 try{await request("/api/logout",{method:"POST",body:"{}"})}catch(e){}
-clearToken();
-currentUser=null;
-currentChatId=null;
-chatHistory=[];
+clearToken();currentUser=null;currentChatId=null;chatHistory=[];
 document.getElementById("messages").innerHTML="";
 document.getElementById("welcome").style.display="block";
 document.getElementById("auth").style.display="flex";
-document.getElementById("password").value="";
-toast("Выход выполнен");
+document.getElementById("password").value="";toast("Выход выполнен");
 }
-
-function toggleMenu(){
-document.getElementById("sidebar").classList.toggle("open");
-document.getElementById("overlay").classList.toggle("show");
-}
-function closeMenu(){
-document.getElementById("sidebar").classList.remove("open");
-document.getElementById("overlay").classList.remove("show");
-}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open");document.getElementById("overlay").classList.toggle("show")}
+function closeMenu(){document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
 
 function showPage(name,button){
 if(name==="admin"||name==="developer"){
-if(!currentUser?.isAdmin){
-toast("Нет доступа к административному разделу");
-return;
-}
+if(!currentUser?.isAdmin){toast("Нет доступа к административному разделу");return}
 }
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-const page=document.getElementById("page-"+name);
-if(!page)return;
+const page=document.getElementById("page-"+name);if(!page)return;
 page.classList.add("active");
 document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
 if(button)button.classList.add("active");
-
-const titles={
-chat:"NEURA AI",
-chats:"МОИ ЧАТЫ",
-bots:"BOT STUDIO",
-archive:"АРХИВ ПРОЕКТОВ",
-security:"БЕЗОПАСНОСТЬ",
-admin:"АДМИНИСТРИРОВАНИЕ",
-developer:"КОМПЛЕКТ РАЗРАБОТЧИКА"
-};
+const titles={chat:"NEURA AI",chats:"МОИ ЧАТЫ",bots:"МОИ БОТЫ",miniapps:"МОИ MINI APPS",build:"AI BUILD",editor:"РЕДАКТОР",preview:"ПРЕДПРОСМОТР",archive:"АРХИВ ПРОЕКТОВ",security:"БЕЗОПАСНОСТЬ",admin:"АДМИНИСТРИРОВАНИЕ",developer:"КОМПЛЕКТ РАЗРАБОТЧИКА"};
 document.getElementById("topTitle").textContent=titles[name]||"NEURA AI";
 document.getElementById("composerWrap").style.display=name==="chat"?"block":"none";
 closeMenu();
-
 if(name==="chats")loadChats();
 if(name==="archive")loadArchive();
 if(name==="bots")loadBots();
 if(name==="admin")loadAdminUsers();
 if(name==="developer")loadDeveloperInfo();
+if(name==="miniapps")loadProjects();
+if(name==="preview")updatePreview();
 }
-
 function newChat(){
-currentChatId=null;
-chatHistory=[];
+currentChatId=null;chatHistory=[];
 document.getElementById("messages").innerHTML="";
 document.getElementById("welcome").style.display="block";
 document.getElementById("prompt").value="";
 showPage("chat",document.querySelector(".nav button"));
 }
-
-function escapeHTML(text){
-return String(text).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
+function escapeHTML(text){return String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function markdown(text){
-let s=escapeHTML(text);
-const blocks=[];
-s=s.replace(/```([\w-]*)\n?([\s\S]*?)```/g,(m,lang,code)=>{
-const key="@@CODE"+blocks.length+"@@";
-blocks.push("<pre><code>"+code+"</code></pre>");
-return key;
-});
-s=s.replace(/^### (.*)$/gm,"<h3>$1</h3>");
-s=s.replace(/^## (.*)$/gm,"<h2>$1</h2>");
-s=s.replace(/^# (.*)$/gm,"<h1>$1</h1>");
-s=s.replace(/\*\*(.*?)\*\*/gs,"<strong>$1</strong>");
-s=s.replace(/__(.*?)__/gs,"<strong>$1</strong>");
-s=s.replace(/\*(.*?)\*/gs,"<em>$1</em>");
-s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
-s=s.replace(/^[-*] (.*)$/gm,"<li>$1</li>");
-s=s.replace(/(<li>.*<\/li>\n?)+/gs,m=>"<ul>"+m+"</ul>");
-s=s.replace(/^\d+\. (.*)$/gm,"<li>$1</li>");
-s=s.replace(/\n/g,"<br>");
-blocks.forEach((block,i)=>{s=s.replace("@@CODE"+i+"@@",block)});
-return s;
+let s=escapeHTML(text);const blocks=[];
+s=s.replace(/```([\w-]*)\n?([\s\S]*?)```/g,(m,lang,code)=>{const key="@@CODE"+blocks.length+"@@";blocks.push("<pre><code>"+code+"</code></pre>");return key});
+s=s.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
+s=s.replace(/\*\*(.*?)\*\*/gs,"<strong>$1</strong>").replace(/__(.*?)__/gs,"<strong>$1</strong>").replace(/\*(.*?)\*/gs,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
+s=s.replace(/^[-*] (.*)$/gm,"<li>$1</li>").replace(/(<li>.*<\/li>\n?)+/gs,m=>"<ul>"+m+"</ul>").replace(/^\d+\. (.*)$/gm,"<li>$1</li>").replace(/\n/g,"<br>");
+blocks.forEach((block,i)=>s=s.replace("@@CODE"+i+"@@",block));return s;
 }
-
 function addMessage(role,text){
 document.getElementById("welcome").style.display="none";
-const container=document.getElementById("messages");
-const item=document.createElement("div");
+const container=document.getElementById("messages"),item=document.createElement("div");
 item.className="message "+(role==="user"?"user":"assistant");
-const icon=document.createElement("div");
-icon.className="message-icon";
-icon.textContent=role==="user"?"U":"N";
-const bubble=document.createElement("div");
-bubble.className="bubble";
-if(role==="assistant")bubble.innerHTML=markdown(text);
-else bubble.textContent=text;
-if(role==="user"){item.append(bubble,icon)}else{item.append(icon,bubble)}
-container.appendChild(item);
-document.querySelector(".content").scrollTop=document.querySelector(".content").scrollHeight;
-return bubble;
+const icon=document.createElement("div");icon.className="message-icon";icon.textContent=role==="user"?"U":"N";
+const bubble=document.createElement("div");bubble.className="bubble";
+if(role==="assistant")bubble.innerHTML=markdown(text);else bubble.textContent=text;
+if(role==="user")item.append(bubble,icon);else item.append(icon,bubble);
+container.appendChild(item);document.querySelector(".content").scrollTop=document.querySelector(".content").scrollHeight;return bubble;
 }
-
 async function sendChat(){
 if(busy)return;
-if(!getToken()){
-toast("Сначала войди в аккаунт");
-document.getElementById("auth").style.display="flex";
-return;
-}
-const input=document.getElementById("prompt");
-const message=input.value.trim();
-if(!message)return;
-busy=true;
-input.value="";
-resizeInput(input);
-addMessage("user",message);
-chatHistory.push({role:"user",content:message});
+if(!getToken()){toast("Сначала войди в аккаунт");document.getElementById("auth").style.display="flex";return}
+const input=document.getElementById("prompt"),message=input.value.trim();if(!message)return;
+busy=true;input.value="";resizeInput(input);addMessage("user",message);chatHistory.push({role:"user",content:message});
 const loading=addMessage("assistant","NEURA AI думает...");
 try{
 if(!currentChatId){
-const created=await request("/api/chats",{
-method:"POST",
-body:JSON.stringify({title:message.slice(0,60)||"Новый чат"})
-});
-currentChatId=created.chatId||created.id||created.chat?.id;
-if(!currentChatId)throw new Error("Сервер не вернул ID чата");
+const created=await request("/api/chats",{method:"POST",body:JSON.stringify({title:message.slice(0,60)||"Новый чат"})});
+currentChatId=created.chatId||created.id||created.chat?.id;if(!currentChatId)throw new Error("Сервер не вернул ID чата");
 }
-const data=await request("/api/chat",{
-method:"POST",
-body:JSON.stringify({chatId:currentChatId,messages:chatHistory})
-});
+const data=await request("/api/chat",{method:"POST",body:JSON.stringify({chatId:currentChatId,messages:chatHistory})});
 const answer=data.response||data.reply||data.message||data.result||"ИИ не вернул ответ";
-loading.innerHTML=markdown(answer);
-chatHistory.push({role:"assistant",content:answer});
-}catch(e){
-loading.textContent="Ошибка: "+e.message;
-toast(e.message);
-}finally{
-busy=false;
-loadChats();
+loading.innerHTML=markdown(answer);chatHistory.push({role:"assistant",content:answer});
+}catch(e){loading.textContent="Ошибка: "+e.message;toast(e.message)}
+finally{busy=false;loadChats()}
 }
-}
-
-function handleKey(event){
-if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendChat()}
-}
-function resizeInput(el){
-el.style.height="auto";
-el.style.height=Math.min(el.scrollHeight,140)+"px";
-}
+function handleKey(event){if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendChat()}}
+function resizeInput(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,140)+"px"}
 
 /* Чаты */
 async function loadChats(){
 const targets=["chatsList","archiveList"];
 try{
-const data=await request("/api/chats");
-const chats=data.chats||[];
+const data=await request("/api/chats"),chats=data.chats||[];
 targets.forEach(id=>{
-const list=document.getElementById(id);
-if(!list)return;
-list.innerHTML="";
+const list=document.getElementById(id);if(!list)return;list.innerHTML="";
 if(!chats.length){list.textContent="Пока нет сохранённых диалогов.";return}
 chats.forEach(chat=>{
-const row=document.createElement("div");
-row.className="item";
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=chat.title||"Без названия";
-const actions=document.createElement("div");
-actions.className="item-actions";
-const open=document.createElement("button");
-open.className="action";
-open.textContent="Открыть";
-open.onclick=()=>openSavedChat(chat.id);
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить";
-del.onclick=()=>deleteChat(chat.id);
-actions.append(open,del);
-row.append(title,actions);
-list.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=chat.title||"Без названия";
+const actions=document.createElement("div");actions.className="item-actions";
+const open=document.createElement("button");open.className="action";open.textContent="Открыть";open.onclick=()=>openSavedChat(chat.id);
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить";del.onclick=()=>deleteChat(chat.id);
+actions.append(open,del);row.append(title,actions);list.appendChild(row);
 });
 });
-}catch(e){
-targets.forEach(id=>{
-const list=document.getElementById(id);
-if(list)list.textContent="Ошибка загрузки: "+e.message;
-});
-}
+}catch(e){targets.forEach(id=>{const list=document.getElementById(id);if(list)list.textContent="Ошибка загрузки: "+e.message})}
 }
 async function loadArchive(){await loadChats()}
-
 async function openSavedChat(id){
 try{
 const data=await request("/api/chats/"+encodeURIComponent(id)+"/messages");
-currentChatId=id;
-chatHistory=data.messages||[];
-document.getElementById("messages").innerHTML="";
-document.getElementById("welcome").style.display="none";
-chatHistory.forEach(m=>addMessage(m.role,m.content));
-showPage("chat",document.querySelector(".nav button"));
+currentChatId=id;chatHistory=data.messages||[];
+document.getElementById("messages").innerHTML="";document.getElementById("welcome").style.display="none";
+chatHistory.forEach(m=>addMessage(m.role,m.content));showPage("chat",document.querySelector(".nav button"));
 }catch(e){toast(e.message)}
 }
 async function deleteChat(id){
 if(!confirm("Удалить этот чат?"))return;
-try{
-await request("/api/chats/"+encodeURIComponent(id),{method:"DELETE"});
-if(currentChatId===id)newChat();
-toast("Чат удалён");
-loadChats();
-}catch(e){toast(e.message)}
+try{await request("/api/chats/"+encodeURIComponent(id),{method:"DELETE"});if(currentChatId===id)newChat();toast("Чат удалён");loadChats()}
+catch(e){toast(e.message)}
 }
 
 /* Telegram Bot Studio */
 async function createBot(){
-const name=document.getElementById("botName").value.trim();
-const token=document.getElementById("botToken").value.trim();
+const name=document.getElementById("botName").value.trim(),token=document.getElementById("botToken").value.trim();
 const button=document.getElementById("createBotButton");
 if(!name||!token)return toast("Введи название и токен бота");
-button.disabled=true;
-button.textContent="Создание...";
+button.disabled=true;button.textContent="Создание...";
 try{
 await request("/api/bots",{method:"POST",body:JSON.stringify({name,token})});
-document.getElementById("botName").value="";
-document.getElementById("botToken").value="";
-toast("Telegram-бот подключён");
-await loadBots();
+document.getElementById("botName").value="";document.getElementById("botToken").value="";
+toast("Запрос на подключение отправлен");await loadBots();
 }catch(e){toast("Не удалось создать бота: "+e.message)}
-finally{button.disabled=false;button.textContent="Создать бота"}
+finally{button.disabled=false;button.textContent="Подключить бота"}
 }
-
 async function loadBots(){
-const list=document.getElementById("botsList");
+const list=document.getElementById("botsList");if(!list)return;
 try{
-const data=await request("/api/bots");
-const bots=data.bots||[];
-list.innerHTML="";
+const data=await request("/api/bots"),bots=data.bots||[];list.innerHTML="";
 if(!bots.length){list.textContent="У тебя пока нет Telegram-ботов.";return}
 bots.forEach(bot=>{
-const row=document.createElement("div");
-row.className="item";
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=bot.name||"Telegram-бот";
-const label=document.createElement("small");
-label.textContent="Telegram bot";
-const actions=document.createElement("div");
-actions.className="item-actions";
-const manage=document.createElement("button");
-manage.className="action";
-manage.textContent="Команды";
-manage.onclick=()=>openBotCommands(bot.id,bot.name);
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить бота";
-del.onclick=()=>deleteBot(bot.id);
-actions.append(manage,del);
-row.append(title,label,actions);
-list.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=bot.name||"Telegram-бот";
+const label=document.createElement("small");label.textContent="Telegram bot";
+const actions=document.createElement("div");actions.className="item-actions";
+const manage=document.createElement("button");manage.className="action";manage.textContent="Команды";manage.onclick=()=>openBotCommands(bot.id,bot.name);
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить бота";del.onclick=()=>deleteBot(bot.id);
+actions.append(manage,del);row.append(title,label,actions);list.appendChild(row);
 });
 }catch(e){list.textContent="Ошибка загрузки ботов: "+e.message}
 }
-
 async function deleteBot(id){
 if(!confirm("Удалить Telegram-бота и его команды?"))return;
-try{
-await request("/api/bots/"+encodeURIComponent(id),{method:"DELETE"});
-if(selectedBotId===id)closeCommandEditor();
-toast("Бот удалён");
-loadBots();
-}catch(e){toast(e.message)}
+try{await request("/api/bots/"+encodeURIComponent(id),{method:"DELETE"});if(selectedBotId===id)closeCommandEditor();toast("Бот удалён");loadBots()}
+catch(e){toast(e.message)}
 }
-
-/* Редактор Telegram-команд */
 async function openBotCommands(botId,botName){
-selectedBotId=botId;
-editingCommandId=null;
-document.getElementById("commandPanel").style.display="block";
-document.getElementById("commandPanelTitle").textContent="Команды: "+botName;
-resetCommandEditor();
-await loadCommands();
+selectedBotId=botId;editingCommandId=null;document.getElementById("commandPanel").style.display="block";
+document.getElementById("commandPanelTitle").textContent="Команды: "+botName;resetCommandEditor();await loadCommands();
 document.getElementById("commandPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 async function loadCommands(){
-if(!selectedBotId)return;
-const list=document.getElementById("commandsList");
-list.textContent="Загрузка команд...";
+if(!selectedBotId)return;const list=document.getElementById("commandsList");list.textContent="Загрузка команд...";
 try{
-const data=await request("/api/bots/"+encodeURIComponent(selectedBotId)+"/commands");
-const commands=data.commands||[];
+const data=await request("/api/bots/"+encodeURIComponent(selectedBotId)+"/commands"),commands=data.commands||[];
 list.innerHTML="";
-if(!commands.length){
-list.innerHTML='<div class="empty">У этого бота пока нет команд. Создай первую ниже.</div>';
-return;
-}
+if(!commands.length){list.innerHTML='<div class="empty">У этого бота пока нет команд. Создай первую ниже.</div>';return}
 commands.forEach(command=>{
-const row=document.createElement("div");
-row.className="item";
-const badge=document.createElement("div");
-badge.className="command-badge";
-badge.textContent="/"+command.name;
-const details=document.createElement("div");
-details.className="editor-help";
-details.textContent="Команда сохранена";
-const actions=document.createElement("div");
-actions.className="item-actions";
-const edit=document.createElement("button");
-edit.className="action";
-edit.textContent="Изменить";
-edit.onclick=()=>editCommand(command);
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить";
-del.onclick=()=>removeCommand(command.id,command.name);
-actions.append(edit,del);
-row.append(badge,details,actions);
-list.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const badge=document.createElement("div");badge.className="command-badge";badge.textContent="/"+command.name;
+const details=document.createElement("div");details.className="editor-help";details.textContent="Команда сохранена";
+const actions=document.createElement("div");actions.className="item-actions";
+const edit=document.createElement("button");edit.className="action";edit.textContent="Изменить";edit.onclick=()=>editCommand(command);
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить";del.onclick=()=>removeCommand(command.id,command.name);
+actions.append(edit,del);row.append(badge,details,actions);list.appendChild(row);
 });
 }catch(e){list.textContent="Ошибка загрузки команд: "+e.message}
 }
-
 function editCommand(command){
-editingCommandId=command.id;
-document.getElementById("commandName").value=command.name;
+editingCommandId=command.id;document.getElementById("commandName").value=command.name;
 document.getElementById("commandCode").value=command.code;
 document.getElementById("commandEditorTitle").textContent="Изменение /"+command.name;
 document.getElementById("saveCommandButton").textContent="Сохранить изменения";
 document.getElementById("commandCode").scrollIntoView({behavior:"smooth",block:"center"});
 }
-
 function resetCommandEditor(){
-editingCommandId=null;
-document.getElementById("commandName").value="";
+editingCommandId=null;document.getElementById("commandName").value="";
 document.getElementById("commandCode").value='bot.sendMessage("Привет, {{first_name}}!");';
 document.getElementById("commandEditorTitle").textContent="Новая команда";
 document.getElementById("saveCommandButton").textContent="Сохранить команду";
 }
-
 async function saveCommand(){
 if(!selectedBotId)return toast("Сначала выбери бота");
 const name=document.getElementById("commandName").value.trim().replace(/^\/+/,"").toLowerCase();
 const code=document.getElementById("commandCode").value.trim();
 if(!name||!code)return toast("Заполни название и код команды");
 if(!/^[a-z0-9_]{2,32}$/.test(name))return toast("Название: латинские буквы, цифры и _ (2–32 символа)");
-
-const button=document.getElementById("saveCommandButton");
-button.disabled=true;
-button.textContent="Сохранение...";
+const button=document.getElementById("saveCommandButton");button.disabled=true;button.textContent="Сохранение...";
 try{
 const path="/api/bots/"+encodeURIComponent(selectedBotId)+"/commands"+(editingCommandId?"/"+encodeURIComponent(editingCommandId):"");
-await request(path,{
-method:editingCommandId?"PUT":"POST",
-body:JSON.stringify({name,code})
-});
-toast(editingCommandId?"Команда обновлена":"Команда создана");
-resetCommandEditor();
-await loadCommands();
+await request(path,{method:editingCommandId?"PUT":"POST",body:JSON.stringify({name,code})});
+toast(editingCommandId?"Команда обновлена":"Команда создана");resetCommandEditor();await loadCommands();
 }catch(e){toast("Ошибка: "+e.message)}
-finally{
-button.disabled=false;
-button.textContent=editingCommandId?"Сохранить изменения":"Сохранить команду";
+finally{button.disabled=false;button.textContent=editingCommandId?"Сохранить изменения":"Сохранить команду"}
 }
-}
-
 async function removeCommand(id,name){
 if(!confirm("Удалить команду /"+name+"?"))return;
-try{
-await request("/api/bots/"+encodeURIComponent(selectedBotId)+"/commands/"+encodeURIComponent(id),{method:"DELETE"});
-if(editingCommandId===id)resetCommandEditor();
-toast("Команда удалена");
-await loadCommands();
-}catch(e){toast(e.message)}
+try{await request("/api/bots/"+encodeURIComponent(selectedBotId)+"/commands/"+encodeURIComponent(id),{method:"DELETE"});if(editingCommandId===id)resetCommandEditor();toast("Команда удалена");await loadCommands()}
+catch(e){toast(e.message)}
 }
+function closeCommandEditor(){selectedBotId=null;editingCommandId=null;document.getElementById("commandPanel").style.display="none";resetCommandEditor()}
 
-function closeCommandEditor(){
-selectedBotId=null;
-editingCommandId=null;
-document.getElementById("commandPanel").style.display="none";
-resetCommandEditor();
+/* AI Build и локальные проекты */
+function getProjects(){
+try{const data=JSON.parse(localStorage.getItem(PROJECT_KEY)||"[]");return Array.isArray(data)?data:[]}
+catch(e){return []}
 }
+function saveProjects(projects){localStorage.setItem(PROJECT_KEY,JSON.stringify(projects))}
+function currentProject(){
+return getProjects().find(p=>p.id===currentProjectId)||null;
+}
+function useBuildExample(value){
+document.getElementById("buildPrompt").value=value;
+}
+function makeProjectId(){return "project_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)}
+function buildProject(){
+const prompt=document.getElementById("buildPrompt").value.trim();
+if(!prompt)return toast("Сначала опиши свой Mini App");
+const button=document.getElementById("buildButton"),status=document.getElementById("buildStatus");
+button.disabled=true;button.textContent="Подготовка...";
+status.textContent="Создаём локальный черновик...";
+const title=prompt.length>45?prompt.slice(0,45)+"…":prompt;
+const project={
+id:makeProjectId(),
+name:"Новый Mini App",
+description:prompt,
+prompt,
+html:`<main style="font-family:Arial,sans-serif;max-width:420px;margin:20px auto;text-align:center">
+<div style="font-size:12px;letter-spacing:3px;color:#777">NEURA MINI APP</div>
+<h1 style="margin:20px 0">Мой Mini App</h1>
+<p style="color:#666;line-height:1.6">${escapeHTML(prompt)}</p>
+<div style="margin:25px 0;padding:20px;border:1px solid #ddd;border-radius:12px">
+<h3>Главная страница</h3>
+<p style="color:#777;margin:12px 0">Черновой макет проекта</p>
+<button onclick="alert('Это демонстрационный макет')">Начать</button>
+</div>
+</main>`,
+createdAt:new Date().toISOString()
+};
+try{
+const projects=getProjects();projects.unshift(project);saveProjects(projects);
+currentProjectId=project.id;loadProjectIntoEditor(project);renderProjects();
+status.textContent="Черновик создан локально. Следующий этап — подключение AI-генерации и серверного хранения.";
+toast("Черновик проекта создан");
+showPage("editor",null);
+}catch(e){status.textContent="Не удалось сохранить черновик: "+e.message;toast("Ошибка сохранения")}
+finally{button.disabled=false;button.textContent="✦ Создать проект"}
+}
+function loadProjectIntoEditor(project){
+if(!project)return;
+currentProjectId=project.id;
+document.getElementById("projectName").value=project.name||"";
+document.getElementById("projectDescription").value=project.description||"";
+document.getElementById("projectHtml").value=project.html||"";
+document.getElementById("currentProjectInfo").textContent=(project.name||"Проект")+" — "+(project.description||"Без описания");
+}
+function saveProjectDetails(){
+const project=currentProject();if(!project)return toast("Сначала создай или открой проект");
+project.name=document.getElementById("projectName").value.trim()||"Без названия";
+project.description=document.getElementById("projectDescription").value.trim();
+project.html=document.getElementById("projectHtml").value;
+const projects=getProjects(),index=projects.findIndex(p=>p.id===project.id);
+if(index>=0)projects[index]=project;
+try{saveProjects(projects);renderProjects();document.getElementById("currentProjectInfo").textContent=project.name+" — "+project.description;toast("Черновик сохранён")}
+catch(e){toast("Ошибка сохранения: "+e.message)}
+}
+function updatePreview(){
+const project=currentProject();
+const frame=document.getElementById("previewFrame");
+if(!project){frame.innerHTML='<div style="text-align:center;padding:55px 10px"><h2>NEURA MINI APP</h2><p style="margin:15px;color:#555">Сначала создай или открой проект.</p></div>';return}
+const html=document.getElementById("projectHtml")?.value||project.html||"";
+const safe=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+frame.innerHTML=safe||"<p>В проекте пока нет макета.</p>";
+document.getElementById("previewStatus").textContent="Предпросмотр: "+(project.name||"Проект")+" (локальный черновик)";
+}
+function openProject(id){
+const project=getProjects().find(p=>p.id===id);if(!project)return toast("Проект не найден");
+loadProjectIntoEditor(project);showPage("editor",null);toast("Проект открыт");
+}
+function deleteProject(id){
+if(!confirm("Удалить этот локальный проект?"))return;
+const projects=getProjects().filter(p=>p.id!==id);saveProjects(projects);
+if(currentProjectId===id){currentProjectId=null;document.getElementById("currentProjectInfo").textContent="Пока проект не выбран."}
+renderProjects();toast("Проект удалён");
+}
+function renderProjects(){
+const list=document.getElementById("projectsList");if(!list)return;
+const projects=getProjects();list.innerHTML="";
+if(!projects.length){list.textContent="Пока нет Mini Apps. Создай первый проект через AI Build.";return}
+projects.forEach(project=>{
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=project.name||"Без названия";
+const desc=document.createElement("small");desc.textContent=project.description||"Без описания";
+const actions=document.createElement("div");actions.className="item-actions";
+const open=document.createElement("button");open.className="action";open.textContent="Открыть";open.onclick=()=>openProject(project.id);
+const preview=document.createElement("button");preview.className="action dark";preview.textContent="Предпросмотр";preview.onclick=()=>{openProject(project.id);showPage("preview",null)};
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить";del.onclick=()=>deleteProject(project.id);
+actions.append(open,preview,del);row.append(title,desc,actions);list.appendChild(row);
+});
+}
+function loadProjects(){renderProjects()}
 
 /* Администрирование */
 async function loadAdminUsers(){
 const target=document.getElementById("adminUsers");
 if(!currentUser?.isAdmin){target.textContent="Нет доступа";return}
 try{
-const data=await request("/api/admin/users");
-const users=data.users||[];
-target.innerHTML="";
+const data=await request("/api/admin/users"),users=data.users||[];target.innerHTML="";
 if(!users.length){target.textContent="Пользователей пока нет.";return}
 users.forEach(user=>{
-const row=document.createElement("div");
-row.className="item";
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=user.name+" — "+user.email;
-const id=document.createElement("small");
-id.textContent="ID: "+user.id;
-const button=document.createElement("button");
-button.className="action dark";
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=user.name+" — "+user.email;
+const id=document.createElement("small");id.textContent="ID: "+user.id;
+const button=document.createElement("button");button.className="action dark";
 button.textContent=user.blocked?"Разблокировать":"Заблокировать";
 button.onclick=()=>toggleUserBlock(user.email,!user.blocked);
-row.append(title,id,button);
-target.appendChild(row);
+row.append(title,id,button);target.appendChild(row);
 });
 }catch(e){target.textContent="Ошибка: "+e.message}
 }
 async function toggleUserBlock(email,blocked){
-try{
-await request("/api/admin/block",{method:"POST",body:JSON.stringify({email,blocked})});
-toast(blocked?"Пользователь заблокирован":"Пользователь разблокирован");
-loadAdminUsers();
-}catch(e){toast(e.message)}
+try{await request("/api/admin/block",{method:"POST",body:JSON.stringify({email,blocked})});toast(blocked?"Пользователь заблокирован":"Пользователь разблокирован");loadAdminUsers()}
+catch(e){toast(e.message)}
 }
 
 /* Комплект разработчика */
-function openDeveloperKit(){
-if(!currentUser?.isAdmin){
-toast("Нет доступа");
-return;
-}
-showPage("developer",null);
-}
-
+function openDeveloperKit(){if(!currentUser?.isAdmin)return toast("Нет доступа");showPage("developer",null)}
 function loadDeveloperInfo(){
-if(!currentUser?.isAdmin){
-toast("Нет доступа");
-showPage("chat",document.querySelector(".nav button"));
-return;
-}
+if(!currentUser?.isAdmin){toast("Нет доступа");showPage("chat",document.querySelector(".nav button"));return}
 document.getElementById("devEmail").textContent=currentUser.email||"Неизвестно";
 document.getElementById("devId").textContent=currentUser.id||"Не получен";
 document.getElementById("devApiUrl").textContent=API;
 }
-
 async function copyDeveloperApi(){
-try{
-await navigator.clipboard.writeText(API);
-toast("Адрес API скопирован");
-}catch(e){
-const field=document.createElement("textarea");
-field.value=API;
-document.body.appendChild(field);
-field.select();
-try{
-document.execCommand("copy");
-toast("Адрес API скопирован");
-}catch(err){
-toast("Не удалось скопировать адрес");
-}
+try{await navigator.clipboard.writeText(API);toast("Адрес API скопирован")}
+catch(e){
+const field=document.createElement("textarea");field.value=API;document.body.appendChild(field);field.select();
+try{document.execCommand("copy");toast("Адрес API скопирован")}catch(err){toast("Не удалось скопировать адрес")}
 field.remove();
 }
 }
-
 async function checkDeveloperApi(){
-if(!currentUser?.isAdmin){
-toast("Нет доступа");
-return;
-}
-const button=document.getElementById("devCheckButton");
-const status=document.getElementById("devApiStatus");
-button.disabled=true;
-button.textContent="Проверка...";
-status.className="dev-status";
-status.textContent="Отправляем запрос к Worker...";
+if(!currentUser?.isAdmin)return toast("Нет доступа");
+const button=document.getElementById("devCheckButton"),status=document.getElementById("devApiStatus");
+button.disabled=true;button.textContent="Проверка...";status.className="dev-status";status.textContent="Отправляем запрос к Worker...";
 try{
-const data=await request("/api/me");
-const user=data.user||data;
-status.className="dev-status success";
-status.textContent="Worker ответил успешно. Авторизация работает. Аккаунт: "+(user.email||currentUser.email||"неизвестно");
-}catch(e){
-status.className="dev-status error";
-status.textContent="Проверка не пройдена: "+e.message;
-}finally{
-button.disabled=false;
-button.textContent="Проверить API";
-}
+const data=await request("/api/me"),user=data.user||data;
+status.className="dev-status success";status.textContent="Worker ответил успешно. Аккаунт: "+(user.email||currentUser.email||"неизвестно");
+}catch(e){status.className="dev-status error";status.textContent="Проверка не пройдена: "+e.message}
+finally{button.disabled=false;button.textContent="Проверить API"}
 }
 
 /* Новогодние эффекты */
 const garland=document.getElementById("garland");
-for(let i=0;i<22;i++){
-const bulb=document.createElement("div");
-bulb.className="bulb";
-garland.appendChild(bulb);
-}
+for(let i=0;i<22;i++){const bulb=document.createElement("div");bulb.className="bulb";garland.appendChild(bulb)}
 for(let i=0;i<28;i++){
-const snow=document.createElement("div");
-snow.className="snowflake";
-snow.textContent=Math.random()>.5?"❄":"•";
-snow.style.left=Math.random()*100+"vw";
-snow.style.fontSize=(Math.random()*12+8)+"px";
-snow.style.animationDuration=(Math.random()*9+7)+"s";
-snow.style.animationDelay=(-Math.random()*15)+"s";
+const snow=document.createElement("div");snow.className="snowflake";snow.textContent=Math.random()>.5?"❄":"•";
+snow.style.left=Math.random()*100+"vw";snow.style.fontSize=(Math.random()*12+8)+"px";
+snow.style.animationDuration=(Math.random()*9+7)+"s";snow.style.animationDelay=(-Math.random()*15)+"s";
 document.body.appendChild(snow);
 }
-
 checkSession();
 </script>
 </body>
