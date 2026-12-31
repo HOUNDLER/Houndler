@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -10,7 +9,8 @@
 :root{--bg:#080808;--panel:#121212;--panel2:#191919;--border:#303030;--text:#f5f5f5;--muted:#999}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
-button,input,textarea{font:inherit}button{cursor:pointer}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
 .app{display:flex;height:100dvh}
 .sidebar{width:270px;background:#0d0d0d;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px 13px;flex-shrink:0;z-index:20;transition:.3s}
 .logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:12px;margin-bottom:20px}
@@ -113,9 +113,8 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 .builder-tile{background:#191919;border:1px solid #333;border-radius:12px;padding:15px;min-height:105px}
 .builder-tile strong{display:block;margin-bottom:8px}
 .builder-tile span{font-size:12px;color:#999;line-height:1.5}
-.preview-frame{width:100%;min-height:360px;background:#f4f4f4;color:#111;border:1px solid #555;border-radius:12px;padding:16px;overflow:auto}
-.preview-frame button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;margin:5px}
-.preview-frame input{padding:10px;border:1px solid #aaa;border-radius:7px;max-width:100%}
+.preview-frame{width:100%;height:520px;background:#fff;border:1px solid #555;border-radius:12px;overflow:hidden}
+.preview-frame iframe{width:100%;height:100%;border:0;background:white}
 .project-status{font-size:12px;color:#999;margin-top:8px}
 @media(max-width:760px){
 .sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);width:280px}
@@ -126,6 +125,7 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 .welcome h1{font-size:29px}
 .tree{font-size:29px;right:5px;bottom:75px}
 .dev-grid,.builder-grid{grid-template-columns:1fr}
+.preview-frame{height:460px}
 }
 </style>
 </head>
@@ -154,7 +154,7 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <button onclick="showPage('chats',this)">▤ Чаты</button>
 <button onclick="showPage('bots',this)">◇ Мои боты</button>
 <button onclick="showPage('miniapps',this)">▣ Мои Mini Apps</button>
-<button onclick="showPage('build',this)">✦ AI Build</button>
+<button onclick="showPage('build',this)">✦ HTML Builder</button>
 <button onclick="showPage('editor',this)">⌘ Редактор</button>
 <button onclick="showPage('preview',this)">◫ Предпросмотр</button>
 <button onclick="showPage('archive',this)">▤ Архив проектов</button>
@@ -222,11 +222,11 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 
 <section class="page" id="page-miniapps">
 <h1>Мои Mini Apps</h1>
-<p>Твои проекты Telegram Mini Apps и приложения, созданные через AI Build.</p>
+<p>Твои проекты и HTML-приложения.</p>
 <div class="panel">
 <h3>Создать Mini App</h3>
-<p class="editor-help">Начни с описания идеи. AI Build поможет составить структуру проекта.</p>
-<button class="action" onclick="showPage('build',document.getElementById('navBuild'))">＋ Создать через AI Build</button>
+<p class="editor-help">Вставь собственный HTML-код. NEURA AI сохранит его без генерации и подмены шаблоном.</p>
+<button class="action" onclick="showPage('build',null)">＋ Вставить HTML-код</button>
 </div>
 <div class="panel">
 <h3>Мои проекты</h3>
@@ -236,22 +236,46 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 </section>
 
 <section class="page" id="page-build">
-<h1>AI Build</h1>
-<p>Опиши словами, что хочешь создать. Конструктор подготовит структуру и предварительный макет.</p>
+<h1>HTML Builder</h1>
+<p>Вставь код своего приложения. Здесь нет автоматической генерации нейросетью.</p>
+
 <div class="panel">
-<h3>Что хотите создать в вашем Mini App?</h3>
-<textarea class="field" id="buildPrompt" rows="5" placeholder="Например: создай Mini App с профилем пользователя и каталогом товаров."></textarea>
-<p class="editor-help">Добавляй только те функции, которые действительно нужны проекту. Баланс, магазин, задания и другие системы не добавляются автоматически.</p>
-<button class="action" id="buildButton" onclick="buildProject()">✦ Создать проект</button>
-<div id="buildStatus" class="project-status"></div>
+<h3>Название проекта</h3>
+<input class="field" id="buildName" placeholder="Например: Мой Тетрис">
+
+<h3 style="margin-top:14px">Описание</h3>
+<textarea class="field" id="buildDescription" rows="3" placeholder="Краткое описание приложения"></textarea>
+
+<h3 style="margin-top:14px">HTML-код приложения</h3>
+<p class="editor-help">Вставь полный HTML-документ, начиная с &lt;!DOCTYPE html&gt;. CSS и JavaScript можно разместить внутри этого же документа.</p>
+<textarea class="code-editor" id="buildHtml" style="min-height:330px" spellcheck="false" placeholder="<!DOCTYPE html>
+<html lang='ru'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Моё приложение</title>
+</head>
+<body>
+<h1>Привет!</h1>
+</body>
+</html>"></textarea>
+
+<div class="editor-actions">
+<button class="action" id="buildButton" onclick="buildProject()">Сохранить HTML-проект</button>
+<button class="action dark" onclick="previewBuildCode()">Предпросмотр кода</button>
+<button class="action dark" onclick="clearBuildForm()">Очистить</button>
 </div>
+<div id="buildStatus" class="project-status">Код сохраняется в аккаунте через Worker API.</div>
+</div>
+
 <div class="panel">
-<h3>Примеры запросов</h3>
-<div class="item"><div class="item-title">Бот поддержки</div><small>Создать Telegram-бота с меню поддержки и обращениями.</small><button class="action dark" onclick="useBuildExample('Создай Telegram Mini App для службы поддержки с главной страницей, формой обращения и списком часто задаваемых вопросов.')">Использовать</button></div>
-<div class="item"><div class="item-title">Магазин</div><small>Каталог товаров, карточки и виртуальная система звёзд, если она нужна.</small><button class="action dark" onclick="useBuildExample('Создай Mini App магазина виртуальных звёзд. Добавь каталог, карточки товаров, профиль и виртуальный баланс звёзд.')">Использовать</button></div>
-<div class="item"><div class="item-title">Игра</div><small>Игровой интерфейс и только указанные игровые механики.</small><button class="action dark" onclick="useBuildExample('Создай простую игру с игровым экраном, кнопкой начала и системой очков. Без ставок и реальных денег.')">Использовать</button></div>
-<div class="item"><div class="item-title">Система заданий</div><small>Задания, прогресс и награды по описанию.</small><button class="action dark" onclick="useBuildExample('Создай Mini App с системой заданий, прогрессом выполнения и виртуальными наградами.')">Использовать</button></div>
+<h3>Как это работает</h3>
+<div class="item"><div class="item-title">1. Напиши или вставь HTML</div><small>Можно использовать HTML, CSS и JavaScript в одном документе.</small></div>
+<div class="item"><div class="item-title">2. Сохрани проект</div><small>NEURA AI отправит код на Worker, который сохранит его в D1.</small></div>
+<div class="item"><div class="item-title">3. Открой редактор</div><small>Позже можно снова открыть проект, изменить код и сохранить изменения.</small></div>
+<div class="item"><div class="item-title">4. Проверь предпросмотр</div><small>Предпросмотр запускает HTML-документ в отдельном изолированном окне.</small></div>
 </div>
+
 <div class="panel">
 <h3>Текущий проект</h3>
 <div id="currentProjectInfo" class="empty">Пока проект не создан.</div>
@@ -260,20 +284,20 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 
 <section class="page" id="page-editor">
 <h1>Редактор проекта</h1>
-<p>Изменяй название, описание и содержимое текущего проекта.</p>
+<p>Изменяй название, описание и HTML-код текущего проекта.</p>
 <div class="panel">
 <h3>Настройки проекта</h3>
 <input class="field" id="projectName" placeholder="Название проекта">
 <textarea class="field" id="projectDescription" rows="4" placeholder="Описание проекта"></textarea>
 <button class="action" onclick="saveProjectDetails()">Сохранить изменения</button>
-<button class="action dark" onclick="showPage('build',null)">Вернуться в AI Build</button>
+<button class="action dark" onclick="showPage('miniapps',null)">Мои Mini Apps</button>
 </div>
 <div class="panel">
-<h3>HTML-макет</h3>
-<p class="editor-help">HTML-макет хранится в проекте на сервере NEURA AI. Изменения можно сохранять и открывать с другого устройства.</p>
-<textarea class="code-editor" id="projectHtml" spellcheck="false" placeholder="Здесь появится HTML-макет проекта."></textarea>
+<h3>HTML-код</h3>
+<p class="editor-help">Изменяй исходный код приложения. Он будет сохранён в D1 после нажатия кнопки сохранения.</p>
+<textarea class="code-editor" id="projectHtml" style="min-height:330px" spellcheck="false" placeholder="<!DOCTYPE html>"></textarea>
 <div class="editor-actions">
-<button class="action" onclick="updatePreview();showPage('preview',null)">Обновить предпросмотр</button>
+<button class="action" onclick="updatePreview();showPage('preview',null)">Предпросмотр</button>
 <button class="action dark" onclick="saveProjectDetails()">Сохранить проект</button>
 </div>
 </div>
@@ -281,18 +305,17 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 
 <section class="page" id="page-preview">
 <h1>Предпросмотр</h1>
-<p>Проверка внешнего вида текущего проекта.</p>
+<p>Запуск HTML-кода текущего проекта.</p>
 <div class="panel">
-<div class="preview-frame" id="previewFrame">
-<div style="text-align:center;padding:55px 10px">
-<h2>NEURA MINI APP</h2><p style="margin:15px;color:#555">Создай проект через AI Build, чтобы увидеть макет.</p>
-</div>
+<div class="preview-frame">
+<iframe id="previewFrame" title="Предпросмотр Mini App" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock"></iframe>
 </div>
 <div class="project-status" id="previewStatus">Предпросмотр проекта.</div>
+<button class="action dark" onclick="showPage('editor',null)">Вернуться в редактор</button>
 </div>
 <div class="panel">
 <h3>Публикация</h3>
-<p class="editor-help">Публикация в Telegram пока не подключена.</p>
+<p class="editor-help">Публикация в Telegram пока не подключена. Сейчас проект сохраняется в D1 и доступен в NEURA AI.</p>
 <button class="action dark" disabled>Опубликовать Mini App — скоро</button>
 </div>
 </section>
@@ -329,6 +352,7 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <div class="item"><div class="dev-route">POST /api/bots</div><small>Создание Telegram-бота</small></div>
 <div class="item"><div class="dev-route">GET /api/mini-apps</div><small>Список Mini Apps</small></div>
 <div class="item"><div class="dev-route">POST /api/mini-apps</div><small>Создание Mini App</small></div>
+<div class="item"><div class="dev-route">GET /api/mini-apps/:id</div><small>Получение Mini App</small></div>
 <div class="item"><div class="dev-route">PUT /api/mini-apps/:id</div><small>Обновление Mini App</small></div>
 <div class="item"><div class="dev-route">DELETE /api/mini-apps/:id</div><small>Удаление Mini App</small></div>
 </div>
@@ -502,7 +526,7 @@ if(button)button.classList.add("active");
 
 const titles={
 chat:"NEURA AI",chats:"МОИ ЧАТЫ",bots:"МОИ БОТЫ",
-miniapps:"МОИ MINI APPS",build:"AI BUILD",editor:"РЕДАКТОР",
+miniapps:"МОИ MINI APPS",build:"HTML BUILDER",editor:"РЕДАКТОР",
 preview:"ПРЕДПРОСМОТР",archive:"АРХИВ ПРОЕКТОВ",
 security:"БЕЗОПАСНОСТЬ",admin:"АДМИНИСТРИРОВАНИЕ",
 developer:"КОМПЛЕКТ РАЗРАБОТЧИКА"
@@ -898,7 +922,7 @@ document.getElementById("commandPanel").style.display="none";
 resetCommandEditor();
 }
 
-/* Mini Apps — серверное хранение D1 */
+/* Mini Apps — пользовательский HTML и серверное хранение D1 */
 
 function normalizeProject(project){
 return {
@@ -906,19 +930,20 @@ id:project.id,
 name:project.name||"Без названия",
 description:project.description||"",
 prompt:project.prompt||"",
-html:project.html||"",
+html:project.html||project.html_code||"",
 status:project.status||"saved",
-created_at:project.created_at||"",
-updated_at:project.updated_at||""
+created_at:project.created_at||project.createdAt||"",
+updated_at:project.updated_at||project.updatedAt||""
 };
+}
+
+function extractProject(data){
+if(!data)return null;
+return data.project||data.miniApp||data.mini_app||data;
 }
 
 function currentProject(){
 return projectsCache.find(p=>String(p.id)===String(currentProjectId))||null;
-}
-
-function useBuildExample(value){
-document.getElementById("buildPrompt").value=value;
 }
 
 async function loadProjects(){
@@ -927,7 +952,8 @@ if(list)list.textContent="Загрузка проектов с сервера...
 
 try{
 const data=await request("/api/mini-apps");
-projectsCache=(data.projects||[]).map(normalizeProject);
+const items=data.projects||data.miniApps||data.mini_apps||[];
+projectsCache=Array.isArray(items)?items.map(normalizeProject):[];
 
 if(currentProjectId&&!projectsCache.some(p=>String(p.id)===String(currentProjectId))){
 currentProjectId=null;
@@ -939,31 +965,59 @@ if(list)list.textContent="Ошибка загрузки проектов: "+e.me
 }
 }
 
-async function buildProject(){
-const prompt=document.getElementById("buildPrompt").value.trim();
-if(!prompt)return toast("Сначала опиши свой Mini App");
+function clearBuildForm(){
+document.getElementById("buildName").value="";
+document.getElementById("buildDescription").value="";
+document.getElementById("buildHtml").value="";
+document.getElementById("buildStatus").textContent="Поля очищены.";
+}
 
+function previewBuildCode(){
+const html=document.getElementById("buildHtml").value;
+if(!validateHTML(html))return;
+document.getElementById("previewFrame").srcdoc=html;
+document.getElementById("previewStatus").textContent="Предпросмотр ещё не сохранённого HTML-кода.";
+showPage("preview",null);
+}
+
+function validateHTML(html){
+if(!html.trim()) {
+toast("Вставь HTML-код приложения");
+return false;
+}
+if(html.length>200000){
+toast("HTML слишком большой. Максимум 200 КБ.");
+return false;
+}
+if(!/^\s*<!doctype\s+html/i.test(html)){
+toast("Код должен начинаться с <!DOCTYPE html>");
+return false;
+}
+if(!/<html[\s>]/i.test(html)||!/<\/html\s*>/i.test(html)){
+toast("Проверь HTML: нужны открывающий и закрывающий теги html");
+return false;
+}
+return true;
+}
+
+async function buildProject(){
+const name=document.getElementById("buildName").value.trim()||"Мой Mini App";
+const description=document.getElementById("buildDescription").value.trim();
+const html=document.getElementById("buildHtml").value;
 const button=document.getElementById("buildButton");
 const status=document.getElementById("buildStatus");
 
+if(!validateHTML(html))return;
+
 button.disabled=true;
 button.textContent="Сохранение...";
-status.textContent="Создаём проект и сохраняем его в D1...";
+status.textContent="Отправляем твой HTML-код на сервер...";
 
 const project={
-name:"Новый Mini App",
-description:prompt,
-prompt,
-html:`<main style="font-family:Arial,sans-serif;max-width:420px;margin:20px auto;text-align:center">
-<div style="font-size:12px;letter-spacing:3px;color:#777">NEURA MINI APP</div>
-<h1 style="margin:20px 0">Мой Mini App</h1>
-<p style="color:#666;line-height:1.6">${escapeHTML(prompt)}</p>
-<div style="margin:25px 0;padding:20px;border:1px solid #ddd;border-radius:12px">
-<h3>Главная страница</h3>
-<p style="color:#777;margin:12px 0">Черновой макет проекта</p>
-<button onclick="alert('Это демонстрационный макет')">Начать</button>
-</div>
-</main>`,
+name,
+description,
+prompt:"",
+html,
 status:"saved"
 };
 
@@ -973,8 +1027,8 @@ method:"POST",
 body:JSON.stringify(project)
 });
 
-const saved=data.project||data.miniApp;
-if(!saved||!saved.id)throw new Error("Сервер не вернул сохранённый проект");
+const saved=extractProject(data);
+if(!saved||!saved.id)throw new Error("Сервер не вернул ID сохранённого проекта");
 
 const normalized=normalizeProject(saved);
 projectsCache.unshift(normalized);
@@ -983,8 +1037,8 @@ currentProjectId=normalized.id;
 loadProjectIntoEditor(normalized);
 renderProjects();
 
-status.textContent="Проект сохранён в аккаунте NEURA AI.";
-toast("Mini App сохранён в D1");
+status.textContent="HTML-проект сохранён в аккаунте NEURA AI.";
+toast("HTML-проект сохранён в D1");
 showPage("editor",null);
 
 }catch(e){
@@ -992,7 +1046,7 @@ status.textContent="Ошибка сохранения: "+e.message;
 toast("Не удалось сохранить проект: "+e.message);
 }finally{
 button.disabled=false;
-button.textContent="✦ Создать проект";
+button.textContent="Сохранить HTML-проект";
 }
 }
 
@@ -1016,7 +1070,7 @@ const name=document.getElementById("projectName").value.trim()||"Без назв
 const description=document.getElementById("projectDescription").value.trim();
 const html=document.getElementById("projectHtml").value;
 
-if(html.length>200000)return toast("HTML слишком большой. Максимум 200 КБ.");
+if(!validateHTML(html))return;
 
 const buttons=document.querySelectorAll("#page-editor button");
 buttons.forEach(b=>b.disabled=true);
@@ -1033,12 +1087,12 @@ status:"saved"
 })
 });
 
-const saved=data.project||data.miniApp;
-if(!saved)throw new Error("Сервер не вернул обновлённый проект");
+const saved=extractProject(data);
+const updated=normalizeProject(saved&&saved.id?saved:{
+...project,name,description,html
+});
 
-const updated=normalizeProject(saved);
-const index=projectsCache.findIndex(p=>String(p.id)===String(updated.id));
-
+const index=projectsCache.findIndex(p=>String(p.id)===String(project.id));
 if(index>=0)projectsCache[index]=updated;
 else projectsCache.unshift(updated);
 
@@ -1046,7 +1100,7 @@ currentProjectId=updated.id;
 document.getElementById("currentProjectInfo").textContent=updated.name+" — "+updated.description;
 
 renderProjects();
-toast("Проект сохранён на сервере");
+toast("HTML-проект сохранён на сервере");
 
 }catch(e){
 toast("Ошибка сохранения: "+e.message);
@@ -1058,17 +1112,17 @@ buttons.forEach(b=>b.disabled=false);
 function updatePreview(){
 const project=currentProject();
 const frame=document.getElementById("previewFrame");
+if(!frame)return;
 
 if(!project){
-frame.innerHTML='<div style="text-align:center;padding:55px 10px"><h2>NEURA MINI APP</h2><p style="margin:15px;color:#555">Сначала создай или открой проект.</p></div>';
+frame.srcdoc="<!DOCTYPE html><html lang='ru'><body style='font-family:Arial;text-align:center;padding:50px;color:#555'><h2>NEURA MINI APP</h2><p>Сначала создай или открой проект.</p></body></html>";
+document.getElementById("previewStatus").textContent="Нет выбранного проекта.";
 return;
 }
 
 const html=document.getElementById("projectHtml")?.value||project.html||"";
-const safe=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
-
-frame.innerHTML=safe||"<p>В проекте пока нет макета.</p>";
-document.getElementById("previewStatus").textContent="Предпросмотр: "+(project.name||"Проект")+" (сохранённый проект)";
+frame.srcdoc=html||"<!DOCTYPE html><html><body><p>В проекте пока нет HTML-кода.</p></body></html>";
+document.getElementById("previewStatus").textContent="Предпросмотр: "+(project.name||"Проект")+". Запущен текущий HTML-код.";
 }
 
 async function openProject(id){
@@ -1076,8 +1130,8 @@ try{
 toast("Загружаем проект...");
 
 const data=await request("/api/mini-apps/"+encodeURIComponent(id));
-const source=data.project||data.miniApp;
-if(!source)throw new Error("Сервер не вернул проект");
+const source=extractProject(data);
+if(!source||!source.id)throw new Error("Сервер не вернул проект");
 
 const project=normalizeProject(source);
 const index=projectsCache.findIndex(p=>String(p.id)===String(project.id));
@@ -1108,6 +1162,7 @@ document.getElementById("projectName").value="";
 document.getElementById("projectDescription").value="";
 document.getElementById("projectHtml").value="";
 document.getElementById("currentProjectInfo").textContent="Пока проект не выбран.";
+document.getElementById("previewFrame").srcdoc="";
 }
 
 renderProjects();
@@ -1125,7 +1180,7 @@ if(!list)return;
 list.innerHTML="";
 
 if(!projectsCache.length){
-list.textContent="Пока нет Mini Apps. Создай первый проект через AI Build.";
+list.textContent="Пока нет Mini Apps. Вставь HTML-код через HTML Builder.";
 return;
 }
 
