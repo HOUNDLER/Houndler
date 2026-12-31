@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -15,178 +16,782 @@
   --text:#f5f5f5;
   --muted:#929292;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;overflow:hidden}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.app{display:flex;height:100dvh;width:100%;overflow:hidden}
-.sidebar{width:270px;background:#0d0d0d;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 14px;flex-shrink:0;transition:transform .3s ease;z-index:20}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:12px;margin-bottom:25px}
-.logo span{color:#888}
-.new-chat{width:100%;border:1px solid #555;background:#fff;color:#000;border-radius:12px;padding:13px;font-weight:700;transition:.2s}
-.new-chat:hover{background:#ccc;transform:translateY(-1px)}
-.nav{margin-top:25px;display:flex;flex-direction:column;gap:7px}
-.nav button{color:#aaa;background:transparent;border:1px solid transparent;padding:13px;border-radius:10px;text-align:left;transition:.2s}
-.nav button:hover,.nav button.active{color:#fff;background:#202020;border-color:#333}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:15px}
-.user-card{display:flex;align-items:center;gap:12px;padding:12px;color:#aaa;font-size:13px;overflow-wrap:anywhere}
-.avatar{width:35px;height:35px;flex-shrink:0;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at top,#171717 0%,#080808 55%)}
-.topbar{height:65px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--border);gap:15px;flex-shrink:0}
-.menu-btn{width:40px;height:40px;background:#181818;border:1px solid #333;color:white;border-radius:10px;font-size:20px}
-.top-title{font-size:15px;font-weight:700;letter-spacing:1px}
-.status{margin-left:auto;color:#999;font-size:12px}
-.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#aaa;margin-right:7px}
-.content{flex:1;overflow-y:auto;padding:30px 20px 20px}
-.chat-area{max-width:850px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
-.welcome{margin:auto;text-align:center;padding:40px 10px;animation:fade .6s ease}
-.welcome-symbol{width:75px;height:75px;border:1px solid #555;border-radius:24px;margin:0 auto 25px;display:grid;place-items:center;font-size:32px;font-weight:900;background:linear-gradient(145deg,#252525,#0b0b0b);box-shadow:0 0 45px #ffffff0c}
-.welcome h1{font-size:clamp(27px,5vw,43px);letter-spacing:2px;margin-bottom:13px}
-.welcome p{color:#888;font-size:14px;line-height:1.6}
-.messages{display:flex;flex-direction:column;gap:22px;padding-bottom:30px}
-.message{display:flex;gap:12px;animation:fade .25s ease;max-width:100%}
-.message.user{justify-content:flex-end}
-.message-icon{width:32px;height:32px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:#252525;border:1px solid #444;font-size:12px;font-weight:800}
-.bubble{max-width:min(78%,680px);padding:14px 17px;border-radius:16px;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#171717;border:1px solid #292929}
-.user .bubble{background:#fff;color:#080808;border-color:#fff;border-radius:16px 16px 4px 16px}
-.assistant .bubble{border-radius:4px 16px 16px 16px}
-.composer-wrap{padding:15px 20px 22px;background:linear-gradient(transparent,#080808 25%)}
-.composer{max-width:850px;margin:auto;border:1px solid #393939;background:#141414;border-radius:18px;padding:10px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 10px 40px #0008;transition:border .2s}
-.composer:focus-within{border-color:#777}
-.composer textarea{flex:1;min-width:0;resize:none;max-height:150px;background:transparent;border:0;outline:0;color:#fff;padding:12px 8px;font-size:14px}
-.composer textarea::placeholder{color:#777}
-.tool-btn{width:40px;height:40px;flex-shrink:0;border:0;background:transparent;color:#aaa;border-radius:10px;font-size:19px}
-.tool-btn:hover{color:#fff;background:#252525}
-.send-btn{width:42px;height:42px;flex-shrink:0;border:0;background:#fff;color:#000;border-radius:12px;font-size:20px;font-weight:bold}
-.send-btn:hover{background:#ccc}
-.disclaimer{text-align:center;font-size:10px;color:#666;margin-top:10px}
-.page{display:none;max-width:850px;margin:0 auto;width:100%;animation:fade .3s ease}
-.page.active{display:block}
-.page h1{font-size:27px;margin:15px 0}
-.page p{color:#999;line-height:1.6}
-.panel{background:#131313;border:1px solid #292929;border-radius:15px;padding:20px;margin-top:18px}
-.panel h3{margin-bottom:10px}
-.panel button{background:#fff;color:#000;border:0;border-radius:9px;padding:10px 15px;font-weight:700;margin-top:12px}
-.auth-overlay{position:fixed;inset:0;z-index:100;background:#080808;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-box{width:100%;max-width:390px;text-align:center;background:#111;border:1px solid #333;padding:30px 24px;border-radius:20px;box-shadow:0 20px 80px #000}
-.auth-box h1{letter-spacing:3px;margin-bottom:10px}
-.auth-box p{color:#888;font-size:13px;margin-bottom:25px}
-.auth-box input{width:100%;padding:14px;border-radius:10px;border:1px solid #333;background:#080808;color:#fff;outline:0;margin-bottom:12px}
-.auth-box input:focus{border-color:#888}
-.auth-box button{width:100%;padding:14px;border:0;border-radius:10px;background:#fff;color:#000;font-weight:800;margin-top:5px}
-.auth-box button:disabled{opacity:.5;cursor:wait}
-.auth-switch{background:transparent!important;color:#aaa!important;margin-top:10px!important}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#fff;color:#000;padding:12px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90%;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:15}
-.overlay.show{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){
-.sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);width:280px}
-.sidebar.open{transform:translateX(0)}
-.content{padding:20px 12px}
-.composer-wrap{padding:10px 10px 16px}
-.bubble{max-width:85%;font-size:14px}
-.welcome h1{font-size:29px}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+
+.app {
+  display:flex;
+  height:100dvh;
+  width:100%;
+  overflow:hidden;
+}
+
+.sidebar {
+  width:270px;
+  background:#0d0d0d;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:20px 14px;
+  flex-shrink:0;
+  transition:transform .3s ease;
+  z-index:20;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
+  padding:12px;
+  margin-bottom:25px;
+}
+
+.logo span {color:#888}
+
+.new-chat {
+  width:100%;
+  border:1px solid #555;
+  background:#fff;
+  color:#000;
+  border-radius:12px;
+  padding:13px;
+  font-weight:700;
+}
+
+.new-chat:hover {background:#ccc}
+
+.nav {
+  margin-top:25px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.nav button {
+  color:#aaa;
+  background:transparent;
+  border:1px solid transparent;
+  padding:13px;
+  border-radius:10px;
+  text-align:left;
+}
+
+.nav button:hover,
+.nav button.active {
+  color:#fff;
+  background:#202020;
+  border-color:#333;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+}
+
+.user-card {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  color:#aaa;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.avatar {
+  width:35px;
+  height:35px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#fff;
+  color:#000;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  background:radial-gradient(ellipse at top,#171717 0%,#080808 55%);
+}
+
+.topbar {
+  height:65px;
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  border-bottom:1px solid var(--border);
+  gap:15px;
+  flex-shrink:0;
+  position:relative;
+  z-index:2;
+}
+
+.menu-btn {
+  width:40px;
+  height:40px;
+  background:#181818;
+  border:1px solid #333;
+  color:white;
+  border-radius:10px;
+  font-size:20px;
+}
+
+.top-title {
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.status {
+  margin-left:auto;
+  color:#999;
+  font-size:12px;
+}
+
+.status::before {
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#aaa;
+  margin-right:7px;
+}
+
+/* НОВОГОДНЯЯ ГИРЛЯНДА */
+
+.garland {
+  position:absolute;
+  top:64px;
+  left:0;
+  right:0;
+  height:25px;
+  z-index:5;
+  pointer-events:none;
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-start;
+  border-top:2px solid #555;
+}
+
+.bulb {
+  width:10px;
+  height:14px;
+  border-radius:50%;
+  margin-top:4px;
+  background:#eee;
+  box-shadow:0 0 8px #fff,0 0 18px #aaa;
+  animation:twinkle 1.5s infinite alternate;
+}
+
+.bulb:nth-child(2n) {
+  animation-delay:.4s;
+  background:#aaa;
+}
+
+.bulb:nth-child(3n) {
+  animation-delay:.8s;
+  background:#fff;
+}
+
+@keyframes twinkle {
+  from {opacity:.35;filter:brightness(.6)}
+  to {opacity:1;filter:brightness(1.5)}
+}
+
+/* СНЕЖИНКИ */
+
+#snow {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:10;
+}
+
+.snowflake {
+  position:absolute;
+  top:-30px;
+  color:white;
+  opacity:.8;
+  user-select:none;
+  animation:snowfall linear infinite;
+  text-shadow:0 0 8px #fff;
+}
+
+@keyframes snowfall {
+  0% {
+    transform:translate3d(0,-30px,0) rotate(0deg);
+  }
+  100% {
+    transform:translate3d(var(--drift),110vh,0) rotate(360deg);
+  }
+}
+
+.content {
+  flex:1;
+  overflow-y:auto;
+  padding:40px 20px 20px;
+}
+
+.chat-area {
+  max-width:850px;
+  margin:0 auto;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+.welcome {
+  margin:auto;
+  text-align:center;
+  padding:40px 10px;
+  animation:fade .6s ease;
+}
+
+.welcome-symbol {
+  width:75px;
+  height:75px;
+  border:1px solid #555;
+  border-radius:24px;
+  margin:0 auto 25px;
+  display:grid;
+  place-items:center;
+  font-size:32px;
+  font-weight:900;
+  background:linear-gradient(145deg,#252525,#0b0b0b);
+  box-shadow:0 0 45px #ffffff0c;
+}
+
+.welcome h1 {
+  font-size:clamp(27px,5vw,43px);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+
+.welcome p {
+  color:#888;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.christmas-tree {
+  font-size:65px;
+  margin:12px 0 18px;
+  filter:drop-shadow(0 0 12px #aaa);
+  animation:treeGlow 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+  from {filter:drop-shadow(0 0 5px #777)}
+  to {filter:drop-shadow(0 0 20px #fff)}
+}
+
+.messages {
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  padding-bottom:30px;
+}
+
+.message {
+  display:flex;
+  gap:12px;
+  animation:fade .25s ease;
+  max-width:100%;
+}
+
+.message.user {justify-content:flex-end}
+
+.message-icon {
+  width:32px;
+  height:32px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#252525;
+  border:1px solid #444;
+  font-size:12px;
+  font-weight:800;
+}
+
+.bubble {
+  max-width:min(78%,680px);
+  padding:14px 17px;
+  border-radius:16px;
+  line-height:1.65;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#171717;
+  border:1px solid #292929;
+}
+
+.user .bubble {
+  background:#fff;
+  color:#080808;
+  border-color:#fff;
+  border-radius:16px 16px 4px 16px;
+}
+
+.assistant .bubble {
+  border-radius:4px 16px 16px 16px;
+}
+
+.composer-wrap {
+  padding:15px 20px 22px;
+  background:linear-gradient(transparent,#080808 25%);
+  position:relative;
+  z-index:2;
+}
+
+.composer {
+  max-width:850px;
+  margin:auto;
+  border:1px solid #393939;
+  background:#141414;
+  border-radius:18px;
+  padding:10px;
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  box-shadow:0 10px 40px #0008;
+}
+
+.composer:focus-within {border-color:#777}
+
+.composer textarea {
+  flex:1;
+  min-width:0;
+  resize:none;
+  max-height:150px;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:#fff;
+  padding:12px 8px;
+  font-size:14px;
+}
+
+.composer textarea::placeholder {color:#777}
+
+.tool-btn {
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  border:0;
+  background:transparent;
+  color:#aaa;
+  border-radius:10px;
+  font-size:19px;
+}
+
+.tool-btn:hover {
+  color:#fff;
+  background:#252525;
+}
+
+.send-btn {
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border:0;
+  background:#fff;
+  color:#000;
+  border-radius:12px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.send-btn:hover {background:#ccc}
+
+.disclaimer {
+  text-align:center;
+  font-size:10px;
+  color:#666;
+  margin-top:10px;
+}
+
+.page {
+  display:none;
+  max-width:850px;
+  margin:0 auto;
+  width:100%;
+  animation:fade .3s ease;
+}
+
+.page.active {display:block}
+
+.page h1 {
+  font-size:27px;
+  margin:15px 0;
+}
+
+.page p {
+  color:#999;
+  line-height:1.6;
+}
+
+.panel {
+  background:#131313;
+  border:1px solid #292929;
+  border-radius:15px;
+  padding:20px;
+  margin-top:18px;
+}
+
+.panel h3 {margin-bottom:10px}
+
+.panel button {
+  background:#fff;
+  color:#000;
+  border:0;
+  border-radius:9px;
+  padding:10px 15px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.auth-overlay {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#080808;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.auth-box {
+  width:100%;
+  max-width:390px;
+  text-align:center;
+  background:#111;
+  border:1px solid #333;
+  padding:30px 24px;
+  border-radius:20px;
+  box-shadow:0 20px 80px #000;
+}
+
+.auth-box h1 {
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+.auth-box p {
+  color:#888;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.auth-box input {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #333;
+  background:#080808;
+  color:#fff;
+  outline:0;
+  margin-bottom:12px;
+}
+
+.auth-box input:focus {border-color:#888}
+
+.auth-box button {
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  background:#fff;
+  color:#000;
+  font-weight:800;
+  margin-top:5px;
+}
+
+.auth-box button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
+.auth-switch {
+  background:transparent!important;
+  color:#aaa!important;
+  margin-top:10px!important;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#fff;
+  color:#000;
+  padding:12px 18px;
+  border-radius:10px;
+  font-size:13px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:200;
+  max-width:90%;
+  text-align:center;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000a;
+  z-index:15;
+}
+
+.overlay.show {display:block}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    transform:translateX(-100%);
+    width:280px;
+  }
+
+  .sidebar.open {transform:translateX(0)}
+  .content {padding:35px 12px 20px}
+  .composer-wrap {padding:10px 10px 16px}
+  .bubble {max-width:85%;font-size:14px}
+  .welcome h1 {font-size:29px}
 }
 </style>
 </head>
 
 <body>
 
+<div id="snow"></div>
+
 <div id="auth" class="auth-overlay">
   <div class="auth-box">
     <div class="welcome-symbol">N</div>
     <h1>NEURA AI</h1>
-    <p>Intelligence Platform</p>
-    <input id="email" type="email" placeholder="Электронная почта" autocomplete="email">
-    <input id="password" type="password" placeholder="Пароль" autocomplete="current-password">
-    <button id="loginButton" onclick="authenticate('login')">Войти</button>
-    <button id="registerButton" class="auth-switch" onclick="authenticate('register')">Создать аккаунт</button>
+    <p>🎄 New Year Intelligence Platform ❄</p>
+
+    <input id="email" type="email"
+      placeholder="Электронная почта"
+      autocomplete="email">
+
+    <input id="password" type="password"
+      placeholder="Пароль"
+      autocomplete="current-password">
+
+    <button id="loginButton"
+      onclick="authenticate('login')">
+      Войти
+    </button>
+
+    <button id="registerButton"
+      class="auth-switch"
+      onclick="authenticate('register')">
+      Создать аккаунт
+    </button>
   </div>
 </div>
 
 <div class="app">
+
   <aside class="sidebar" id="sidebar">
+
     <div class="logo">NEURA<span> AI</span></div>
-    <button class="new-chat" onclick="newChat()">＋ Новый чат</button>
+
+    <button class="new-chat" onclick="newChat()">
+      ＋ Новый чат
+    </button>
 
     <nav class="nav">
-      <button class="active" onclick="showPage('chat',this)">◉ AI Chat</button>
-      <button onclick="showPage('bots',this)">◇ Bot Studio</button>
-      <button onclick="showPage('archive',this)">▤ Архив проектов</button>
-      <button onclick="showPage('security',this)">⬡ Безопасность</button>
+      <button class="active"
+        onclick="showPage('chat',this)">
+        ◉ AI Chat
+      </button>
+
+      <button onclick="showPage('bots',this)">
+        ◇ Bot Studio
+      </button>
+
+      <button onclick="showPage('archive',this)">
+        ▤ Архив проектов
+      </button>
+
+      <button onclick="showPage('security',this)">
+        ⬡ Безопасность
+      </button>
     </nav>
 
     <div class="sidebar-bottom">
+
       <div class="user-card">
         <div class="avatar">N</div>
         <span id="userEmail">NEURA User</span>
       </div>
-      <button class="nav" style="width:100%;text-align:left;padding:12px;color:#aaa;background:none;border:0" onclick="logout()">↪ Выйти</button>
+
+      <button class="nav"
+        style="width:100%;text-align:left;padding:12px;color:#aaa;background:none;border:0"
+        onclick="logout()">
+        ↪ Выйти
+      </button>
+
     </div>
   </aside>
 
-  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+  <div class="overlay"
+    id="overlay"
+    onclick="closeMenu()">
+  </div>
 
   <main class="main">
+
     <header class="topbar">
       <button class="menu-btn" onclick="toggleMenu()">☰</button>
       <div class="top-title" id="topTitle">NEURA AI</div>
       <div class="status">ONLINE</div>
     </header>
 
+    <div class="garland" id="garland"></div>
+
     <div class="content">
+
       <section class="page active" id="page-chat">
+
         <div class="chat-area">
+
           <div class="welcome" id="welcome">
+
             <div class="welcome-symbol">N</div>
+
+            <div class="christmas-tree">🎄</div>
+
             <h1>NEURA AI</h1>
-            <p>Твой интеллектуальный помощник.<br>Задай вопрос, чтобы начать.</p>
+
+            <p>
+              С Новым годом! ✨<br>
+              Твой интеллектуальный помощник.<br>
+              Задай вопрос, чтобы начать.
+            </p>
+
           </div>
+
           <div class="messages" id="messages"></div>
+
         </div>
+
       </section>
 
       <section class="page" id="page-bots">
+
         <h1>BOT STUDIO</h1>
         <p>Создание и управление интеллектуальными ботами.</p>
+
         <div class="panel">
           <h3>Мои боты</h3>
           <p id="botsList">Загрузка списка ботов...</p>
           <button onclick="loadBots()">Обновить</button>
         </div>
+
       </section>
 
       <section class="page" id="page-archive">
+
         <h1>Архив проектов</h1>
         <p>История твоих диалогов и проектов.</p>
+
         <div class="panel">
           <div id="archiveList">Загрузка архива...</div>
           <button onclick="loadArchive()">Обновить</button>
         </div>
+
       </section>
 
       <section class="page" id="page-security">
+
         <h1>Безопасность</h1>
         <p>Управление доступом к твоему аккаунту NEURA AI.</p>
+
         <div class="panel">
           <h3>Аккаунт</h3>
           <p id="securityEmail">Пользователь</p>
           <button onclick="logout()">Выйти из аккаунта</button>
         </div>
+
       </section>
+
     </div>
 
     <div class="composer-wrap" id="composerWrap">
+
       <div class="composer">
-        <button class="tool-btn" onclick="attachFile()" title="Прикрепить файл">＋</button>
-        <textarea id="prompt" rows="1" placeholder="Спроси NEURA AI..." onkeydown="handleKey(event)" oninput="resizeInput(this)"></textarea>
-        <button class="tool-btn" onclick="startVoice()" title="Голосовой ввод">♩</button>
+
+        <button class="tool-btn"
+          onclick="attachFile()"
+          title="Прикрепить файл">
+          ＋
+        </button>
+
+        <textarea
+          id="prompt"
+          rows="1"
+          placeholder="Спроси NEURA AI..."
+          onkeydown="handleKey(event)"
+          oninput="resizeInput(this)">
+        </textarea>
+
+        <button class="tool-btn"
+          onclick="startVoice()"
+          title="Голосовой ввод">
+          ♩
+        </button>
+
         <button class="send-btn" onclick="sendChat()">↑</button>
+
       </div>
-      <div class="disclaimer">NEURA AI может допускать ошибки. Проверяй важную информацию.</div>
+
+      <div class="disclaimer">
+        NEURA AI может допускать ошибки. Проверяй важную информацию.
+      </div>
+
     </div>
+
   </main>
 </div>
 
@@ -202,6 +807,47 @@ let currentUser = null;
 let busy = false;
 let toastTimer = null;
 
+/* ГИРЛЯНДА */
+
+function createGarland() {
+  const garland = document.getElementById("garland");
+
+  for (let i = 0; i < 24; i++) {
+    const bulb = document.createElement("div");
+    bulb.className = "bulb";
+    garland.appendChild(bulb);
+  }
+}
+
+/* СНЕГОПАД */
+
+function createSnow() {
+  const container = document.getElementById("snow");
+
+  for (let i = 0; i < 45; i++) {
+    const snowflake = document.createElement("div");
+
+    snowflake.className = "snowflake";
+    snowflake.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+    snowflake.style.left = Math.random() * 100 + "%";
+    snowflake.style.fontSize = (8 + Math.random() * 13) + "px";
+    snowflake.style.animationDuration = (7 + Math.random() * 13) + "s";
+    snowflake.style.animationDelay = (-Math.random() * 20) + "s";
+    snowflake.style.setProperty(
+      "--drift",
+      (Math.random() * 100 - 50) + "px"
+    );
+
+    container.appendChild(snowflake);
+  }
+}
+
+createGarland();
+createSnow();
+
+/* АВТОРИЗАЦИЯ */
+
 function getToken() {
   try {
     return localStorage.getItem(TOKEN_KEY);
@@ -212,8 +858,9 @@ function getToken() {
 
 function saveToken(token) {
   if (!token || typeof token !== "string") {
-    throw new Error("Сервер не вернул токен авторизации. Проверь код Worker.");
+    throw new Error("Сервер не вернул токен авторизации.");
   }
+
   localStorage.setItem(TOKEN_KEY, token);
 }
 
@@ -223,10 +870,15 @@ function clearToken() {
 
 function toast(message) {
   const el = document.getElementById("toast");
+
   el.textContent = message;
   el.classList.add("show");
+
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 3500);
+
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 3500);
 }
 
 async function request(path, options = {}) {
@@ -253,17 +905,26 @@ async function request(path, options = {}) {
     clearToken();
     currentUser = null;
 
-    if (!path.includes("/api/login") &&
-        !path.includes("/api/register")) {
+    if (
+      !path.includes("/api/login") &&
+      !path.includes("/api/register")
+    ) {
       document.getElementById("auth").style.display = "flex";
       toast("Сессия завершена. Войди снова.");
     }
 
-    throw new Error(data.message || data.error || "Требуется авторизация");
+    throw new Error(
+      data.message || data.error || "Требуется авторизация"
+    );
   }
 
   if (!response.ok) {
-    throw new Error(data.message || data.error || data.details || "Ошибка сервера");
+    throw new Error(
+      data.message ||
+      data.error ||
+      data.details ||
+      "Ошибка сервера"
+    );
   }
 
   return data;
@@ -272,6 +933,7 @@ async function request(path, options = {}) {
 async function authenticate(type) {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+
   const loginButton = document.getElementById("loginButton");
   const registerButton = document.getElementById("registerButton");
 
@@ -294,23 +956,32 @@ async function authenticate(type) {
       body: JSON.stringify({email, password})
     });
 
-    const token = data.token || data.accessToken || data.sessionToken;
+    const token =
+      data.token ||
+      data.accessToken ||
+      data.sessionToken;
 
     if (!token) {
-      throw new Error("Worker не вернул токен авторизации. Нужна проверка ответа Worker.");
+      throw new Error("Worker не вернул токен авторизации.");
     }
 
     saveToken(token);
 
     currentUser = data.user || {email};
+
     showApp();
 
-    toast(type === "login" ? "Вход выполнен" : "Аккаунт создан");
+    toast(
+      type === "login"
+        ? "Вход выполнен"
+        : "Аккаунт создан"
+    );
 
     document.getElementById("password").value = "";
 
   } catch (error) {
     toast(error.message);
+
   } finally {
     loginButton.disabled = false;
     registerButton.disabled = false;
@@ -329,6 +1000,7 @@ async function checkSession() {
     const data = await request("/api/me");
 
     currentUser = data.user || data;
+
     showApp();
 
   } catch (error) {
@@ -355,8 +1027,7 @@ async function logout() {
       method: "POST",
       body: "{}"
     });
-  } catch (error) {
-  }
+  } catch (error) {}
 
   clearToken();
 
@@ -373,6 +1044,8 @@ async function logout() {
   toast("Ты вышел из аккаунта");
 }
 
+/* МЕНЮ */
+
 function toggleMenu() {
   document.getElementById("sidebar").classList.toggle("open");
   document.getElementById("overlay").classList.toggle("show");
@@ -384,10 +1057,16 @@ function closeMenu() {
 }
 
 function showPage(name, button) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
   document.getElementById("page-" + name).classList.add("active");
 
-  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(item => {
+    item.classList.remove("active");
+  });
+
   if (button) button.classList.add("active");
 
   const titles = {
@@ -398,6 +1077,7 @@ function showPage(name, button) {
   };
 
   document.getElementById("topTitle").textContent = titles[name];
+
   document.getElementById("composerWrap").style.display =
     name === "chat" ? "block" : "none";
 
@@ -407,7 +1087,9 @@ function showPage(name, button) {
   if (name === "bots") loadBots();
 }
 
-async function newChat() {
+/* ЧАТ */
+
+function newChat() {
   currentChatId = null;
   chatHistory = [];
 
@@ -416,6 +1098,7 @@ async function newChat() {
   document.getElementById("prompt").value = "";
 
   showPage("chat", document.querySelector(".nav button"));
+
   document.getElementById("prompt").focus();
 }
 
@@ -425,7 +1108,8 @@ function addMessage(role, text) {
   const container = document.getElementById("messages");
   const item = document.createElement("div");
 
-  item.className = "message " + (role === "user" ? "user" : "assistant");
+  item.className =
+    "message " + (role === "user" ? "user" : "assistant");
 
   const icon = document.createElement("div");
   icon.className = "message-icon";
@@ -452,10 +1136,11 @@ function addMessage(role, text) {
 }
 
 /*
-  ИСПРАВЛЕНО:
-  Больше нет отдельного POST /api/chats.
-  Сообщение отправляется прямо в POST /api/chat.
+  ВАЖНО:
+  Worker ожидает поле message, а не messages.
+  Поэтому отправляем message.
 */
+
 async function sendChat() {
   if (busy) return;
 
@@ -471,17 +1156,25 @@ async function sendChat() {
   if (!message) return;
 
   busy = true;
+
   input.value = "";
   resizeInput(input);
 
   addMessage("user", message);
-  chatHistory.push({role: "user", content: message});
 
-  const loading = addMessage("assistant", "NEURA AI думает...");
+  chatHistory.push({
+    role: "user",
+    content: message
+  });
+
+  const loading = addMessage(
+    "assistant",
+    "NEURA AI думает..."
+  );
 
   try {
     const payload = {
-      messages: chatHistory
+      message: message
     };
 
     if (currentChatId) {
@@ -512,11 +1205,16 @@ async function sendChat() {
       "ИИ не вернул текст ответа.";
 
     loading.textContent = answer;
-    chatHistory.push({role: "assistant", content: answer});
+
+    chatHistory.push({
+      role: "assistant",
+      content: answer
+    });
 
   } catch (error) {
     loading.textContent = "Ошибка: " + error.message;
     toast(error.message);
+
   } finally {
     busy = false;
   }
@@ -533,8 +1231,11 @@ function handleKey(event) {
 
 function resizeInput(element) {
   element.style.height = "auto";
-  element.style.height = Math.min(element.scrollHeight, 150) + "px";
+  element.style.height =
+    Math.min(element.scrollHeight, 150) + "px";
 }
+
+/* АРХИВ */
 
 async function loadArchive() {
   const list = document.getElementById("archiveList");
@@ -557,13 +1258,15 @@ async function loadArchive() {
         "display:block;width:100%;text-align:left;background:#191919;color:#fff;border:1px solid #333;border-radius:10px;padding:13px;margin:7px 0";
 
       button.textContent = chat.title || "Без названия";
+
       button.onclick = () => openSavedChat(chat.id);
 
       list.appendChild(button);
     });
 
   } catch (error) {
-    list.textContent = "Не удалось загрузить архив: " + error.message;
+    list.textContent =
+      "Не удалось загрузить архив: " + error.message;
   }
 }
 
@@ -583,12 +1286,17 @@ async function openSavedChat(id) {
       addMessage(message.role, message.content);
     });
 
-    showPage("chat", document.querySelector(".nav button"));
+    showPage(
+      "chat",
+      document.querySelector(".nav button")
+    );
 
   } catch (error) {
     toast(error.message);
   }
 }
+
+/* BOT STUDIO */
 
 async function loadBots() {
   const list = document.getElementById("botsList");
@@ -610,14 +1318,19 @@ async function loadBots() {
       row.style.cssText =
         "padding:12px;border-bottom:1px solid #333;color:#fff";
 
-      row.textContent = bot.name || bot.id || "Бот";
+      row.textContent =
+        bot.name || bot.id || "Бот";
+
       list.appendChild(row);
     });
 
   } catch (error) {
-    list.textContent = "Не удалось загрузить ботов: " + error.message;
+    list.textContent =
+      "Не удалось загрузить ботов: " + error.message;
   }
 }
+
+/* ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ */
 
 function attachFile() {
   toast("Загрузка файлов пока не подключена.");
@@ -625,7 +1338,8 @@ function attachFile() {
 
 function startVoice() {
   const Recognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
   if (!Recognition) {
     toast("Голосовой ввод не поддерживается этим браузером.");
@@ -633,6 +1347,7 @@ function startVoice() {
   }
 
   const recognition = new Recognition();
+
   recognition.lang = "ru-RU";
   recognition.interimResults = false;
 
@@ -641,10 +1356,14 @@ function startVoice() {
       event.results[0][0].transcript;
   };
 
-  recognition.onerror = () => toast("Не удалось распознать голос.");
+  recognition.onerror = () => {
+    toast("Не удалось распознать голос.");
+  };
 
   recognition.start();
 }
+
+/* ЗАПУСК */
 
 checkSession();
 </script>
