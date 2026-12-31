@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -238,8 +237,6 @@ async function request(path, options = {}) {
     ...(options.headers || {})
   };
 
-  // Главная авторизационная часть:
-  // каждый защищённый запрос получает Bearer-токен.
   if (token) {
     headers.Authorization = "Bearer " + token;
   }
@@ -297,7 +294,6 @@ async function authenticate(type) {
       body: JSON.stringify({email, password})
     });
 
-    // Сохраняем токен, полученный от Worker.
     const token = data.token || data.accessToken || data.sessionToken;
 
     if (!token) {
@@ -360,7 +356,6 @@ async function logout() {
       body: "{}"
     });
   } catch (error) {
-    // Даже если сервер недоступен, локальный токен удаляется.
   }
 
   clearToken();
@@ -456,6 +451,11 @@ function addMessage(role, text) {
   return bubble;
 }
 
+/*
+  ИСПРАВЛЕНО:
+  Больше нет отдельного POST /api/chats.
+  Сообщение отправляется прямо в POST /api/chat.
+*/
 async function sendChat() {
   if (busy) return;
 
@@ -480,34 +480,35 @@ async function sendChat() {
   const loading = addMessage("assistant", "NEURA AI думает...");
 
   try {
-    if (!currentChatId) {
-      const created = await request("/api/chats", {
-        method: "POST",
-        body: JSON.stringify({
-          title: message.slice(0, 60) || "Новый чат"
-        })
-      });
+    const payload = {
+      messages: chatHistory
+    };
 
-      currentChatId = created.chatId || created.id || created.chat?.id;
-
-      if (!currentChatId) {
-        throw new Error("Сервер не вернул ID чата");
-      }
+    if (currentChatId) {
+      payload.chatId = currentChatId;
     }
 
     const data = await request("/api/chat", {
       method: "POST",
-      body: JSON.stringify({
-        chatId: currentChatId,
-        messages: chatHistory
-      })
+      body: JSON.stringify(payload)
     });
+
+    const returnedChatId =
+      data.chatId ||
+      data.chat_id ||
+      data.id ||
+      data.chat?.id;
+
+    if (returnedChatId) {
+      currentChatId = returnedChatId;
+    }
 
     const answer =
       data.response ||
       data.reply ||
       data.message ||
       data.result ||
+      data.text ||
       "ИИ не вернул текст ответа.";
 
     loading.textContent = answer;
@@ -645,7 +646,6 @@ function startVoice() {
   recognition.start();
 }
 
-// Проверяем сохранённую авторизацию при запуске сайта.
 checkSession();
 </script>
 
