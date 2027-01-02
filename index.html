@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -122,6 +123,10 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 .select-field:focus{border-color:#888}
 .active-label{display:inline-block;border:1px solid #777;border-radius:6px;padding:4px 8px;font-size:11px;margin:5px 0;color:#fff}
 .inactive-label{display:inline-block;border:1px solid #444;border-radius:6px;padding:4px 8px;font-size:11px;margin:5px 0;color:#999}
+.storage-state{padding:12px;background:#191919;border:1px solid #333;border-radius:10px;margin:10px 0;color:#bbb;font-size:13px;line-height:1.6}
+.storage-state strong{color:#fff}
+.storage-actions{display:flex;gap:8px;flex-wrap:wrap}
+.code-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#888;font-size:11px;margin-top:7px}
 @media(max-width:760px){
 .sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);width:280px}
 .sidebar.open{transform:translateX(0)}
@@ -217,7 +222,9 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <h3 id="commandEditorTitle">Новая команда</h3>
 <input class="field" id="commandName" placeholder="Название команды, например start">
 <textarea class="code-editor" id="commandCode" spellcheck="false" placeholder='bot.sendMessage("Привет!");'></textarea>
-<div class="editor-help">Поддерживаются только разрешённые Worker команды:<br><code>bot.sendMessage("Привет!");</code><br><code>bot.sendMessage(chatId, "Привет!");</code><br>Переменные: <code>{{first_name}}</code>, <code>{{username}}</code>, <code>{{chat_id}}</code>, <code>{{text}}</code>.</div>
+<div class="code-info"><span id="commandLineCount">Строк: 0 / 5000</span><span id="commandCharCount">Символов: 0</span></div>
+<div class="editor-help">Редактор принимает до 5000 строк и до 1 МБ текста. Важно: исполнение и серверное сохранение расширенного JavaScript потребуют обновления Worker Engine. Сейчас сервер поддерживает только разрешённый синтаксис bot.sendMessage(...).</div>
+<div class="editor-help">Текущие переменные Worker: <code>{{first_name}}</code>, <code>{{username}}</code>, <code>{{chat_id}}</code>, <code>{{text}}</code>.</div>
 <div class="editor-actions">
 <button class="action" id="saveCommandButton" onclick="saveCommand()">Сохранить команду</button>
 <button class="action dark" onclick="resetCommandEditor()">Новая команда</button>
@@ -234,36 +241,21 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <p class="editor-help">Вставь собственный HTML-код. NEURA AI сохранит его без генерации и подмены шаблоном.</p>
 <button class="action" onclick="showPage('build',null)">＋ Вставить HTML-код</button>
 </div>
-
 <div class="panel">
 <h3>Привязка Mini Apps к Telegram-ботам</h3>
 <p class="editor-help">Подключи приложение к своему боту. К одному боту можно привязать несколько Mini Apps, но активной кнопкой Telegram будет только одна.</p>
-
 <label for="linkBotSelect" class="editor-help">Выбери Telegram-бота</label>
-<select id="linkBotSelect" class="select-field">
-<option value="">Загрузка ботов...</option>
-</select>
-
+<select id="linkBotSelect" class="select-field"><option value="">Загрузка ботов...</option></select>
 <label for="linkAppSelect" class="editor-help">Выбери Mini App</label>
-<select id="linkAppSelect" class="select-field">
-<option value="">Загрузка приложений...</option>
-</select>
-
+<select id="linkAppSelect" class="select-field"><option value="">Загрузка приложений...</option></select>
 <div class="editor-help">После привязки приложение можно отдельно сделать активным. Тогда Telegram покажет кнопку «Открыть приложение» в меню выбранного бота.</div>
-
 <button class="action" id="createLinkButton" onclick="createMiniAppLink()">＋ Привязать Mini App</button>
 <button class="action dark" onclick="loadMiniAppLinks()">Обновить привязки</button>
-
 <hr class="line">
 <h3>Подключённые приложения</h3>
 <div id="miniAppLinksList" class="empty">Загрузка привязок...</div>
 </div>
-
-<div class="panel">
-<h3>Мои проекты</h3>
-<div id="projectsList"></div>
-<button class="action dark" onclick="loadProjects()">Обновить список</button>
-</div>
+<div class="panel"><h3>Мои проекты</h3><div id="projectsList"></div><button class="action dark" onclick="loadProjects()">Обновить список</button></div>
 </section>
 
 <section class="page" id="page-build">
@@ -276,35 +268,22 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <textarea class="field" id="buildDescription" rows="3" placeholder="Краткое описание приложения"></textarea>
 <h3 style="margin-top:14px">HTML-код приложения</h3>
 <p class="editor-help">Вставь полный HTML-документ, начиная с &lt;!DOCTYPE html&gt;. CSS и JavaScript можно разместить внутри этого же документа.</p>
-<textarea class="code-editor" id="buildHtml" style="min-height:330px" spellcheck="false" placeholder="<!DOCTYPE html>
-<html lang='ru'>
-<head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Моё приложение</title>
-</head>
-<body>
-<h1>Привет!</h1>
-</body>
-</html>"></textarea>
+<textarea class="code-editor" id="buildHtml" style="min-height:330px" spellcheck="false" placeholder="<!DOCTYPE html>"></textarea>
 <div class="editor-actions">
 <button class="action" id="buildButton" onclick="buildProject()">Сохранить HTML-проект</button>
 <button class="action dark" onclick="previewBuildCode()">Предпросмотр кода</button>
 <button class="action dark" onclick="clearBuildForm()">Очистить</button>
 </div>
-<div id="buildStatus" class="project-status">Код сохраняется в аккаунте через Worker API.</div>
+<div id="buildStatus" class="project-status">Код сохраняется в аккаунте через Worker API и локально в NEURA Local Storage.</div>
 </div>
 <div class="panel">
 <h3>Как это работает</h3>
 <div class="item"><div class="item-title">1. Напиши или вставь HTML</div><small>Можно использовать HTML, CSS и JavaScript в одном документе.</small></div>
-<div class="item"><div class="item-title">2. Сохрани проект</div><small>NEURA AI отправит код на Worker, который сохранит его в D1.</small></div>
+<div class="item"><div class="item-title">2. Сохрани проект</div><small>NEURA AI сохранит проект локально и отправит его на Worker.</small></div>
 <div class="item"><div class="item-title">3. Открой редактор</div><small>Позже можно снова открыть проект, изменить код и сохранить изменения.</small></div>
 <div class="item"><div class="item-title">4. Проверь предпросмотр</div><small>Предпросмотр запускает HTML-документ в отдельном изолированном окне.</small></div>
 </div>
-<div class="panel">
-<h3>Текущий проект</h3>
-<div id="currentProjectInfo" class="empty">Пока проект не создан.</div>
-</div>
+<div class="panel"><h3>Текущий проект</h3><div id="currentProjectInfo" class="empty">Пока проект не создан.</div></div>
 </section>
 
 <section class="page" id="page-editor">
@@ -319,7 +298,7 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 </div>
 <div class="panel">
 <h3>HTML-код</h3>
-<p class="editor-help">Изменяй исходный код приложения. Он будет сохранён в D1 после нажатия кнопки сохранения.</p>
+<p class="editor-help">Изменяй исходный код приложения. Он будет сохранён локально автоматически и в D1 после нажатия кнопки сохранения.</p>
 <textarea class="code-editor" id="projectHtml" style="min-height:330px" spellcheck="false" placeholder="<!DOCTYPE html>"></textarea>
 <div class="editor-actions">
 <button class="action" onclick="updatePreview();showPage('preview',null)">Предпросмотр</button>
@@ -332,17 +311,11 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <h1>Предпросмотр</h1>
 <p>Запуск HTML-кода текущего проекта.</p>
 <div class="panel">
-<div class="preview-frame">
-<iframe id="previewFrame" title="Предпросмотр Mini App" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock"></iframe>
-</div>
+<div class="preview-frame"><iframe id="previewFrame" title="Предпросмотр Mini App" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock"></iframe></div>
 <div class="project-status" id="previewStatus">Предпросмотр проекта.</div>
 <button class="action dark" onclick="showPage('editor',null)">Вернуться в редактор</button>
 </div>
-<div class="panel">
-<h3>Публикация</h3>
-<p class="editor-help">Чтобы открыть приложение в Telegram, привяжи его к боту в разделе «Мои Mini Apps» и активируй.</p>
-<button class="action" onclick="showPage('miniapps',null)">Перейти к привязкам</button>
-</div>
+<div class="panel"><h3>Публикация</h3><p class="editor-help">Чтобы открыть приложение в Telegram, привяжи его к боту в разделе «Мои Mini Apps» и активируй.</p><button class="action" onclick="showPage('miniapps',null)">Перейти к привязкам</button></div>
 </section>
 
 <section class="page" id="page-archive">
@@ -351,8 +324,19 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 </section>
 
 <section class="page" id="page-security">
-<h1>Безопасность</h1><p>Управление доступом к аккаунту.</p>
+<h1>Безопасность</h1><p>Управление доступом к аккаунту и локальными данными.</p>
 <div class="panel"><h3>Аккаунт</h3><p id="securityEmail">Пользователь</p><button class="action" onclick="logout()">Выйти из аккаунта</button></div>
+<div class="panel">
+<h3>NEURA Local Storage</h3>
+<p class="editor-help">Локальная база хранит резервные копии чатов, проектов, команд и настроек на этом устройстве. Серверные данные остаются в аккаунте NEURA AI.</p>
+<div class="storage-state" id="storageStatus">Проверка локального хранилища...</div>
+<div class="storage-actions">
+<button class="action" onclick="exportBackup()">Экспорт резервной копии</button>
+<button class="action dark" onclick="document.getElementById('backupFile').click()">Импорт резервной копии</button>
+<input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="importBackupFile(this)">
+</div>
+<p class="editor-help">Совет: периодически экспортируй резервную копию. Браузер или операционная система могут очистить локальные данные. Импорт добавляет резервные данные в локальное хранилище и не удаляет серверные данные.</p>
+</div>
 </section>
 
 <section class="page" id="page-admin">
@@ -403,12 +387,16 @@ hr.line{border:0;border-top:1px solid #333;margin:16px 0}
 <script>
 const API="https://neura-ai-api.huyguy122.workers.dev";
 const TOKEN_KEY="neura_auth_token";
+const DB_NAME="NEURA_LOCAL_STORAGE";
+const DB_VERSION=1;
+const MAX_COMMAND_LINES=5000;
+const MAX_COMMAND_BYTES=1024*1024;
+const MAX_LOCAL_HTML=5*1024*1024;
 
 let currentChatId=null,chatHistory=[],currentUser=null,busy=false,toastTimer=null;
 let selectedBotId=null,editingCommandId=null,currentProjectId=null;
-let projectsCache=[];
-let botsCache=[];
-let miniAppLinksCache=[];
+let projectsCache=[],botsCache=[],miniAppLinksCache=[];
+let localDB=null,localReady=false,localSaveTimer=null;
 
 function getToken(){try{return localStorage.getItem(TOKEN_KEY)}catch(e){return null}}
 function saveToken(token){if(!token)throw new Error("Сервер не вернул токен авторизации");localStorage.setItem(TOKEN_KEY,token)}
@@ -422,21 +410,252 @@ clearTimeout(toastTimer);
 toastTimer=setTimeout(()=>el.classList.remove("show"),3500);
 }
 
+/* NEURA LOCAL STORAGE — IndexedDB */
+function openLocalDB(){
+return new Promise((resolve,reject)=>{
+if(!("indexedDB" in window)){reject(new Error("IndexedDB не поддерживается браузером"));return}
+const req=indexedDB.open(DB_NAME,DB_VERSION);
+req.onupgradeneeded=()=>{
+const db=req.result;
+["chats","projects","commands","settings","meta"].forEach(name=>{
+if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:"id"});
+});
+};
+req.onsuccess=()=>{localDB=req.result;localReady=true;resolve(localDB)};
+req.onerror=()=>reject(req.error||new Error("Не удалось открыть IndexedDB"));
+req.onblocked=()=>console.warn("NEURA Local Storage: обновление базы заблокировано другой вкладкой");
+});
+}
+function localTransaction(store,mode="readonly"){
+if(!localDB)throw new Error("Локальная база ещё не готова");
+return localDB.transaction(store,mode).objectStore(store);
+}
+function localPut(store,value){
+return new Promise((resolve,reject)=>{
+try{
+const req=localTransaction(store,"readwrite").put(value);
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
+}catch(e){reject(e)}
+});
+}
+function localGet(store,id){
+return new Promise((resolve,reject)=>{
+try{
+const req=localTransaction(store).get(id);
+req.onsuccess=()=>resolve(req.result||null);
+req.onerror=()=>reject(req.error);
+}catch(e){reject(e)}
+});
+}
+function localGetAll(store){
+return new Promise((resolve,reject)=>{
+try{
+const req=localTransaction(store).getAll();
+req.onsuccess=()=>resolve(req.result||[]);
+req.onerror=()=>reject(req.error);
+}catch(e){reject(e)}
+});
+}
+function localDelete(store,id){
+return new Promise((resolve,reject)=>{
+try{
+const req=localTransaction(store,"readwrite").delete(id);
+req.onsuccess=()=>resolve(true);
+req.onerror=()=>reject(req.error);
+}catch(e){reject(e)}
+});
+}
+function localClear(store){
+return new Promise((resolve,reject)=>{
+try{
+const req=localTransaction(store,"readwrite").clear();
+req.onsuccess=()=>resolve(true);
+req.onerror=()=>reject(req.error);
+}catch(e){reject(e)}
+});
+}
+async function localSave(store,id,data){
+if(!localReady)return false;
+await localPut(store,{id:String(id),data,updatedAt:new Date().toISOString()});
+updateStorageStatus();
+return true;
+}
+async function localRead(store,id){
+if(!localReady)return null;
+const item=await localGet(store,String(id));
+return item?item.data:null;
+}
+async function localAll(store){
+if(!localReady)return [];
+const items=await localGetAll(store);
+return items.map(x=>x.data);
+}
+function localUserKey(){
+return String(currentUser?.id||currentUser?.email||"guest");
+}
+async function saveLocalChat(){
+if(!localReady||!currentChatId)return;
+await localSave("chats",localUserKey()+"_"+currentChatId,{
+chatId:currentChatId,
+user:localUserKey(),
+messages:chatHistory,
+savedAt:new Date().toISOString()
+});
+}
+async function saveLocalProject(project){
+if(!localReady||!project?.id)return;
+await localSave("projects",localUserKey()+"_"+project.id,{
+...project,user:localUserKey(),localSavedAt:new Date().toISOString()
+});
+}
+async function saveLocalCommand(command){
+if(!localReady||!command?.id)return;
+await localSave("commands",localUserKey()+"_"+command.id,{
+...command,user:localUserKey(),localSavedAt:new Date().toISOString()
+});
+}
+async function saveLocalSetting(key,value){
+if(!localReady)return;
+await localSave("settings",localUserKey()+"_"+key,{key,value,user:localUserKey()});
+}
+async function updateStorageStatus(){
+const el=document.getElementById("storageStatus");
+if(!el)return;
+if(!localReady){el.innerHTML="<strong>Локальная база:</strong> не подключена";return}
+try{
+const [chats,projects,commands,settings]=await Promise.all([
+localGetAll("chats"),localGetAll("projects"),localGetAll("commands"),localGetAll("settings")
+]);
+el.innerHTML="<strong>NEURA Local Storage: активно</strong><br>"+
+"Чаты: "+chats.length+" · Проекты: "+projects.length+" · Команды: "+commands.length+" · Настройки: "+settings.length+
+"<br>Данные хранятся в IndexedDB этого браузера.";
+}catch(e){el.textContent="Ошибка чтения локальной базы: "+e.message}
+}
+async function initLocalStorage(){
+try{
+await openLocalDB();
+await updateStorageStatus();
+await saveLocalSetting("lastOpened",new Date().toISOString());
+}catch(e){
+console.error("NEURA Local Storage:",e);
+const el=document.getElementById("storageStatus");
+if(el)el.textContent="Локальное хранилище недоступно: "+e.message;
+}
+}
+function scheduleLocalSave(){
+clearTimeout(localSaveTimer);
+localSaveTimer=setTimeout(async()=>{
+try{
+if(currentProjectId){
+const p=currentProject();
+if(p){
+const name=document.getElementById("projectName")?.value??p.name;
+const description=document.getElementById("projectDescription")?.value??p.description;
+const html=document.getElementById("projectHtml")?.value??p.html;
+await saveLocalProject({...p,name,description,html});
+}
+}
+await saveLocalChat();
+}catch(e){console.warn("Автосохранение:",e)}
+},500);
+}
+async function exportBackup(){
+if(!localReady)return toast("Локальная база ещё не готова");
+try{
+const data={
+format:"NEURA_LOCAL_BACKUP",
+version:1,
+exportedAt:new Date().toISOString(),
+user:localUserKey(),
+chats:await localGetAll("chats"),
+projects:await localGetAll("projects"),
+commands:await localGetAll("commands"),
+settings:await localGetAll("settings"),
+meta:await localGetAll("meta")
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="neura-backup-"+new Date().toISOString().slice(0,10)+".json";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+toast("Резервная копия подготовлена");
+}catch(e){toast("Ошибка экспорта: "+e.message)}
+}
+async function importBackupFile(input){
+const file=input.files?.[0];
+if(!file)return;
+try{
+if(file.size>100*1024*1024)throw new Error("Файл больше 100 МБ");
+const backup=JSON.parse(await file.text());
+if(backup.format!=="NEURA_LOCAL_BACKUP"||backup.version!==1)throw new Error("Неподдерживаемый формат резервной копии");
+for(const store of ["chats","projects","commands","settings","meta"]){
+const items=Array.isArray(backup[store])?backup[store]:[];
+for(const item of items){
+if(!item||!item.id)continue;
+await localPut(store,item);
+}
+}
+await updateStorageStatus();
+await loadLocalProjectsIntoCache();
+toast("Резервная копия импортирована локально");
+}catch(e){toast("Ошибка импорта: "+e.message)}
+finally{input.value=""}
+}
+async function loadLocalProjectsIntoCache(){
+if(!localReady)return;
+const items=await localGetAll("projects");
+const user=localUserKey();
+for(const entry of items){
+const p=entry.data;
+if(!p||p.user!==user||!p.id)continue;
+if(!projectsCache.some(x=>String(x.id)===String(p.id))){
+projectsCache.push(normalizeProject(p));
+}
+}
+renderProjects();
+}
+async function restoreLocalChat(id){
+const item=await localRead("chats",localUserKey()+"_"+id);
+if(!item)return false;
+currentChatId=item.chatId;
+chatHistory=Array.isArray(item.messages)?item.messages:[];
+document.getElementById("messages").innerHTML="";
+document.getElementById("welcome").style.display=chatHistory.length?"none":"block";
+chatHistory.forEach(m=>addMessage(m.role,m.content));
+return true;
+}
+function countCommandLines(value){return value?value.split(/\r\n|\r|\n/).length:0}
+function updateCommandStats(){
+const code=document.getElementById("commandCode");
+if(!code)return;
+const value=code.value||"";
+const lines=countCommandLines(value);
+const bytes=new Blob([value]).size;
+const lineEl=document.getElementById("commandLineCount");
+const charEl=document.getElementById("commandCharCount");
+if(lineEl)lineEl.textContent="Строк: "+lines+" / "+MAX_COMMAND_LINES;
+if(charEl)charEl.textContent="Символов: "+value.length+" · "+bytes+" байт";
+if(lines>MAX_COMMAND_LINES||bytes>MAX_COMMAND_BYTES){
+lineEl&&(lineEl.style.color="#ff7777");
+}else{
+lineEl&&(lineEl.style.color="#888");
+}
+}
+
 async function request(path,options={}){
 const headers={"Content-Type":"application/json",...(options.headers||{})};
 const token=getToken();
 if(token)headers.Authorization="Bearer "+token;
-
 const response=await fetch(API+path,{...options,credentials:"omit",headers});
 const data=await response.json().catch(()=>({}));
-
 if(response.status===401){
-clearToken();
-currentUser=null;
+clearToken();currentUser=null;
 document.getElementById("auth").style.display="flex";
 throw new Error(data.message||"Требуется авторизация");
 }
-
 if(!response.ok)throw new Error(data.message||data.error||data.details||"Ошибка сервера");
 return data;
 }
@@ -448,7 +667,6 @@ document.getElementById("loginButton").onclick=()=>authenticate("register");
 document.getElementById("registerButton").style.display="none";
 document.getElementById("backLoginButton").style.display="block";
 }
-
 function toggleLogin(){
 document.getElementById("name").style.display="none";
 document.getElementById("loginButton").textContent="Войти";
@@ -456,83 +674,55 @@ document.getElementById("loginButton").onclick=()=>authenticate("login");
 document.getElementById("registerButton").style.display="block";
 document.getElementById("backLoginButton").style.display="none";
 }
-
 async function authenticate(type){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 const name=document.getElementById("name").value.trim();
 const login=document.getElementById("loginButton");
 const register=document.getElementById("registerButton");
-
 if(!email||!password)return toast("Заполни почту и пароль");
 if(password.length<8)return toast("Пароль должен содержать минимум 8 символов");
 if(type==="register"&&!name)return toast("Введи своё имя");
-
-login.disabled=true;
-register.disabled=true;
-
+login.disabled=true;register.disabled=true;
 try{
 const body={email,password};
 if(type==="register")body.name=name;
-
 const data=await request("/api/"+type,{method:"POST",body:JSON.stringify(body)});
 saveToken(data.token||data.accessToken||data.sessionToken);
 currentUser=data.user||{email};
 showApp();
 document.getElementById("password").value="";
 toast(type==="login"?"Вход выполнен":"Аккаунт создан");
-}catch(e){
-toast(e.message);
-}finally{
-login.disabled=false;
-register.disabled=false;
+}catch(e){toast(e.message)}
+finally{login.disabled=false;register.disabled=false}
 }
-}
-
 async function checkSession(){
-if(!getToken()){
-document.getElementById("auth").style.display="flex";
-return;
-}
+if(!getToken()){document.getElementById("auth").style.display="flex";return}
 try{
 const data=await request("/api/me");
 currentUser=data.user||data;
 showApp();
-}catch(e){
-clearToken();
-document.getElementById("auth").style.display="flex";
+}catch(e){clearToken();document.getElementById("auth").style.display="flex"}
 }
-}
-
 function showApp(){
 document.getElementById("auth").style.display="none";
 const email=currentUser?.email||"NEURA User";
 document.getElementById("userEmail").textContent=email;
 document.getElementById("securityEmail").textContent=email;
 document.getElementById("adminNav").style.display=currentUser?.isAdmin?"block":"none";
-loadChats();
-loadBots();
-loadProjects();
-loadMiniAppLinks();
+loadChats();loadBots();loadProjects();loadMiniAppLinks();
+loadLocalProjectsIntoCache();
 }
-
 async function logout(){
 try{await request("/api/logout",{method:"POST",body:"{}"})}catch(e){}
-clearToken();
-currentUser=null;
-currentChatId=null;
-chatHistory=[];
-projectsCache=[];
-botsCache=[];
-miniAppLinksCache=[];
-currentProjectId=null;
+clearToken();currentUser=null;currentChatId=null;chatHistory=[];
+projectsCache=[];botsCache=[];miniAppLinksCache=[];currentProjectId=null;
 document.getElementById("messages").innerHTML="";
 document.getElementById("welcome").style.display="block";
 document.getElementById("auth").style.display="flex";
 document.getElementById("password").value="";
 toast("Выход выполнен");
 }
-
 function toggleMenu(){
 document.getElementById("sidebar").classList.toggle("open");
 document.getElementById("overlay").classList.toggle("show");
@@ -541,68 +731,43 @@ function closeMenu(){
 document.getElementById("sidebar").classList.remove("open");
 document.getElementById("overlay").classList.remove("show");
 }
-
 function showPage(name,button){
 if(name==="admin"||name==="developer"){
-if(!currentUser?.isAdmin){
-toast("Нет доступа к административному разделу");
-return;
+if(!currentUser?.isAdmin){toast("Нет доступа к административному разделу");return}
 }
-}
-
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 const page=document.getElementById("page-"+name);
 if(!page)return;
 page.classList.add("active");
-
 document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
 if(button)button.classList.add("active");
-
-const titles={
-chat:"NEURA AI",chats:"МОИ ЧАТЫ",bots:"МОИ БОТЫ",
-miniapps:"МОИ MINI APPS",build:"HTML BUILDER",editor:"РЕДАКТОР",
-preview:"ПРЕДПРОСМОТР",archive:"АРХИВ ПРОЕКТОВ",
-security:"БЕЗОПАСНОСТЬ",admin:"АДМИНИСТРИРОВАНИЕ",
-developer:"КОМПЛЕКТ РАЗРАБОТЧИКА"
-};
-
+const titles={chat:"NEURA AI",chats:"МОИ ЧАТЫ",bots:"МОИ БОТЫ",miniapps:"МОИ MINI APPS",build:"HTML BUILDER",editor:"РЕДАКТОР",preview:"ПРЕДПРОСМОТР",archive:"АРХИВ ПРОЕКТОВ",security:"БЕЗОПАСНОСТЬ",admin:"АДМИНИСТРИРОВАНИЕ",developer:"КОМПЛЕКТ РАЗРАБОТЧИКА"};
 document.getElementById("topTitle").textContent=titles[name]||"NEURA AI";
 document.getElementById("composerWrap").style.display=name==="chat"?"block":"none";
 closeMenu();
-
 if(name==="chats")loadChats();
 if(name==="archive")loadArchive();
 if(name==="bots")loadBots();
 if(name==="admin")loadAdminUsers();
 if(name==="developer")loadDeveloperInfo();
-if(name==="miniapps"){
-loadProjects();
-loadBots();
-loadMiniAppLinks();
-}
+if(name==="security")updateStorageStatus();
+if(name==="miniapps"){loadProjects();loadBots();loadMiniAppLinks()}
 if(name==="preview")updatePreview();
 }
-
 function newChat(){
-currentChatId=null;
-chatHistory=[];
+currentChatId=null;chatHistory=[];
 document.getElementById("messages").innerHTML="";
 document.getElementById("welcome").style.display="block";
 document.getElementById("prompt").value="";
 showPage("chat",document.querySelector(".nav button"));
 }
-
 function escapeHTML(text){
 return String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function markdown(text){
-let s=escapeHTML(text);
-const blocks=[];
+let s=escapeHTML(text);const blocks=[];
 s=s.replace(/```([\w-]*)\n?([\s\S]*?)```/g,(m,lang,code)=>{
-const key="@@CODE"+blocks.length+"@@";
-blocks.push("<pre><code>"+code+"</code></pre>");
-return key;
+const key="@@CODE"+blocks.length+"@@";blocks.push("<pre><code>"+code+"</code></pre>");return key;
 });
 s=s.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
 s=s.replace(/\*\*(.*?)\*\*/gs,"<strong>$1</strong>").replace(/__(.*?)__/gs,"<strong>$1</strong>").replace(/\*(.*?)\*/gs,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
@@ -610,151 +775,94 @@ s=s.replace(/^[-*] (.*)$/gm,"<li>$1</li>").replace(/(<li>.*<\/li>\n?)+/gs,m=>"<u
 blocks.forEach((block,i)=>s=s.replace("@@CODE"+i+"@@",block));
 return s;
 }
-
 function addMessage(role,text){
 document.getElementById("welcome").style.display="none";
 const container=document.getElementById("messages");
 const item=document.createElement("div");
 item.className="message "+(role==="user"?"user":"assistant");
-
-const icon=document.createElement("div");
-icon.className="message-icon";
-icon.textContent=role==="user"?"U":"N";
-
-const bubble=document.createElement("div");
-bubble.className="bubble";
-if(role==="assistant")bubble.innerHTML=markdown(text);
-else bubble.textContent=text;
-
-if(role==="user")item.append(bubble,icon);
-else item.append(icon,bubble);
-
+const icon=document.createElement("div");icon.className="message-icon";icon.textContent=role==="user"?"U":"N";
+const bubble=document.createElement("div");bubble.className="bubble";
+if(role==="assistant")bubble.innerHTML=markdown(text);else bubble.textContent=text;
+if(role==="user")item.append(bubble,icon);else item.append(icon,bubble);
 container.appendChild(item);
 document.querySelector(".content").scrollTop=document.querySelector(".content").scrollHeight;
 return bubble;
 }
-
 async function sendChat(){
 if(busy)return;
-if(!getToken()){
-toast("Сначала войди в аккаунт");
-document.getElementById("auth").style.display="flex";
-return;
-}
-
+if(!getToken()){toast("Сначала войди в аккаунт");document.getElementById("auth").style.display="flex";return}
 const input=document.getElementById("prompt");
-const message=input.value.trim();
-if(!message)return;
-
-busy=true;
-input.value="";
-resizeInput(input);
-addMessage("user",message);
-chatHistory.push({role:"user",content:message});
+const message=input.value.trim();if(!message)return;
+busy=true;input.value="";resizeInput(input);
+addMessage("user",message);chatHistory.push({role:"user",content:message});
+await saveLocalChat();
 const loading=addMessage("assistant","NEURA AI думает...");
-
 try{
 if(!currentChatId){
 const created=await request("/api/chats",{method:"POST",body:JSON.stringify({title:message.slice(0,60)||"Новый чат"})});
 currentChatId=created.chatId||created.id||created.chat?.id;
 if(!currentChatId)throw new Error("Сервер не вернул ID чата");
 }
-
+await saveLocalChat();
 const data=await request("/api/chat",{method:"POST",body:JSON.stringify({chatId:currentChatId,messages:chatHistory})});
 const answer=data.response||data.reply||data.message||data.result||"ИИ не вернул ответ";
-loading.innerHTML=markdown(answer);
-chatHistory.push({role:"assistant",content:answer});
-}catch(e){
-loading.textContent="Ошибка: "+e.message;
-toast(e.message);
-}finally{
-busy=false;
-loadChats();
+loading.innerHTML=markdown(answer);chatHistory.push({role:"assistant",content:answer});
+await saveLocalChat();
+}catch(e){loading.textContent="Ошибка: "+e.message;toast(e.message)}
+finally{busy=false;loadChats()}
 }
-}
-
-function handleKey(event){
-if(event.key==="Enter"&&!event.shiftKey){
-event.preventDefault();
-sendChat();
-}
-}
-function resizeInput(el){
-el.style.height="auto";
-el.style.height=Math.min(el.scrollHeight,140)+"px";
-}
+function handleKey(event){if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendChat()}}
+function resizeInput(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,140)+"px"}
 
 /* Чаты */
 async function loadChats(){
 const targets=["chatsList","archiveList"];
 try{
-const data=await request("/api/chats");
-const chats=data.chats||[];
-
-targets.forEach(id=>{
-const list=document.getElementById(id);
-if(!list)return;
-list.innerHTML="";
-
-if(!chats.length){
-list.textContent="Пока нет сохранённых диалогов.";
-return;
+const data=await request("/api/chats");const chats=data.chats||[];
+if(localReady){
+for(const chat of chats){
+await localSave("chats",localUserKey()+"_"+chat.id,{chatId:chat.id,title:chat.title||"Без названия",messages:[],user:localUserKey(),serverSummary:true});
 }
-
+}
+targets.forEach(id=>{
+const list=document.getElementById(id);if(!list)return;list.innerHTML="";
+if(!chats.length){list.textContent="Пока нет сохранённых диалогов.";return}
 chats.forEach(chat=>{
-const row=document.createElement("div");
-row.className="item";
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=chat.title||"Без названия";
-
-const actions=document.createElement("div");
-actions.className="item-actions";
-
-const open=document.createElement("button");
-open.className="action";
-open.textContent="Открыть";
-open.onclick=()=>openSavedChat(chat.id);
-
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить";
-del.onclick=()=>deleteChat(chat.id);
-
-actions.append(open,del);
-row.append(title,actions);
-list.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=chat.title||"Без названия";
+const actions=document.createElement("div");actions.className="item-actions";
+const open=document.createElement("button");open.className="action";open.textContent="Открыть";open.onclick=()=>openSavedChat(chat.id);
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить";del.onclick=()=>deleteChat(chat.id);
+actions.append(open,del);row.append(title,actions);list.appendChild(row);
 });
 });
 }catch(e){
-targets.forEach(id=>{
-const list=document.getElementById(id);
-if(list)list.textContent="Ошибка загрузки: "+e.message;
-});
+targets.forEach(id=>{const list=document.getElementById(id);if(list)list.textContent="Ошибка загрузки: "+e.message});
 }
 }
-
 async function loadArchive(){await loadChats()}
-
 async function openSavedChat(id){
 try{
 const data=await request("/api/chats/"+encodeURIComponent(id)+"/messages");
-currentChatId=id;
-chatHistory=data.messages||[];
+currentChatId=id;chatHistory=data.messages||[];
 document.getElementById("messages").innerHTML="";
 document.getElementById("welcome").style.display="none";
 chatHistory.forEach(m=>addMessage(m.role,m.content));
+await saveLocalChat();
 showPage("chat",document.querySelector(".nav button"));
-}catch(e){toast(e.message)}
+}catch(e){
+const restored=await restoreLocalChat(id).catch(()=>false);
+if(restored){showPage("chat",document.querySelector(".nav button"));toast("Чат открыт из локальной копии")}
+else toast(e.message);
 }
-
+}
 async function deleteChat(id){
 if(!confirm("Удалить этот чат?"))return;
 try{
 await request("/api/chats/"+encodeURIComponent(id),{method:"DELETE"});
+await localDelete("chats",localUserKey()+"_"+id).catch(()=>{});
 if(currentChatId===id)newChat();
-toast("Чат удалён");
-loadChats();
+toast("Чат удалён");loadChats();
 }catch(e){toast(e.message)}
 }
 
@@ -763,260 +871,157 @@ async function createBot(){
 const name=document.getElementById("botName").value.trim();
 const token=document.getElementById("botToken").value.trim();
 const button=document.getElementById("createBotButton");
-
 if(!name||!token)return toast("Введи название и токен бота");
-
-button.disabled=true;
-button.textContent="Создание...";
-
+button.disabled=true;button.textContent="Создание...";
 try{
 await request("/api/bots",{method:"POST",body:JSON.stringify({name,token})});
-document.getElementById("botName").value="";
-document.getElementById("botToken").value="";
-toast("Запрос на подключение отправлен");
-await loadBots();
-}catch(e){
-toast("Не удалось создать бота: "+e.message);
-}finally{
-button.disabled=false;
-button.textContent="Подключить бота";
+document.getElementById("botName").value="";document.getElementById("botToken").value="";
+toast("Запрос на подключение отправлен");await loadBots();
+}catch(e){toast("Не удалось создать бота: "+e.message)}
+finally{button.disabled=false;button.textContent="Подключить бота"}
 }
-}
-
 async function loadBots(){
 const list=document.getElementById("botsList");
 try{
-const data=await request("/api/bots");
-botsCache=data.bots||[];
-
+const data=await request("/api/bots");botsCache=data.bots||[];
 if(list){
 list.innerHTML="";
-if(!botsCache.length){
-list.textContent="У тебя пока нет Telegram-ботов.";
-}else{
-botsCache.forEach(bot=>{
-const row=document.createElement("div");
-row.className="item";
-
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=bot.name||"Telegram-бот";
-
-const label=document.createElement("small");
-label.textContent=bot.username?"@"+bot.username:"Telegram bot";
-
-const actions=document.createElement("div");
-actions.className="item-actions";
-
-const manage=document.createElement("button");
-manage.className="action";
-manage.textContent="Команды";
-manage.onclick=()=>openBotCommands(bot.id,bot.name);
-
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить бота";
-del.onclick=()=>deleteBot(bot.id);
-
-actions.append(manage,del);
-row.append(title,label,actions);
-list.appendChild(row);
+if(!botsCache.length)list.textContent="У тебя пока нет Telegram-ботов.";
+else botsCache.forEach(bot=>{
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=bot.name||"Telegram-бот";
+const label=document.createElement("small");label.textContent=bot.username?"@"+bot.username:"Telegram bot";
+const actions=document.createElement("div");actions.className="item-actions";
+const manage=document.createElement("button");manage.className="action";manage.textContent="Команды";manage.onclick=()=>openBotCommands(bot.id,bot.name);
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить бота";del.onclick=()=>deleteBot(bot.id);
+actions.append(manage,del);row.append(title,label,actions);list.appendChild(row);
 });
 }
+renderLinkSelectors();return botsCache;
+}catch(e){if(list)list.textContent="Ошибка загрузки ботов: "+e.message;throw e}
 }
-
-renderLinkSelectors();
-return botsCache;
-}catch(e){
-if(list)list.textContent="Ошибка загрузки ботов: "+e.message;
-throw e;
-}
-}
-
 async function deleteBot(id){
 if(!confirm("Удалить Telegram-бота и его команды? Его привязки Mini Apps также будут удалены."))return;
 try{
 await request("/api/bots/"+encodeURIComponent(id),{method:"DELETE"});
 if(selectedBotId===id)closeCommandEditor();
-toast("Бот удалён");
-await loadBots();
-await loadMiniAppLinks();
+toast("Бот удалён");await loadBots();await loadMiniAppLinks();
 }catch(e){toast(e.message)}
 }
-
 async function openBotCommands(botId,botName){
-selectedBotId=botId;
-editingCommandId=null;
+selectedBotId=botId;editingCommandId=null;
 document.getElementById("commandPanel").style.display="block";
 document.getElementById("commandPanelTitle").textContent="Команды: "+botName;
-resetCommandEditor();
-await loadCommands();
+resetCommandEditor();await loadCommands();
 document.getElementById("commandPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 async function loadCommands(){
 if(!selectedBotId)return;
-const list=document.getElementById("commandsList");
-list.textContent="Загрузка команд...";
-
+const list=document.getElementById("commandsList");list.textContent="Загрузка команд...";
 try{
 const data=await request("/api/bots/"+encodeURIComponent(selectedBotId)+"/commands");
-const commands=data.commands||[];
-list.innerHTML="";
-
-if(!commands.length){
-list.innerHTML='<div class="empty">У этого бота пока нет команд. Создай первую ниже.</div>';
-return;
-}
-
+const commands=data.commands||[];list.innerHTML="";
+if(localReady)for(const command of commands)await saveLocalCommand({...command,botId:selectedBotId});
+if(!commands.length){list.innerHTML='<div class="empty">У этого бота пока нет команд. Создай первую ниже.</div>';return}
 commands.forEach(command=>{
-const row=document.createElement("div");
-row.className="item";
-
-const badge=document.createElement("div");
-badge.className="command-badge";
-badge.textContent="/"+command.name;
-
-const details=document.createElement("div");
-details.className="editor-help";
-details.textContent="Команда сохранена";
-
-const actions=document.createElement("div");
-actions.className="item-actions";
-
-const edit=document.createElement("button");
-edit.className="action";
-edit.textContent="Изменить";
-edit.onclick=()=>editCommand(command);
-
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить";
-del.onclick=()=>removeCommand(command.id,command.name);
-
-actions.append(edit,del);
-row.append(badge,details,actions);
-list.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const badge=document.createElement("div");badge.className="command-badge";badge.textContent="/"+command.name;
+const details=document.createElement("div");details.className="editor-help";details.textContent="Команда сохранена";
+const actions=document.createElement("div");actions.className="item-actions";
+const edit=document.createElement("button");edit.className="action";edit.textContent="Изменить";edit.onclick=()=>editCommand(command);
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить";del.onclick=()=>removeCommand(command.id,command.name);
+actions.append(edit,del);row.append(badge,details,actions);list.appendChild(row);
 });
-}catch(e){
-list.textContent="Ошибка загрузки команд: "+e.message;
+}catch(e){list.textContent="Ошибка загрузки команд: "+e.message}
 }
-}
-
 function editCommand(command){
 editingCommandId=command.id;
 document.getElementById("commandName").value=command.name;
 document.getElementById("commandCode").value=command.code;
 document.getElementById("commandEditorTitle").textContent="Изменение /"+command.name;
 document.getElementById("saveCommandButton").textContent="Сохранить изменения";
+updateCommandStats();
 document.getElementById("commandCode").scrollIntoView({behavior:"smooth",block:"center"});
 }
-
 function resetCommandEditor(){
 editingCommandId=null;
 document.getElementById("commandName").value="";
 document.getElementById("commandCode").value='bot.sendMessage("Привет, {{first_name}}!");';
 document.getElementById("commandEditorTitle").textContent="Новая команда";
 document.getElementById("saveCommandButton").textContent="Сохранить команду";
+updateCommandStats();
 }
-
 async function saveCommand(){
 if(!selectedBotId)return toast("Сначала выбери бота");
-
 const name=document.getElementById("commandName").value.trim().replace(/^\/+/,"").toLowerCase();
-const code=document.getElementById("commandCode").value.trim();
-
-if(!name||!code)return toast("Заполни название и код команды");
+const code=document.getElementById("commandCode").value;
+if(!name||!code.trim())return toast("Заполни название и код команды");
 if(!/^[a-z0-9_]{2,32}$/.test(name))return toast("Название: латинские буквы, цифры и _ (2–32 символа)");
-
+const lines=countCommandLines(code);
+const bytes=new Blob([code]).size;
+if(lines>MAX_COMMAND_LINES)return toast("Максимум 5000 строк");
+if(bytes>MAX_COMMAND_BYTES)return toast("Размер кода превышает 1 МБ");
 const button=document.getElementById("saveCommandButton");
-button.disabled=true;
-button.textContent="Сохранение...";
-
+button.disabled=true;button.textContent="Сохранение...";
 const wasEditing=!!editingCommandId;
-
 try{
 const path="/api/bots/"+encodeURIComponent(selectedBotId)+"/commands"+(editingCommandId?"/"+encodeURIComponent(editingCommandId):"");
-await request(path,{method:wasEditing?"PUT":"POST",body:JSON.stringify({name,code})});
+const data=await request(path,{method:wasEditing?"PUT":"POST",body:JSON.stringify({name,code})});
+const saved=data.command||data;
+if(saved.id)await saveLocalCommand({...saved,botId:selectedBotId});
 toast(wasEditing?"Команда обновлена":"Команда создана");
-resetCommandEditor();
-await loadCommands();
+resetCommandEditor();await loadCommands();
 }catch(e){
-toast("Ошибка: "+e.message);
-}finally{
-button.disabled=false;
-button.textContent=editingCommandId?"Сохранить изменения":"Сохранить команду";
+if(localReady){
+const localId=editingCommandId||("local_"+Date.now());
+await saveLocalCommand({id:localId,botId:selectedBotId,name,code,localOnly:true});
+toast("Сервер не сохранил команду. Черновик сохранён локально: "+e.message);
+}else toast("Ошибка: "+e.message);
 }
+finally{button.disabled=false;button.textContent=editingCommandId?"Сохранить изменения":"Сохранить команду"}
 }
-
 async function removeCommand(id,name){
 if(!confirm("Удалить команду /"+name+"?"))return;
 try{
 await request("/api/bots/"+encodeURIComponent(selectedBotId)+"/commands/"+encodeURIComponent(id),{method:"DELETE"});
+await localDelete("commands",localUserKey()+"_"+id).catch(()=>{});
 if(editingCommandId===id)resetCommandEditor();
-toast("Команда удалена");
-await loadCommands();
+toast("Команда удалена");await loadCommands();
 }catch(e){toast(e.message)}
 }
-
 function closeCommandEditor(){
-selectedBotId=null;
-editingCommandId=null;
+selectedBotId=null;editingCommandId=null;
 document.getElementById("commandPanel").style.display="none";
 resetCommandEditor();
 }
 
-/* Mini Apps — пользовательский HTML и серверное хранение D1 */
-
+/* Mini Apps */
 function normalizeProject(project){
-return {
-id:project.id,
-name:project.name||"Без названия",
-description:project.description||"",
-prompt:project.prompt||"",
-html:project.html||project.html_code||"",
-status:project.status||"saved",
-created_at:project.created_at||project.createdAt||"",
-updated_at:project.updated_at||project.updatedAt||""
-};
+return {id:project.id,name:project.name||"Без названия",description:project.description||"",prompt:project.prompt||"",html:project.html||project.html_code||"",status:project.status||"saved",created_at:project.created_at||project.createdAt||"",updated_at:project.updated_at||project.updatedAt||""};
 }
-
-function extractProject(data){
-if(!data)return null;
-return data.project||data.miniApp||data.mini_app||data;
-}
-
-function currentProject(){
-return projectsCache.find(p=>String(p.id)===String(currentProjectId))||null;
-}
-
+function extractProject(data){if(!data)return null;return data.project||data.miniApp||data.mini_app||data}
+function currentProject(){return projectsCache.find(p=>String(p.id)===String(currentProjectId))||null}
 async function loadProjects(){
-const list=document.getElementById("projectsList");
-if(list)list.textContent="Загрузка проектов с сервера...";
-
+const list=document.getElementById("projectsList");if(list)list.textContent="Загрузка проектов с сервера...";
 try{
 const data=await request("/api/mini-apps");
 const items=data.projects||data.miniApps||data.mini_apps||[];
 projectsCache=Array.isArray(items)?items.map(normalizeProject):[];
-
-if(currentProjectId&&!projectsCache.some(p=>String(p.id)===String(currentProjectId))){
-currentProjectId=null;
-}
-
-renderProjects();
-renderLinkSelectors();
+if(currentProjectId&&!projectsCache.some(p=>String(p.id)===String(currentProjectId)))currentProjectId=null;
+for(const p of projectsCache)await saveLocalProject(p);
+await loadLocalProjectsIntoCache();
+renderProjects();renderLinkSelectors();
 }catch(e){
-if(list)list.textContent="Ошибка загрузки проектов: "+e.message;
+await loadLocalProjectsIntoCache().catch(()=>{});
+if(list)list.textContent=projectsCache.length?"Сервер недоступен. Показаны доступные локальные проекты.":"Ошибка загрузки: "+e.message;
 }
 }
-
 function clearBuildForm(){
 document.getElementById("buildName").value="";
 document.getElementById("buildDescription").value="";
 document.getElementById("buildHtml").value="";
 document.getElementById("buildStatus").textContent="Поля очищены.";
 }
-
 function previewBuildCode(){
 const html=document.getElementById("buildHtml").value;
 if(!validateHTML(html))return;
@@ -1024,179 +1029,121 @@ document.getElementById("previewFrame").srcdoc=html;
 document.getElementById("previewStatus").textContent="Предпросмотр ещё не сохранённого HTML-кода.";
 showPage("preview",null);
 }
-
 function validateHTML(html){
-if(!html.trim()) {
-toast("Вставь HTML-код приложения");
-return false;
-}
-if(html.length>200000){
-toast("HTML слишком большой. Максимум 200 КБ.");
-return false;
-}
-if(!/^\s*<!doctype\s+html/i.test(html)){
-toast("Код должен начинаться с <!DOCTYPE html>");
-return false;
-}
-if(!/<html[\s>]/i.test(html)||!/<\/html\s*>/i.test(html)){
-toast("Проверь HTML: нужны открывающий и закрывающий теги html");
-return false;
-}
+if(!html.trim()){toast("Вставь HTML-код приложения");return false}
+if(html.length>MAX_LOCAL_HTML){toast("HTML слишком большой. Локальный лимит — 5 МБ.");return false}
+if(!/^\s*<!doctype\s+html/i.test(html)){toast("Код должен начинаться с <!DOCTYPE html>");return false}
+if(!/<html[\s>]/i.test(html)||!/<\/html\s*>/i.test(html)){toast("Проверь HTML: нужны открывающий и закрывающий теги html");return false}
 return true;
 }
-
 async function buildProject(){
 const name=document.getElementById("buildName").value.trim()||"Мой Mini App";
 const description=document.getElementById("buildDescription").value.trim();
 const html=document.getElementById("buildHtml").value;
 const button=document.getElementById("buildButton");
 const status=document.getElementById("buildStatus");
-
 if(!validateHTML(html))return;
-
-button.disabled=true;
-button.textContent="Сохранение...";
-status.textContent="Отправляем твой HTML-код на сервер...";
-
+button.disabled=true;button.textContent="Сохранение...";
+status.textContent="Сохраняем локальную копию и отправляем проект на сервер...";
 const project={name,description,prompt:"",html,status:"saved"};
-
 try{
-const data=await request("/api/mini-apps",{
-method:"POST",
-body:JSON.stringify(project)
-});
-
+const data=await request("/api/mini-apps",{method:"POST",body:JSON.stringify(project)});
 const saved=extractProject(data);
 if(!saved||!saved.id)throw new Error("Сервер не вернул ID сохранённого проекта");
-
 const normalized=normalizeProject(saved);
-projectsCache.unshift(normalized);
-currentProjectId=normalized.id;
-
-loadProjectIntoEditor(normalized);
-renderProjects();
-renderLinkSelectors();
-
-status.textContent="HTML-проект сохранён в аккаунте NEURA AI.";
-toast("HTML-проект сохранён в D1");
-showPage("editor",null);
-
+projectsCache.unshift(normalized);currentProjectId=normalized.id;
+await saveLocalProject(normalized);
+loadProjectIntoEditor(normalized);renderProjects();renderLinkSelectors();
+status.textContent="HTML-проект сохранён в NEURA Local Storage и на сервере.";
+toast("HTML-проект сохранён");showPage("editor",null);
 }catch(e){
-status.textContent="Ошибка сохранения: "+e.message;
-toast("Не удалось сохранить проект: "+e.message);
-}finally{
-button.disabled=false;
-button.textContent="Сохранить HTML-проект";
+const localId="local_"+Date.now();
+const localProject=normalizeProject({...project,id:localId});
+projectsCache.unshift(localProject);currentProjectId=localId;
+await saveLocalProject(localProject).catch(()=>{});
+renderProjects();loadProjectIntoEditor(localProject);
+status.textContent="Сервер не сохранил проект. Локальная копия создана: "+e.message;
+toast("Проект сохранён локально. Для синхронизации проверь Worker.");
+showPage("editor",null);
+}finally{button.disabled=false;button.textContent="Сохранить HTML-проект"}
 }
-}
-
 function loadProjectIntoEditor(project){
 if(!project)return;
-
 currentProjectId=project.id;
 document.getElementById("projectName").value=project.name||"";
 document.getElementById("projectDescription").value=project.description||"";
 document.getElementById("projectHtml").value=project.html||"";
-
-document.getElementById("currentProjectInfo").textContent=
-(project.name||"Проект")+" — "+(project.description||"Без описания");
+document.getElementById("currentProjectInfo").textContent=(project.name||"Проект")+" — "+(project.description||"Без описания");
 }
-
 async function saveProjectDetails(){
 const project=currentProject();
 if(!project)return toast("Сначала создай или открой проект");
-
 const name=document.getElementById("projectName").value.trim()||"Без названия";
 const description=document.getElementById("projectDescription").value.trim();
 const html=document.getElementById("projectHtml").value;
-
 if(!validateHTML(html))return;
-
-const buttons=document.querySelectorAll("#page-editor button");
-buttons.forEach(b=>b.disabled=true);
-
+const buttons=document.querySelectorAll("#page-editor button");buttons.forEach(b=>b.disabled=true);
+const updatedLocal={...project,name,description,html};
 try{
-const data=await request("/api/mini-apps/"+encodeURIComponent(project.id),{
-method:"PUT",
-body:JSON.stringify({
-name,
-description,
-prompt:project.prompt||"",
-html,
-status:"saved"
-})
-});
-
+await saveLocalProject(updatedLocal);
+if(String(project.id).startsWith("local_")){
+toast("Проект сохранён локально. Серверный ID ещё не получен.");
+projectsCache=projectsCache.map(p=>String(p.id)===String(project.id)?updatedLocal:p);
+document.getElementById("currentProjectInfo").textContent=name+" — "+description;
+renderProjects();return;
+}
+const data=await request("/api/mini-apps/"+encodeURIComponent(project.id),{method:"PUT",body:JSON.stringify({name,description,prompt:project.prompt||"",html,status:"saved"})});
 const saved=extractProject(data);
-const updated=normalizeProject(saved&&saved.id?saved:{
-...project,name,description,html
-});
-
+const updated=normalizeProject(saved&&saved.id?saved:updatedLocal);
+await saveLocalProject(updated);
 const index=projectsCache.findIndex(p=>String(p.id)===String(project.id));
-if(index>=0)projectsCache[index]=updated;
-else projectsCache.unshift(updated);
-
+if(index>=0)projectsCache[index]=updated;else projectsCache.unshift(updated);
 currentProjectId=updated.id;
 document.getElementById("currentProjectInfo").textContent=updated.name+" — "+updated.description;
-
-renderProjects();
-renderLinkSelectors();
-toast("HTML-проект сохранён на сервере");
-
+renderProjects();renderLinkSelectors();toast("HTML-проект сохранён");
 }catch(e){
-toast("Ошибка сохранения: "+e.message);
-}finally{
-buttons.forEach(b=>b.disabled=false);
+projectsCache=projectsCache.map(p=>String(p.id)===String(project.id)?updatedLocal:p);
+await saveLocalProject(updatedLocal).catch(()=>{});
+renderProjects();toast("Локальная копия сохранена. Ошибка сервера: "+e.message);
+}finally{buttons.forEach(b=>b.disabled=false)}
 }
-}
-
 function updatePreview(){
-const project=currentProject();
-const frame=document.getElementById("previewFrame");
-if(!frame)return;
-
+const project=currentProject();const frame=document.getElementById("previewFrame");if(!frame)return;
 if(!project){
 frame.srcdoc="<!DOCTYPE html><html lang='ru'><body style='font-family:Arial;text-align:center;padding:50px;color:#555'><h2>NEURA MINI APP</h2><p>Сначала создай или открой проект.</p></body></html>";
-document.getElementById("previewStatus").textContent="Нет выбранного проекта.";
-return;
+document.getElementById("previewStatus").textContent="Нет выбранного проекта.";return;
 }
-
 const html=document.getElementById("projectHtml")?.value||project.html||"";
 frame.srcdoc=html||"<!DOCTYPE html><html><body><p>В проекте пока нет HTML-кода.</p></body></html>";
 document.getElementById("previewStatus").textContent="Предпросмотр: "+(project.name||"Проект")+". Запущен текущий HTML-код.";
 }
-
 async function openProject(id){
 try{
-toast("Загружаем проект...");
-
+let source;
+if(String(id).startsWith("local_")){
+source=await localRead("projects",localUserKey()+"_"+id);
+if(!source)throw new Error("Локальный проект не найден");
+}else{
 const data=await request("/api/mini-apps/"+encodeURIComponent(id));
-const source=extractProject(data);
-if(!source||!source.id)throw new Error("Сервер не вернул проект");
-
+source=extractProject(data);
+}
+if(!source||!source.id)throw new Error("Проект не найден");
 const project=normalizeProject(source);
 const index=projectsCache.findIndex(p=>String(p.id)===String(project.id));
-
-if(index>=0)projectsCache[index]=project;
-else projectsCache.unshift(project);
-
-loadProjectIntoEditor(project);
-showPage("editor",null);
-toast("Проект загружен из D1");
-
+if(index>=0)projectsCache[index]=project;else projectsCache.unshift(project);
+loadProjectIntoEditor(project);showPage("editor",null);toast("Проект открыт");
 }catch(e){
-toast("Не удалось открыть проект: "+e.message);
+const local=await localRead("projects",localUserKey()+"_"+id).catch(()=>null);
+if(local){loadProjectIntoEditor(normalizeProject(local));showPage("editor",null);toast("Открыта локальная копия")}
+else toast("Не удалось открыть проект: "+e.message);
 }
 }
-
 async function deleteProject(id){
-if(!confirm("Удалить этот проект с сервера? Все его привязки к Telegram-ботам тоже будут удалены."))return;
-
+if(!confirm("Удалить этот проект? Серверные привязки Mini Apps также могут быть удалены."))return;
 try{
-await request("/api/mini-apps/"+encodeURIComponent(id),{method:"DELETE"});
-
+if(!String(id).startsWith("local_"))await request("/api/mini-apps/"+encodeURIComponent(id),{method:"DELETE"});
+await localDelete("projects",localUserKey()+"_"+id).catch(()=>{});
 projectsCache=projectsCache.filter(p=>String(p.id)!==String(id));
-
 if(String(currentProjectId)===String(id)){
 currentProjectId=null;
 document.getElementById("projectName").value="";
@@ -1205,387 +1152,156 @@ document.getElementById("projectHtml").value="";
 document.getElementById("currentProjectInfo").textContent="Пока проект не выбран.";
 document.getElementById("previewFrame").srcdoc="";
 }
-
-await loadMiniAppLinks();
-renderProjects();
-toast("Проект удалён с сервера");
-
-}catch(e){
-toast("Не удалось удалить проект: "+e.message);
+await loadMiniAppLinks();renderProjects();toast("Проект удалён");
+}catch(e){toast("Не удалось удалить проект: "+e.message)}
 }
-}
-
 function renderProjects(){
-const list=document.getElementById("projectsList");
-if(!list)return;
-
+const list=document.getElementById("projectsList");if(!list)return;
 list.innerHTML="";
-
-if(!projectsCache.length){
-list.textContent="Пока нет Mini Apps. Вставь HTML-код через HTML Builder.";
-return;
-}
-
+if(!projectsCache.length){list.textContent="Пока нет Mini Apps. Вставь HTML-код через HTML Builder.";return}
 projectsCache.forEach(project=>{
-const row=document.createElement("div");
-row.className="item";
-
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=project.name||"Без названия";
-
-const desc=document.createElement("small");
-desc.textContent=project.description||"Без описания";
-
-const actions=document.createElement("div");
-actions.className="item-actions";
-
-const open=document.createElement("button");
-open.className="action";
-open.textContent="Открыть";
-open.onclick=()=>openProject(project.id);
-
-const preview=document.createElement("button");
-preview.className="action dark";
-preview.textContent="Предпросмотр";
-preview.onclick=async()=>{
-await openProject(project.id);
-if(String(currentProjectId)===String(project.id))showPage("preview",null);
-};
-
-const del=document.createElement("button");
-del.className="action danger";
-del.textContent="Удалить";
-del.onclick=()=>deleteProject(project.id);
-
-actions.append(open,preview,del);
-row.append(title,desc,actions);
-list.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=project.name||"Без названия";
+const desc=document.createElement("small");desc.textContent=(project.description||"Без описания")+(String(project.id).startsWith("local_")?" · ЛОКАЛЬНО":"");
+const actions=document.createElement("div");actions.className="item-actions";
+const open=document.createElement("button");open.className="action";open.textContent="Открыть";open.onclick=()=>openProject(project.id);
+const preview=document.createElement("button");preview.className="action dark";preview.textContent="Предпросмотр";preview.onclick=async()=>{await openProject(project.id);if(String(currentProjectId)===String(project.id))showPage("preview",null)};
+const del=document.createElement("button");del.className="action danger";del.textContent="Удалить";del.onclick=()=>deleteProject(project.id);
+actions.append(open,preview,del);row.append(title,desc,actions);list.appendChild(row);
 });
 }
 
 /* Привязки Telegram Mini Apps */
-
-function getLinkBotId(link){
-return link.botId||link.bot_id||"";
-}
-
-function getLinkAppId(link){
-return link.miniAppId||link.mini_app_id||"";
-}
-
-function getLinkActive(link){
-return link.active===true||link.active===1||link.is_active===1||link.is_active===true;
-}
-
+function getLinkBotId(link){return link.botId||link.bot_id||""}
+function getLinkAppId(link){return link.miniAppId||link.mini_app_id||""}
+function getLinkActive(link){return link.active===true||link.active===1||link.is_active===1||link.is_active===true}
 function renderLinkSelectors(){
-const botSelect=document.getElementById("linkBotSelect");
-const appSelect=document.getElementById("linkAppSelect");
+const botSelect=document.getElementById("linkBotSelect"),appSelect=document.getElementById("linkAppSelect");
 if(!botSelect||!appSelect)return;
-
-const oldBot=botSelect.value;
-const oldApp=appSelect.value;
-
-botSelect.innerHTML="";
-appSelect.innerHTML="";
-
-const botPlaceholder=document.createElement("option");
-botPlaceholder.value="";
-botPlaceholder.textContent=botsCache.length?"Выбери Telegram-бота":"Сначала подключи Telegram-бота";
-botSelect.appendChild(botPlaceholder);
-
-botsCache.forEach(bot=>{
-const option=document.createElement("option");
-option.value=bot.id;
-option.textContent=bot.name||bot.username||"Telegram-бот";
-botSelect.appendChild(option);
-});
-
-const appPlaceholder=document.createElement("option");
-appPlaceholder.value="";
-appPlaceholder.textContent=projectsCache.length?"Выбери Mini App":"Сначала создай Mini App";
-appSelect.appendChild(appPlaceholder);
-
-projectsCache.forEach(project=>{
-const option=document.createElement("option");
-option.value=project.id;
-option.textContent=project.name||"Mini App";
-appSelect.appendChild(option);
-});
-
+const oldBot=botSelect.value,oldApp=appSelect.value;
+botSelect.innerHTML="";appSelect.innerHTML="";
+const botPlaceholder=document.createElement("option");botPlaceholder.value="";botPlaceholder.textContent=botsCache.length?"Выбери Telegram-бота":"Сначала подключи Telegram-бота";botSelect.appendChild(botPlaceholder);
+botsCache.forEach(bot=>{const option=document.createElement("option");option.value=bot.id;option.textContent=bot.name||bot.username||"Telegram-бот";botSelect.appendChild(option)});
+const appPlaceholder=document.createElement("option");appPlaceholder.value="";appPlaceholder.textContent=projectsCache.length?"Выбери Mini App":"Сначала создай Mini App";appSelect.appendChild(appPlaceholder);
+projectsCache.forEach(project=>{const option=document.createElement("option");option.value=project.id;option.textContent=project.name||"Mini App";appSelect.appendChild(option)});
 if(botsCache.some(b=>String(b.id)===String(oldBot)))botSelect.value=oldBot;
 if(projectsCache.some(p=>String(p.id)===String(oldApp)))appSelect.value=oldApp;
 }
-
 async function loadMiniAppLinks(){
-const list=document.getElementById("miniAppLinksList");
-if(list)list.textContent="Загрузка привязок...";
-
+const list=document.getElementById("miniAppLinksList");if(list)list.textContent="Загрузка привязок...";
 try{
-const data=await request("/api/mini-app-links");
-miniAppLinksCache=Array.isArray(data.links)?data.links:[];
-renderMiniAppLinks();
-return miniAppLinksCache;
-}catch(e){
-if(list)list.textContent="Ошибка загрузки привязок: "+e.message;
-return [];
+const data=await request("/api/mini-app-links");miniAppLinksCache=Array.isArray(data.links)?data.links:[];
+renderMiniAppLinks();return miniAppLinksCache;
+}catch(e){if(list)list.textContent="Ошибка загрузки привязок: "+e.message;return []}
 }
-}
-
 function renderMiniAppLinks(){
-const list=document.getElementById("miniAppLinksList");
-if(!list)return;
-
+const list=document.getElementById("miniAppLinksList");if(!list)return;
 list.innerHTML="";
-
-if(!miniAppLinksCache.length){
-list.textContent="Пока нет привязок. Выбери бота и Mini App выше, затем нажми «Привязать Mini App».";
-return;
-}
-
+if(!miniAppLinksCache.length){list.textContent="Пока нет привязок. Выбери бота и Mini App выше, затем нажми «Привязать Mini App».";return}
 miniAppLinksCache.forEach(link=>{
-const row=document.createElement("div");
-row.className="item"+(getLinkActive(link)?" link-active":"");
-
+const row=document.createElement("div");row.className="item"+(getLinkActive(link)?" link-active":"");
 const botName=link.botName||link.bot_name||"Telegram-бот";
 const appName=link.miniAppName||link.mini_app_name||"Mini App";
 const active=getLinkActive(link);
-
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=appName;
-
-const bot=document.createElement("div");
-bot.className="editor-help";
-bot.textContent="Бот: "+botName+(link.botUsername?" (@"+link.botUsername+")":"");
-
-const state=document.createElement("div");
-state.className=active?"active-label":"inactive-label";
-state.textContent=active?"АКТИВНО В TELEGRAM":"ПРИВЯЗАНО, НЕ АКТИВНО";
-
-const url=document.createElement("div");
-url.className="link-url";
-url.textContent=location.origin+"/mini-app/"+encodeURIComponent(getLinkAppId(link));
-
-const actions=document.createElement("div");
-actions.className="item-actions";
-
+const title=document.createElement("div");title.className="item-title";title.textContent=appName;
+const bot=document.createElement("div");bot.className="editor-help";bot.textContent="Бот: "+botName+(link.botUsername?" (@"+link.botUsername+")":"");
+const state=document.createElement("div");state.className=active?"active-label":"inactive-label";state.textContent=active?"АКТИВНО В TELEGRAM":"ПРИВЯЗАНО, НЕ АКТИВНО";
+const url=document.createElement("div");url.className="link-url";url.textContent=location.origin+"/mini-app/"+encodeURIComponent(getLinkAppId(link));
+const actions=document.createElement("div");actions.className="item-actions";
 if(!active){
-const activate=document.createElement("button");
-activate.className="action";
-activate.textContent="Сделать активным";
-activate.onclick=()=>activateMiniAppLink(link.id);
-actions.appendChild(activate);
-}else{
-const activeInfo=document.createElement("small");
-activeInfo.textContent="Эта Mini App сейчас установлена как кнопка меню Telegram.";
-actions.appendChild(activeInfo);
-}
-
-const unlink=document.createElement("button");
-unlink.className="action danger";
-unlink.textContent="Отвязать";
-unlink.onclick=()=>deleteMiniAppLink(link.id);
-
-actions.appendChild(unlink);
-row.append(title,bot,state,url,actions);
-list.appendChild(row);
+const activate=document.createElement("button");activate.className="action";activate.textContent="Сделать активным";activate.onclick=()=>activateMiniAppLink(link.id);actions.appendChild(activate);
+}else{const activeInfo=document.createElement("small");activeInfo.textContent="Эта Mini App сейчас установлена как кнопка меню Telegram.";actions.appendChild(activeInfo)}
+const unlink=document.createElement("button");unlink.className="action danger";unlink.textContent="Отвязать";unlink.onclick=()=>deleteMiniAppLink(link.id);
+actions.appendChild(unlink);row.append(title,bot,state,url,actions);list.appendChild(row);
 });
 }
-
 async function createMiniAppLink(){
 const botId=document.getElementById("linkBotSelect").value;
 const miniAppId=document.getElementById("linkAppSelect").value;
 const button=document.getElementById("createLinkButton");
-
 if(!botId)return toast("Сначала выбери Telegram-бота");
 if(!miniAppId)return toast("Сначала выбери Mini App");
-
-const exists=miniAppLinksCache.some(link=>
-String(getLinkBotId(link))===String(botId)&&
-String(getLinkAppId(link))===String(miniAppId)
-);
-
+if(String(miniAppId).startsWith("local_"))return toast("Сначала синхронизируй локальный проект с сервером");
+const exists=miniAppLinksCache.some(link=>String(getLinkBotId(link))===String(botId)&&String(getLinkAppId(link))===String(miniAppId));
 if(exists)return toast("Это приложение уже привязано к выбранному боту");
-
-button.disabled=true;
-button.textContent="Привязка...";
-
+button.disabled=true;button.textContent="Привязка...";
 try{
-const data=await request("/api/mini-app-links",{
-method:"POST",
-body:JSON.stringify({
-botId,
-miniAppId,
-active:false
-})
-});
-
+const data=await request("/api/mini-app-links",{method:"POST",body:JSON.stringify({botId,miniAppId,active:false})});
 if(data.success===false)throw new Error(data.message||"Сервер не подтвердил привязку");
-
-toast(data.message||"Mini App привязана к боту");
-await loadMiniAppLinks();
-
-}catch(e){
-toast("Не удалось привязать Mini App: "+e.message);
-}finally{
-button.disabled=false;
-button.textContent="＋ Привязать Mini App";
+toast(data.message||"Mini App привязана к боту");await loadMiniAppLinks();
+}catch(e){toast("Не удалось привязать Mini App: "+e.message)}
+finally{button.disabled=false;button.textContent="＋ Привязать Mini App"}
 }
-}
-
 async function activateMiniAppLink(id){
 if(!confirm("Сделать эту Mini App активной кнопкой выбранного Telegram-бота?"))return;
-
 try{
-const data=await request("/api/mini-app-links/"+encodeURIComponent(id)+"/activate",{
-method:"PUT",
-body:"{}"
-});
-
+const data=await request("/api/mini-app-links/"+encodeURIComponent(id)+"/activate",{method:"PUT",body:"{}"});
 if(data.success===false)throw new Error(data.message||"Telegram не подтвердил активацию");
-
-toast(data.message||"Mini App активирована в Telegram");
-await loadMiniAppLinks();
-
-}catch(e){
-toast("Не удалось активировать Mini App: "+e.message);
+toast(data.message||"Mini App активирована в Telegram");await loadMiniAppLinks();
+}catch(e){toast("Не удалось активировать Mini App: "+e.message)}
 }
-}
-
 async function deleteMiniAppLink(id){
 if(!confirm("Отвязать эту Mini App от Telegram-бота?"))return;
-
 try{
-const data=await request("/api/mini-app-links/"+encodeURIComponent(id),{
-method:"DELETE"
-});
-
+const data=await request("/api/mini-app-links/"+encodeURIComponent(id),{method:"DELETE"});
 if(data.success===false)throw new Error(data.message||"Сервер не подтвердил удаление");
-
-toast(data.message||"Привязка удалена");
-await loadMiniAppLinks();
-
-}catch(e){
-toast("Не удалось удалить привязку: "+e.message);
-}
+toast(data.message||"Привязка удалена");await loadMiniAppLinks();
+}catch(e){toast("Не удалось удалить привязку: "+e.message)}
 }
 
 /* Администрирование */
 async function loadAdminUsers(){
 const target=document.getElementById("adminUsers");
 if(!currentUser?.isAdmin){target.textContent="Нет доступа";return}
-
 try{
-const data=await request("/api/admin/users");
-const users=data.users||[];
-target.innerHTML="";
-
+const data=await request("/api/admin/users");const users=data.users||[];target.innerHTML="";
 if(!users.length){target.textContent="Пользователей пока нет.";return}
-
 users.forEach(user=>{
-const row=document.createElement("div");
-row.className="item";
-
-const title=document.createElement("div");
-title.className="item-title";
-title.textContent=user.name+" — "+user.email;
-
-const id=document.createElement("small");
-id.textContent="ID: "+user.id;
-
-const button=document.createElement("button");
-button.className="action dark";
-button.textContent=user.blocked?"Разблокировать":"Заблокировать";
-button.onclick=()=>toggleUserBlock(user.email,!user.blocked);
-
-row.append(title,id,button);
-target.appendChild(row);
+const row=document.createElement("div");row.className="item";
+const title=document.createElement("div");title.className="item-title";title.textContent=user.name+" — "+user.email;
+const id=document.createElement("small");id.textContent="ID: "+user.id;
+const button=document.createElement("button");button.className="action dark";button.textContent=user.blocked?"Разблокировать":"Заблокировать";button.onclick=()=>toggleUserBlock(user.email,!user.blocked);
+row.append(title,id,button);target.appendChild(row);
 });
-}catch(e){
-target.textContent="Ошибка: "+e.message;
+}catch(e){target.textContent="Ошибка: "+e.message}
 }
-}
-
 async function toggleUserBlock(email,blocked){
-try{
-await request("/api/admin/block",{method:"POST",body:JSON.stringify({email,blocked})});
-toast(blocked?"Пользователь заблокирован":"Пользователь разблокирован");
-loadAdminUsers();
-}catch(e){toast(e.message)}
+try{await request("/api/admin/block",{method:"POST",body:JSON.stringify({email,blocked})});toast(blocked?"Пользователь заблокирован":"Пользователь разблокирован");loadAdminUsers()}
+catch(e){toast(e.message)}
 }
 
 /* Комплект разработчика */
-function openDeveloperKit(){
-if(!currentUser?.isAdmin)return toast("Нет доступа");
-showPage("developer",null);
-}
-
+function openDeveloperKit(){if(!currentUser?.isAdmin)return toast("Нет доступа");showPage("developer",null)}
 function loadDeveloperInfo(){
-if(!currentUser?.isAdmin){
-toast("Нет доступа");
-showPage("chat",document.querySelector(".nav button"));
-return;
-}
-
+if(!currentUser?.isAdmin){toast("Нет доступа");showPage("chat",document.querySelector(".nav button"));return}
 document.getElementById("devEmail").textContent=currentUser.email||"Неизвестно";
 document.getElementById("devId").textContent=currentUser.id||"Не получен";
 document.getElementById("devApiUrl").textContent=API;
 }
-
 async function copyDeveloperApi(){
-try{
-await navigator.clipboard.writeText(API);
-toast("Адрес API скопирован");
-}catch(e){
-const field=document.createElement("textarea");
-field.value=API;
-document.body.appendChild(field);
-field.select();
-try{
-document.execCommand("copy");
-toast("Адрес API скопирован");
-}catch(err){toast("Не удалось скопировать адрес")}
+try{await navigator.clipboard.writeText(API);toast("Адрес API скопирован")}
+catch(e){
+const field=document.createElement("textarea");field.value=API;document.body.appendChild(field);field.select();
+try{document.execCommand("copy");toast("Адрес API скопирован")}catch(err){toast("Не удалось скопировать адрес")}
 field.remove();
 }
 }
-
 async function checkDeveloperApi(){
 if(!currentUser?.isAdmin)return toast("Нет доступа");
-
-const button=document.getElementById("devCheckButton");
-const status=document.getElementById("devApiStatus");
-
-button.disabled=true;
-button.textContent="Проверка...";
-status.className="dev-status";
-status.textContent="Отправляем запрос к Worker...";
-
+const button=document.getElementById("devCheckButton"),status=document.getElementById("devApiStatus");
+button.disabled=true;button.textContent="Проверка...";status.className="dev-status";status.textContent="Отправляем запрос к Worker...";
 try{
-const data=await request("/api/me");
-const user=data.user||data;
-status.className="dev-status success";
-status.textContent="Worker ответил успешно. Аккаунт: "+(user.email||currentUser.email||"неизвестно");
-}catch(e){
-status.className="dev-status error";
-status.textContent="Проверка не пройдена: "+e.message;
-}finally{
-button.disabled=false;
-button.textContent="Проверить API";
-}
+const data=await request("/api/me");const user=data.user||data;
+status.className="dev-status success";status.textContent="Worker ответил успешно. Аккаунт: "+(user.email||currentUser.email||"неизвестно");
+}catch(e){status.className="dev-status error";status.textContent="Проверка не пройдена: "+e.message}
+finally{button.disabled=false;button.textContent="Проверить API"}
 }
 
 /* Новогодние эффекты */
 const garland=document.getElementById("garland");
-for(let i=0;i<22;i++){
-const bulb=document.createElement("div");
-bulb.className="bulb";
-garland.appendChild(bulb);
-}
-
+for(let i=0;i<22;i++){const bulb=document.createElement("div");bulb.className="bulb";garland.appendChild(bulb)}
 for(let i=0;i<28;i++){
-const snow=document.createElement("div");
-snow.className="snowflake";
+const snow=document.createElement("div");snow.className="snowflake";
 snow.textContent=Math.random()>.5?"❄":"•";
 snow.style.left=Math.random()*100+"vw";
 snow.style.fontSize=(Math.random()*12+8)+"px";
@@ -1594,7 +1310,45 @@ snow.style.animationDelay=(-Math.random()*15)+"s";
 document.body.appendChild(snow);
 }
 
-checkSession();
+/* Автосохранение редакторов */
+document.getElementById("commandCode").addEventListener("input",()=>{
+updateCommandStats();
+if(localReady&&selectedBotId){
+const name=document.getElementById("commandName").value.trim();
+const code=document.getElementById("commandCode").value;
+if(name&&code){
+const id=editingCommandId||("draft_"+selectedBotId+"_"+name);
+saveLocalCommand({id,botId:selectedBotId,name,code,draft:true}).catch(console.warn);
+}
+}
+});
+["projectName","projectDescription","projectHtml"].forEach(id=>{
+document.getElementById(id).addEventListener("input",scheduleLocalSave);
+});
+["buildName","buildDescription","buildHtml"].forEach(id=>{
+document.getElementById(id).addEventListener("input",()=>{
+if(localReady){
+const data={id:"builder_draft_"+localUserKey(),name:document.getElementById("buildName").value,description:document.getElementById("buildDescription").value,html:document.getElementById("buildHtml").value,user:localUserKey()};
+localSave("projects",data.id,data).catch(console.warn);
+}
+});
+});
+document.getElementById("commandCode").addEventListener("keydown",event=>{
+if(event.key==="Tab"){
+event.preventDefault();
+const el=event.target,start=el.selectionStart,end=el.selectionEnd;
+el.setRangeText("  ",start,end,"end");
+el.dispatchEvent(new Event("input",{bubbles:true}));
+}
+});
+window.addEventListener("beforeunload",()=>{
+if(currentChatId&&localReady){
+try{localPut("chats",{id:localUserKey()+"_"+currentChatId,data:{chatId:currentChatId,messages:chatHistory,user:localUserKey(),savedAt:new Date().toISOString()}})}catch(e){}
+}
+});
+
+updateCommandStats();
+initLocalStorage().then(()=>checkSession());
 </script>
 </body>
 </html>
